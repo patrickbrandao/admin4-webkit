@@ -284,7 +284,7 @@
 			<div>
 				<h2>Como começar</h2>
 				<p>Para ver esta demonstração no seu computador você só precisa do PHP. Depois dos comandos, abra <code>http://localhost:8000</code>.</p>
-				<p>Para usar em um projeto, gere o pacote com o <code>make.sh</code>, publique a pasta <code>web/</code> na raiz do site e chame os dois arquivos.</p>
+				<p>Para usar em um projeto, baixe o <a href="<?php echo SAMPLES_REPOSITORY; ?>/releases/latest/download/sdk.tgz">sdk.tgz</a>, extraia a pasta <code>web/</code> na raiz do site e chame os dois arquivos.</p>
 			</div>
 			<div class="about-code">
 				<pre>git clone <?php echo SAMPLES_REPOSITORY; ?>.git

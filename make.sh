@@ -231,7 +231,9 @@
 #      Atencao: so os artefatos gerados em $TMPDIR sao alterados. O pacote
 #      sdk-src.* e' feito a partir de $PRJDIR (os fontes), onde o marcador
 #      precisa continuar literal - e continua, pois nada abaixo toca em $PRJDIR.
-    SDK_VERSION="$(date -u '+%Y%m%d.%H%M')";
+#      A release do GitHub informa a versao pela variavel SDK_VERSION, para que
+#      seja a mesma da tag; sem ela vale a data e hora do build.
+    SDK_VERSION="${SDK_VERSION:-$(date -u '+%Y%m%d.%H%M')}";
     echo "# Versao do SDK: $SDK_VERSION";
     for verfile in "$TMPDIR/web/js/sdk-core.js" "$TMPDIR/web/js/sdk.js"; do
         [ -f "$verfile" ] || continue;

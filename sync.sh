@@ -18,6 +18,7 @@
             --exclude '.DS_Store' \
             --exclude '.git' \
             --exclude '.gitignore' \
+            --exclude '.github' \
             -e "ssh -p${SYNC_PORT:-22}" \
             . \
             $1;

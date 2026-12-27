@@ -24,11 +24,21 @@ Se não houver commit novo desde a última release, ele não faz nada.
 
 ## Versão
 
-A tag é `vAAAAMMDD.HHMM`, em UTC: o mesmo formato que o `make.sh` grava em `stdlib.getversion()`. Os
-horários do build e da release são próximos, mas não idênticos.
+A tag é `vAAAAMMDD.HHMM`, em UTC. Nos pacotes da release, `stdlib.getversion()` devolve esse mesmo
+número, sem o `v`.
 
-A release leva o código-fonte que o GitHub empacota. Os pacotes compilados (`sdk.*`,
-`admin4-webkit.*`) continuam saindo do `make.sh` no servidor de compilação.
+## Pacotes compilados
+
+Cada release recebe `sdk.tgz`, `sdk.zst`, `admin4-webkit.tgz` e `admin4-webkit.zst`, cada um com o seu
+`.sha256`. Quem compila é o GitHub Actions (`.github/workflows/release.yml`), alguns minutos depois
+da release: ele roda o `make.sh` sobre a tag, confere os pacotes e os anexa.
+
+- O build parte de um clone limpo, então os pacotes **não têm** os assets retidos
+  ([003](003-assets-de-terceiros.md)). O fluxo aborta se encontrar algum.
+- Nunca anexe à mão um pacote gerado na máquina do autor ou no servidor de compilação.
+- A publicação só está completa com os oito arquivos anexados. Acompanhe com
+  `gh run list --workflow release.yml`.
+- Para refazer os pacotes de uma release: `gh workflow run release.yml -f tag=<tag>`.
 
 ## Cuidados
 

@@ -19,7 +19,8 @@ Consequências:
 - As classes correspondentes continuam em `legacy/css/60-smallicons.css`, porque outros módulos do
   Admin4 usam os ícones Cisco; sem o arquivo, a classe apenas não mostra imagem.
 - Na máquina do autor eles permanecem no lugar, e o `sync.sh` os envia ao servidor de compilação. O
-  pacote gerado ali **os contém**: antes de oferecer esse pacote ao público, gere-o de um clone limpo.
+  pacote gerado ali **os contém** e não deve ser oferecido ao público. Os pacotes públicos são os da
+  release, compilados de um clone limpo; neles faltam os ícones Cisco que outros módulos usam.
 - `git clean -x` apaga esses arquivos. Há uma cópia em `tmp/assets-locais-20261227.tgz`, também fora
   do git, e na branch local `historico-privado`.
 

@@ -1,0 +1,60 @@
+# Compila o SDK a cada release e anexa os pacotes (specs/001-publicacao-e-release.md).
+# O build parte de um clone limpo: os assets retidos por licenca nao existem aqui.
+
+name: Pacotes da release
+
+on:
+  release:
+    types: [published]
+  # anexar (ou refazer) os pacotes de uma release que ja existe
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag da release (ex.: v20261227.1939)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  pacotes:
+    # versao fixa: o php e o zstd ja vem instalados nesta imagem
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ github.event.release.tag_name || inputs.tag }}
+          persist-credentials: false
+
+      - name: Compilar
+        run: sudo env SDK_VERSION="${TAG#v}" ./make.sh
+
+      - name: Conferir os pacotes
+        working-directory: /wwwroot/sdk/htdocs
+        run: |
+          set -eu
+          for pkg in sdk.tgz sdk.zst admin4-webkit.tgz admin4-webkit.zst; do
+            sha256sum -c "$pkg.sha256"
+            tar -tf "$pkg" > "/tmp/$pkg.txt"
+            grep -q '/js/sdk\.js$' "/tmp/$pkg.txt"
+            grep -q '/css/sdk\.css$' "/tmp/$pkg.txt"
+            grep -q '/LICENSE$' "/tmp/$pkg.txt"
+            if grep -E 'assets/(sounds|emoji)/|cisco-|/x3d-|/bank-[0-9]' "/tmp/$pkg.txt"; then
+              echo "arquivo retido por licenca dentro de $pkg"
+              exit 1
+            fi
+          done
+
+      - name: Anexar a release
+        working-directory: /wwwroot/sdk/htdocs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+            sdk.tgz sdk.tgz.sha256 sdk.zst sdk.zst.sha256 \
+            admin4-webkit.tgz admin4-webkit.tgz.sha256 \
+            admin4-webkit.zst admin4-webkit.zst.sha256

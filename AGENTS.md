@@ -258,6 +258,9 @@ O build **não roda localmente**: `make.sh` (na raiz do projeto) exige `root`, `
 O envio é feito por `sync.sh` (rsync via SSH), com os destinos definidos no `.env`
 (não versionado; modelo em `dev/env.example`).
 
+Os pacotes públicos são compilados pelo GitHub Actions (`.github/workflows/release.yml`), que roda o
+mesmo `make.sh` a cada release e anexa os pacotes a ela (`specs/001-publicacao-e-release.md`).
+
 O que `make.sh` faz, em resumo:
 
 1. Copia os fontes de `wwwroot/webkit/web/` (`$SRCDIR`) para `/run/sdk-web/web/` (`$TMPDIR/web`),

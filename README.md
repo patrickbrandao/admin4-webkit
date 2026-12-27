@@ -50,15 +50,8 @@ Cada componente é uma função global `componente(id, configuracao)`.
 
 ## Usar no seu projeto
 
-O `make.sh` junta os fontes e gera os pacotes. Ele precisa de **Linux, `root`, `php` e `zstd`**, e
-grava em `/run/sdk-web/`, `/tmp/admin4-webkit/` e `/wwwroot/sdk/htdocs/`. Rode-o em um servidor de
-compilação ou contêiner:
-
-```bash
-./make.sh
-```
-
-Extraia o `sdk.tgz` na raiz do site, para que os arquivos respondam em `/web/`, e carregue:
+Baixe o [sdk.tgz](https://github.com/patrickbrandao/admin4-webkit/releases/latest/download/sdk.tgz)
+da última release, extraia na raiz do site, para que os arquivos respondam em `/web/`, e carregue:
 
 ```html
 <link rel="stylesheet" href="/web/css/sdk.css">
@@ -66,6 +59,15 @@ Extraia o `sdk.tgz` na raiz do site, para que os arquivos respondam em `/web/`, 
 ```
 
 O prefixo `/web/` é fixo: o CSS e o resolvedor de ícones buscam as imagens nele.
+
+| Pacote da release | Conteúdo |
+|---|---|
+| `sdk.tgz`, `sdk.zst` | o SDK em `web/`, para qualquer site |
+| `admin4-webkit.tgz`, `admin4-webkit.zst` | os mesmos arquivos em `admin/share/webkit/`, para o Admin4 |
+
+Cada pacote tem um `.sha256` ao lado. Para compilar você mesmo, rode o `./make.sh` em **Linux, como
+`root`, com `php` e `zstd`**. Ele grava em `/run/sdk-web/`, `/tmp/admin4-webkit/` e
+`/wwwroot/sdk/htdocs/`, então prefira um servidor de compilação ou contêiner.
 
 ## Estrutura
 
