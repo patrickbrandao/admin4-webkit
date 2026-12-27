@@ -307,6 +307,7 @@ php -S localhost:8000 -t wwwroot/webkit</pre>
 				<p>O pacote traz a pasta <code>web/</code> completa: SDK compilado, versão minificada, ícones, imagens, fontes e licenças.</p>
 				<p class="hero-links"><a class="hero-main" href="/download/sdk.zip" download><span data-icon="lu:download"></span>sdk.zip (<?php echo samples_size($downloads['zip']); ?>)</a><a href="/download/sdk.zip.sha256" download>SHA-256</a></p>
 				<p>Os arquivos avulsos servem para usar só a base e alguns componentes: carregue o <code>sdk-core</code> antes de cada <code>widget</code>. Ícones e fontes continuam vindo de <code>/web/assets/</code>.</p>
+				<p>Módulos do Admin4 usam o <a href="/admin4-webkit.zst" download>admin4-webkit.zst</a>, com os mesmos arquivos em <code>admin/share/webkit/</code>.</p>
 			</div>
 			<div class="about-files">
 				<table>

@@ -23,6 +23,11 @@ sem release e árvore com alterações. O GitHub Actions não publica a imagem: 
 - A imagem final tem só nginx, php-fpm e `php-mbstring`. Ferramentas de compilação ficam no estágio
   `compiler`. Exemplo que precise de outra extensão do PHP deve ser reescrito antes de aumentar a imagem.
 - O SDK é compilado pelo mesmo `make.sh` das releases.
+- **O `admin4-webkit.zst` e o `.sha256` fazem parte da imagem**, em `/wwwroot/sdk/htdocs/` e na URL
+  `/admin4-webkit.zst`. Não mude nenhum dos dois: o caminho é copiado pelos Dockerfiles dos projetos Admin4,
+  e a URL é a do `share/webkit/install.sh`. O Dockerfile confere o conteúdo; se o `install.sh` passar a
+  exigir outro arquivo, acrescente-o lá.
+- Arquivo ausente responde 404, nunca a página inicial: quem baixa um pacote precisa receber o erro.
 
 ## Arquivos `.min`
 

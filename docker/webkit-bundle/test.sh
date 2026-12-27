@@ -34,7 +34,16 @@
              /web/css/sdk.css /web/css/sdk.min.css /web/css/sdk-icons-legacy.css; do
         [ "$(_code $f)" = "200" ] || _fail "$f";
     done;
-    [ "$(_code /web/nao-existe.js)" = "404" ] || _fail "arquivo ausente deveria dar 404";
+    for f in /web/nao-existe.js /nao-existe.zst; do
+        [ "$(_code $f)" = "404" ] || _fail "$f deveria dar 404";
+    done;
+
+# Pacote dos projetos admin4: o baixado por HTTP e' o mesmo que esta na imagem
+    PKG="$(curl -s "$URL/admin4-webkit.zst" | shasum -a 256 | cut -d' ' -f1)";
+    SUM="$(curl -s "$URL/admin4-webkit.zst.sha256")";
+    [ "$SUM" = "$PKG  admin4-webkit.zst" ] || _fail "admin4-webkit.zst nao confere com o .sha256";
+    docker exec $NAME sh -c 'cd /wwwroot/sdk/htdocs && sha256sum -c admin4-webkit.zst.sha256' >/dev/null || \
+        _fail "admin4-webkit.zst ausente ou corrompido na imagem";
 
 # Todas as paginas, 8 por vez: a inicial, os indices, os exemplos, o codigo de cada
 # um e os dados remotos que eles usam

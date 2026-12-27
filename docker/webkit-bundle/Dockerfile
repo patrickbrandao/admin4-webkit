@@ -4,7 +4,9 @@
 #
 # Pagina web do admin4-webkit: demonstracao com todos os exemplos, SDK
 # compilado e minificado, pacote zip e arquivos avulsos para download.
+# Traz tambem o admin4-webkit.zst, pacote usado pelos projetos admin4.
 #
+# - Pacote....: /wwwroot/sdk/htdocs/admin4-webkit.zst (e .sha256)
 # - Contexto..: raiz do projeto admin4-webkit (use o ./build.sh)
 # - Porta.....: 80 (HTTP)
 # - Volumes...: nenhum, o container nao guarda dados
@@ -67,6 +69,12 @@
                         cp $SRC/core/webkit/$lib.php /bundle/admin/core/webkit/ || exit 48; \
                     done; \
                     \
+                    echo "# Pacote dos projetos admin4, no caminho que os Dockerfiles deles usam"; \
+                    mkdir -p /bundle/wwwroot/sdk/htdocs || exit 50; \
+                    cp /wwwroot/sdk/htdocs/admin4-webkit.zst \
+                       /wwwroot/sdk/htdocs/admin4-webkit.zst.sha256 \
+                       /bundle/wwwroot/sdk/htdocs/ || exit 50; \
+                    \
                     echo "# Configuracao dos servicos"; \
                     cp -a $SRC/docker/webkit-bundle/rootfs/. /bundle/ || exit 49; \
                     \
@@ -83,6 +91,28 @@
                     find /bundle | grep -E 'assets/(sounds|emoji)(/|$)|cisco-|/x3d-|/bank-[0-9]|/\.(env|git|DS_Store)' && { \
                         echo "Fatal, arquivo que nao pode ser distribuido"; \
                         exit 51; \
+                    }; \
+                    true; \
+                )
+
+    # Pacote admin4: checksum, formato e os arquivos que o install.sh exige
+    RUN         ( \
+                    cd /bundle/wwwroot/sdk/htdocs || exit 61; \
+                    sha256sum -c admin4-webkit.zst.sha256 || exit 62; \
+                    tar -tf admin4-webkit.zst > /tmp/pkg.txt || exit 63; \
+                    for f in js/sdk.js js/sdk-core.js css/sdk.css css/sdk-core.css \
+                             css/sdk-icons-legacy.css LICENSE CREDITS.md \
+                             assets/gif/ assets/ui/ assets/bigicons/ assets/ui-pc/ \
+                             assets/smallicons/ assets/lucide/; do \
+                        grep -qxF "./admin/share/webkit/$f" /tmp/pkg.txt || { \
+                            echo "Fatal, ausente no admin4-webkit.zst: $f"; exit 64; \
+                        }; \
+                    done; \
+                    grep -vE '^\./(admin/(share/(webkit/.*)?)?)?$' /tmp/pkg.txt && { \
+                        echo "Fatal, caminho fora de admin/share/webkit/"; exit 65; \
+                    }; \
+                    grep -E 'assets/(sounds|emoji)/|cisco-|/x3d-|/bank-[0-9]' /tmp/pkg.txt && { \
+                        echo "Fatal, arquivo que nao pode ser distribuido"; exit 66; \
                     }; \
                     true; \
                 )

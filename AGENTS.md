@@ -290,7 +290,8 @@ O que `make.sh` faz, em resumo:
 - `share/webkit/install.sh` verifica se `/admin/share/webkit/{js,css,assets}` (inclusive
   `assets/lucide`) e os cinco arquivos vitais (`sdk.js`, `sdk-core.js`, `sdk.css`,
   `sdk-core.css`, `sdk-icons-legacy.css`) existem; se faltar
-  algo, baixa `https://sdk.tmsoft.com.br/admin4-webkit.zst`, confere o `.sha256` publicado
+  algo, baixa `https://sdk.tmsoft.com.br/admin4-webkit.zst` (servido pelo container
+  `docker/webkit-bundle`), confere o `.sha256` publicado
   ao lado e extrai em `/` com `--no-same-owner`. Se o `.sha256` não estiver disponível ele
   apenas avisa e segue — exporte `WEBKIT_REQUIRE_SHA256=1` para tornar a conferência
   obrigatória.

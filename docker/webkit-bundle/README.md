@@ -5,6 +5,7 @@ Página web do admin4-webkit num container só: Alpine, nginx e php-fpm, sem ban
 - demonstração com todos os exemplos, usando o SDK compilado e minificado
 - `/download/sdk.zip`: pacote completo (pasta `web/`), com o `.sha256` ao lado
 - `/web/js/` e `/web/css/`: arquivos avulsos, normais e `.min`, do SDK inteiro e de cada componente
+- `/admin4-webkit.zst`: pacote dos projetos Admin4, com o `.sha256` ao lado
 
 Imagem: [tmsoftbrasil/admin4-webkit-bundle](https://hub.docker.com/r/tmsoftbrasil/admin4-webkit-bundle),
 para `amd64` e `arm64`.
@@ -14,6 +15,27 @@ docker run -d --name admin4-webkit-bundle -p 8090:80 tmsoftbrasil/admin4-webkit-
 ```
 
 Abra <http://localhost:8090>.
+
+## Pacote para os projetos Admin4
+
+O `admin4-webkit.zst` traz o SDK em `admin/share/webkit/`, pronto para extrair em `/`. Há duas formas de
+usar:
+
+- **Por HTTP:** o `share/webkit/install.sh` dos módulos baixa `https://sdk.tmsoft.com.br/admin4-webkit.zst`,
+  endereço atendido por este container, e confere o `.sha256`.
+- **Num Dockerfile**, direto da imagem, no mesmo caminho da antiga `tmsoftbrasil/admin4-webkit`:
+
+```dockerfile
+FROM tmsoftbrasil/admin4-webkit-bundle:latest AS webkit
+RUN cp /wwwroot/sdk/htdocs/admin4-webkit.zst /opt/admin4-webkit.zst
+
+FROM debian:13.4
+COPY --from=webkit /opt/admin4-webkit.zst /opt/admin4-webkit.zst
+RUN tar -xf /opt/admin4-webkit.zst -C /
+```
+
+O `tar` precisa do `zstd` instalado. O pacote não tem os assets retidos por licença, como os ícones
+`flat-cisco-*` ([specs/003](../../specs/003-assets-de-terceiros.md)).
 
 ## Scripts
 
