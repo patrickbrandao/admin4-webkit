@@ -1,7 +1,7 @@
 # 005 — Container webkit-bundle
 
-**A imagem pública `tmsoftbrasil/admin4-webkit-bundle` sai sempre de uma release, só com o que pode ser
-distribuído.**
+**A imagem `tmsoftbrasil/admin4-webkit-bundle` sai sempre de uma release. A página e o `sdk.zip` têm só o
+que é público; o `admin4-webkit.zst` é completo, para os projetos Admin4.**
 
 Fontes em `docker/webkit-bundle/`; o uso está no [README](../docker/webkit-bundle/README.md) da pasta.
 
@@ -17,9 +17,13 @@ sem release e árvore com alterações. O GitHub Actions não publica a imagem: 
 
 - **O contexto do build é uma lista do que entra** (`Dockerfile.dockerignore`), nunca do que sai. O
   `.env`, o `.git` e o `tmp/` ficam de fora por construção.
-- Na máquina do autor existem os assets retidos ([003](003-assets-de-terceiros.md)). Eles estão
-  excluídos no `Dockerfile.dockerignore`, e o Dockerfile aborta se algum passar. Ao reter um asset novo,
-  atualize os dois, além do `.gitignore`.
+- Os assets retidos ([003](003-assets-de-terceiros.md)) entram **somente** no `admin4-webkit.zst`. O
+  Dockerfile compila o pacote com todos eles e os apaga antes de montar a página e o `sdk.zip`. Aborta se
+  sobrar algum na parte pública ou se faltar algum no pacote.
+- A lista está na variável `HELD` do Dockerfile. Ao reter um asset novo, atualize-a junto com o
+  `.gitignore`.
+- A imagem é compilada na máquina do autor, a única com esses arquivos. Num clone do GitHub o build
+  aborta, a menos que se use `PRIVATE_ASSETS=no`, que gera o pacote sem eles.
 - A imagem final tem só nginx, php-fpm e `php-mbstring`. Ferramentas de compilação ficam no estágio
   `compiler`. Exemplo que precise de outra extensão do PHP deve ser reescrito antes de aumentar a imagem.
 - O SDK é compilado pelo mesmo `make.sh` das releases.

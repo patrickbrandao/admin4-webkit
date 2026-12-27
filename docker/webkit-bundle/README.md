@@ -34,14 +34,17 @@ COPY --from=webkit /opt/admin4-webkit.zst /opt/admin4-webkit.zst
 RUN tar -xf /opt/admin4-webkit.zst -C /
 ```
 
-O `tar` precisa do `zstd` instalado. O pacote não tem os assets retidos por licença, como os ícones
-`flat-cisco-*` ([specs/003](../../specs/003-assets-de-terceiros.md)).
+O `tar` precisa do `zstd` instalado.
+
+Este pacote é para uso nos projetos Admin4 e vem completo: inclui os sons, emojis e ícones que não fazem
+parte do projeto público e **não estão sob a licença MIT** ([specs/003](../../specs/003-assets-de-terceiros.md)).
+A página, o `sdk.zip` e os pacotes das releases do GitHub não os têm.
 
 ## Scripts
 
 | Script | O que faz |
 |---|---|
-| `build.sh` | cria a imagem local; `PLATFORMS=linux/amd64` limita a arquitetura |
+| `build.sh` | cria a imagem local; `PLATFORMS=linux/amd64` limita a arquitetura; `PRIVATE_ASSETS=no` compila num clone do GitHub |
 | `test.sh` | sobe a imagem local na porta 8090 e confere todas as páginas, exemplos e downloads |
 | `hub.sh` | publica no Docker Hub a imagem da release atual |
 | `run.sh` | roda em produção, atrás do Traefik, na rede `network_public` |

@@ -24,8 +24,14 @@ Consequências:
 - `git clean -x` apaga esses arquivos. Há uma cópia em `tmp/assets-locais-20261227.tgz`, também fora
   do git, e na branch local `historico-privado`.
 
-O `release.sh` recusa a publicação se algum arquivo ignorado estiver versionado. A imagem Docker tem a
-própria lista, em `docker/webkit-bundle/Dockerfile.dockerignore` ([005](005-container-webkit-bundle.md)).
+O `release.sh` recusa a publicação se algum arquivo ignorado estiver versionado.
+
+## Exceção: o `admin4-webkit.zst` da imagem webkit-bundle
+
+Por decisão do autor (2026-12-27), esse pacote leva **todos** os assets retidos, porque os módulos do
+Admin4 ainda os usam. A exceção vale só para ele: repositório, releases do GitHub, página de
+demonstração e `sdk.zip` continuam sem os arquivos. O autor decidirá como substituí-los nos módulos.
+Detalhes em [005](005-container-webkit-bundle.md).
 
 ## Origem não identificada
 

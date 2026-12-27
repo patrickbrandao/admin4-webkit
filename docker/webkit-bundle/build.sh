@@ -4,6 +4,7 @@
 #
 #   ./build.sh                                imagem para amd64 e arm64
 #   PLATFORMS=linux/amd64 ./build.sh          uma arquitetura so
+#   PRIVATE_ASSETS=no ./build.sh              num clone do GitHub, sem os assets retidos
 #   ./build.sh --no-cache                     argumentos extras vao para o docker build
 
     IMAGE="admin4-webkit-bundle";
@@ -27,6 +28,7 @@
         "$@" \
         --platform "$PLATFORMS" \
         --build-arg "SDK_VERSION=$VERSION" \
+        --build-arg "PRIVATE_ASSETS=${PRIVATE_ASSETS:-yes}" \
         -f docker/webkit-bundle/Dockerfile \
         -t $IMAGE:latest \
         -t $IMAGE:$VERSION || _abort "falha ao criar a imagem $IMAGE" 11;

@@ -21,6 +21,10 @@
     # O resultado nao depende de arquitetura: compila sempre na nativa
     FROM        --platform=$BUILDPLATFORM alpine:3.25 AS compiler
     ARG         SDK_VERSION=""
+    # yes = abortar se os assets retidos nao estiverem no disco (clone do GitHub)
+    ARG         PRIVATE_ASSETS="yes"
+    # assets fora do projeto publico: manter igual ao .gitignore
+    ENV         HELD="assets/(sounds|emoji)/.|assets/neticons/(flat-cisco|cisco|x3d)-|assets/smallicons/(flat-cisco-|bank-[0-9])"
 
     # coreutils, findutils e tar: o make.sh usa opcoes que o busybox nao tem
     RUN         apk add --no-cache \
@@ -33,6 +37,20 @@
 
     # Compilar com o mesmo make.sh das releases
     RUN         SDK_VERSION="$SDK_VERSION" sh ./make.sh
+
+    # O admin4-webkit.zst ja esta pronto, com todos os assets. A partir daqui e' a
+    # parte publica (pagina e sdk.zip): retirar os retidos
+    RUN         ( \
+                    cd /run/sdk-web/web || exit 26; \
+                    find assets -type f | grep -E "$HELD" > /tmp/held.txt; \
+                    echo "# Assets retidos, somente no admin4-webkit.zst: $(wc -l < /tmp/held.txt)"; \
+                    [ -s /tmp/held.txt ] || [ "$PRIVATE_ASSETS" = "no" ] || { \
+                        echo "Fatal, sem os assets retidos (num clone publico use PRIVATE_ASSETS=no)"; \
+                        exit 27; \
+                    }; \
+                    tr '\n' '\0' < /tmp/held.txt | xargs -0 -r rm -f || exit 28; \
+                    rm -rf assets/sounds assets/emoji; \
+                )
 
     # Minificar. Sem --format/--bundle o esbuild preserva os nomes globais,
     # que sao a API publica do SDK. O aviso de autoria volta pelo --banner.
@@ -85,10 +103,12 @@
                     chmod 0755 /bundle/opt/docker-boot.sh; \
                 )
 
-    # A imagem e' publica: abortar se entrou algo retido por licenca
+    # Pagina e sdk.zip: abortar se sobrou algo retido por licenca
     # (specs/003-assets-de-terceiros.md) ou arquivo privado do projeto
     RUN         ( \
-                    find /bundle | grep -E 'assets/(sounds|emoji)(/|$)|cisco-|/x3d-|/bank-[0-9]|/\.(env|git|DS_Store)' && { \
+                    unzip -l /bundle/admin/wwwroot/webkit/download/sdk.zip > /tmp/public.txt || exit 52; \
+                    find /bundle >> /tmp/public.txt; \
+                    grep -E "$HELD|/\.(env|git|DS_Store)" /tmp/public.txt && { \
                         echo "Fatal, arquivo que nao pode ser distribuido"; \
                         exit 51; \
                     }; \
@@ -111,8 +131,9 @@
                     grep -vE '^\./(admin/(share/(webkit/.*)?)?)?$' /tmp/pkg.txt && { \
                         echo "Fatal, caminho fora de admin/share/webkit/"; exit 65; \
                     }; \
-                    grep -E 'assets/(sounds|emoji)/|cisco-|/x3d-|/bank-[0-9]' /tmp/pkg.txt && { \
-                        echo "Fatal, arquivo que nao pode ser distribuido"; exit 66; \
+                    sed 's#^#./admin/share/webkit/#' /tmp/held.txt | sort > /tmp/want.txt; \
+                    sort /tmp/pkg.txt | comm -23 /tmp/want.txt - | grep . && { \
+                        echo "Fatal, asset retido ausente no admin4-webkit.zst"; exit 66; \
                     }; \
                     true; \
                 )

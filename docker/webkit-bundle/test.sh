@@ -44,6 +44,15 @@
     [ "$SUM" = "$PKG  admin4-webkit.zst" ] || _fail "admin4-webkit.zst nao confere com o .sha256";
     docker exec $NAME sh -c 'cd /wwwroot/sdk/htdocs && sha256sum -c admin4-webkit.zst.sha256' >/dev/null || \
         _fail "admin4-webkit.zst ausente ou corrompido na imagem";
+    # completo no pacote (sons, emojis, cisco, x3d, bancos), ausente na pagina
+    [ "$(_code /web/assets/smallicons/flat-cisco-router.png)" = "404" ] || _fail "asset retido exposto na pagina";
+    curl -s "$URL/admin4-webkit.zst" | docker run --rm -i alpine:3.25 sh -c \
+        'apk add -q --no-cache tar zstd >/dev/null 2>&1; cat > /p.zst; tar -tf /p.zst' > /tmp/$NAME.txt;
+    for f in sounds/alarm-ok.mp3 emoji/bomb.png smallicons/flat-cisco-router.png \
+             neticons/cisco- neticons/flat-cisco- neticons/x3d- smallicons/bank-; do
+        grep -qF "./admin/share/webkit/assets/$f" /tmp/$NAME.txt || _fail "ausente no admin4-webkit.zst: $f";
+    done;
+    rm -f /tmp/$NAME.txt;
 
 # Todas as paginas, 8 por vez: a inicial, os indices, os exemplos, o codigo de cada
 # um e os dados remotos que eles usam
