@@ -23,6 +23,9 @@ body {
 .demo-card { box-sizing: border-box; min-width: 0; padding: 16px; border: 1px solid #e3e7ee; border-radius: 10px; background: #fff; }
 .demo-card + .demo-card { margin-top: 16px; }
 .demo-grid > .demo-card { margin-top: 0; }
+/* fundo escuro, para os estilos feitos para ele (minui-dark, xmim...) */
+.demo-card.demo-dark { border-color: #2a2a2e; background: #0c0c0e; color: #c4c4c9; }
+.demo-dark .demo-label, .demo-dark .demo-output { color: #9a9aa2; }
 .demo-stack { display: flex; flex-direction: column; gap: 16px; }
 .demo-stack > .demo-card { margin-top: 0; }
 .demo-flow { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; }

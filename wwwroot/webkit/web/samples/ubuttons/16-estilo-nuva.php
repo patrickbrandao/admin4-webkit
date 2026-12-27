@@ -1,0 +1,76 @@
+<?php
+	// @title: Estilo nuva
+	// @description: Botões no estilo nuva (texto com ícone médio): os quatro status, sem ícone e com título e alinhamento à direita.
+?>
+<script language="javascript">
+
+	function widget_boot(){
+
+//@script-start
+
+	var _click = function(_nid, _bid, _obj){
+		stdlib.set_html('ub_log', 'clique: ' + _bid + ' (' + _obj.label + ')');
+	};
+
+	// 1. status do botao, com icone
+	ubuttons('ub_status', {
+		style: 'nuva',
+		menu: {
+			salvar: { label: 'Salvar', icon: 'disk', status: 'default', description: 'Status default' },
+			incluir: { label: 'Incluir', icon: 'download', description: 'Status enabled' },
+			cancelar: { label: 'Cancelar', icon: 'mail', status: 'cancel', description: 'Status cancel' },
+			bloqueado: { label: 'Bloqueado', icon: 'link', status: 'disabled', description: 'Status disabled' }
+		},
+		onclick: _click
+	});
+
+	// 2. sem icone
+	ubuttons('ub_text', {
+		style: 'nuva',
+		menu: {
+			confirmar: { label: 'Confirmar', status: 'default' },
+			depois: { label: 'Depois' },
+			nunca: { label: 'Nunca', status: 'cancel' }
+		},
+		onclick: _click
+	});
+
+	// 3. titulo e alinhamento
+	ubuttons('ub_title', {
+		style: 'nuva',
+		title: 'Registros',
+		align: 'right',
+		menu: {
+			atualizar: { label: 'Atualizar', icon: 'server' },
+			novo: { label: 'Novo', icon: 'download' }
+		},
+		onclick: _click
+	});
+
+//@script-end
+
+	}
+
+	startup_function = widget_boot;
+
+</script>
+
+<!-- //@html-start -->
+
+<div class="demo-stack">
+	<div class="demo-card demo-scroll">
+		<p class="demo-label">Status: default, enabled, cancel e disabled</p>
+		<div id="ub_status"></div>
+	</div>
+	<div class="demo-card demo-scroll">
+		<p class="demo-label">Sem ícone</p>
+		<div id="ub_text"></div>
+	</div>
+	<div class="demo-card demo-scroll">
+		<p class="demo-label">Título e alinhamento à direita</p>
+		<div id="ub_title"></div>
+	</div>
+</div>
+<div class="demo-output" id="ub_log">Clique em um botão.</div>
+
+<!-- //@html-end -->

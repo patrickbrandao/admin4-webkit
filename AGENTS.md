@@ -215,6 +215,10 @@ Para um widget novo, a página de exemplo é parte do entregável (veja abaixo).
    Para arrumar o HTML use as classes `demo-*` de `_shared/page.css` (`demo-card`, `demo-grid`,
    `demo-stack`, `demo-flow`, `demo-label`, `demo-note`, `demo-output`, `demo-button`...); elas
    são só da demo e não existem no SDK.
+   **Um exemplo por estilo:** cada valor de `style` de um componente tem página própria,
+   `NN-estilo-<estilo>.php`, com título `Estilo <estilo>`. Estilo novo entra junto com a página
+   dele. Componente de estilo único fica coberto pelos exemplos comuns. Estilo feito para fundo
+   escuro (`minui-dark`, `xmim`) vai num `demo-card demo-dark`.
    **Debug:** não há área de debug na página. `stdlib.logit()`/`stdlib.debug()` escrevem num
    `#debug` oculto do iframe e a moldura mostra as linhas numa janela `wide` aberta pelo botão
    Debug do cabeçalho. Ela abre sozinha nos exemplos que chamam uma dessas funções; use
@@ -244,8 +248,7 @@ pastas `jrpc/` dos outros módulos Admin4, uma por técnica ou estilo. Regras de
 
 Widgets existentes: `fieldset glib jchart jframe jgauge jgrid jinterface jitem jline
 jmainmenu jpage jprogress jslider jsmenu jstab jstree jtable jtree jwtable ubuttons
-udialog uform unotify wide`. Quatro (`glib`, `jframe`, `jline`, `jpage`) ainda não têm
-pasta de exemplos em `samples/`.
+udialog uform unotify wide`. Todos têm pasta de exemplos em `samples/`.
 
 Para árvores novas prefira o `jtree` ao `jstree`: aceita o mesmo menu, tem `icon_size`
 (16, 18, 20, 24px...) e código procedural. As medidas são calculadas em `jtree_sizes()` e

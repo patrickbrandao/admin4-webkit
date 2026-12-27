@@ -1,0 +1,37 @@
+<?php
+	// @title: Estilo dot
+	// @description: Quadros no estilo dot (divisor com alça pontilhada), disponível só na divisão lado a lado.
+?>
+<script language="javascript">
+
+	function widget_boot(){
+
+//@script-start
+
+	// dois quadros lado a lado; arraste o divisor para mudar a largura
+	jframe('jf_v', {
+		style: 'dot',
+		layout: 'vertical',
+		width: '100%', height: 240,
+		frames: {
+			menu: { width: '30%', min_width: 120, html: '<div style="padding: 12px;">Menu</div>' },
+			palco: { min_width: 200, html: '<div style="padding: 12px;">Conteúdo</div>' }
+		}
+	});
+
+//@script-end
+
+	}
+
+	startup_function = widget_boot;
+
+</script>
+
+<!-- //@html-start -->
+
+<div class="demo-card">
+	<p class="demo-label">Lado a lado (layout: vertical)</p>
+	<div id="jf_v"></div>
+</div>
+
+<!-- //@html-end -->
