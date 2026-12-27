@@ -30,6 +30,13 @@ jobs:
           ref: refs/tags/${{ github.event.release.tag_name || inputs.tag }}
           persist-credentials: false
 
+      # ao refazer uma release antiga, os fontes sao os da tag e o build e' o atual
+      - name: Usar o make.sh da main
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          git fetch --depth 1 origin main
+          git checkout FETCH_HEAD -- make.sh
+
       - name: Compilar
         run: sudo env SDK_VERSION="${TAG#v}" ./make.sh
 

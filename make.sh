@@ -11,13 +11,17 @@
         cd "$1" || _abort "Incapaz de acessar o diretorio '$1', erro $?." 19;
     };
     # implodir arquivos
+    # A saida costuma ficar na mesma pasta e com a mesma extensao das partes. Ela e'
+    # gravada como .part e renomeada no fim: se nascesse com o nome final, o ls podia
+    # lista-la como mais uma parte, e o implode_files apagava o proprio resultado.
     join_files(){
         jfdir="$1";
         jfext="$2"
         jfout="$3";
         cdfolder "$jfdir";
         echo "# - join_files: $jfdir ($jfext) -> $jfout";
-        ls -1 *.$jfext | sort | while read f; do cat "$f"; done > $jfout;
+        ls -1 *.$jfext | sort | while read f; do cat "$f"; done > "$jfout.part";
+        mv -f "$jfout.part" "$jfout" || _abort "Falha ao gravar $jfout" 25;
     };
     # unificar arquivos (deleta as partes)
     implode_files(){
@@ -26,7 +30,8 @@
         jfout="$3";
         cdfolder "$jfdir";
         echo "# - join_files: $jfdir ($jfext) -> $jfout";
-        ls -1 *.$jfext | sort | while read f; do cat "$f"; rm -f "$f"; done > $jfout;
+        ls -1 *.$jfext | sort | while read f; do cat "$f"; rm -f "$f"; done > "$jfout.part";
+        mv -f "$jfout.part" "$jfout" || _abort "Falha ao gravar $jfout" 25;
     };
 
 # 1 - pasta principal dos fontes
