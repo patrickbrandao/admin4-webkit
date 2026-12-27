@@ -1,0 +1,237 @@
+/* LEGADO: icones 64x64 por classe bi-<nome> (ver 60-smallicons.css) */
+
+/* padroes de componentes */
+.bi-default, .bi-info {background-image:url(/web/assets/bigicons/info.png);}
+
+.bi-add {background-image: url(/web/assets/bigicons/add.png); }
+.bi-bag-blue {background-image: url(/web/assets/bigicons/bag-blue.png); }
+.bi-bag-red {background-image: url(/web/assets/bigicons/bag-red.png); }
+.bi-bag {background-image: url(/web/assets/bigicons/bag.png); }
+.bi-barcode {background-image: url(/web/assets/bigicons/barcode.png); }
+.bi-school-board, .bi-board {background-image: url(/web/assets/bigicons/school-board.png); }
+
+.bi-ballon-green {background-image: url(/web/assets/bigicons/ballon-green.png); }
+.bi-blocked {background-image: url(/web/assets/bigicons/blocked.png); }
+.bi-boxclosed-rar {background-image: url(/web/assets/bigicons/boxclosed-rar.png); }
+.bi-boxclosed-tar {background-image: url(/web/assets/bigicons/boxclosed-tar.png); }
+.bi-boxclosed-zip {background-image: url(/web/assets/bigicons/boxclosed-zip.png); }
+.bi-boxmetal-black {background-image: url(/web/assets/bigicons/boxmetal-black.png); }
+.bi-boxmetal-blue {background-image: url(/web/assets/bigicons/boxmetal-blue.png); }
+.bi-boxmetal-orange {background-image: url(/web/assets/bigicons/boxmetal-orange.png); }
+.bi-boxmetal-wood {background-image: url(/web/assets/bigicons/boxmetal-wood.png); }
+.bi-boxmetal {background-image: url(/web/assets/bigicons/boxmetal.png); }
+.bi-boxpaper-black {background-image: url(/web/assets/bigicons/boxpaper-black.png); }
+.bi-boxpaper-blue {background-image: url(/web/assets/bigicons/boxpaper-blue.png); }
+.bi-boxpaper-green {background-image: url(/web/assets/bigicons/boxpaper-green.png); }
+.bi-boxpaper-open-black {background-image: url(/web/assets/bigicons/boxpaper-open-black.png); }
+.bi-boxpaper-open-blue {background-image: url(/web/assets/bigicons/boxpaper-open-blue.png); }
+.bi-boxpaper-openfiles-black {background-image: url(/web/assets/bigicons/boxpaper-openfiles-black.png); }
+.bi-boxpaper-openfiles-blue {background-image: url(/web/assets/bigicons/boxpaper-openfiles-blue.png); }
+.bi-boxpaper-openfiles-green {background-image: url(/web/assets/bigicons/boxpaper-openfiles-green.png); }
+
+.bi-mboard-gray {background-image: url(/web/assets/bigicons/mboard-gray.png); }
+.bi-mboard-green {background-image: url(/web/assets/bigicons/mboard-green.png); }
+.bi-pci-board {background-image: url(/web/assets/bigicons/pci-board.png); }
+
+.bi-boxwood-open {background-image: url(/web/assets/bigicons/boxwood-open.png); }
+.bi-boxwood {background-image: url(/web/assets/bigicons/boxwood.png); }
+.bi-bulb-off {background-image: url(/web/assets/bigicons/bulb-off.png); }
+.bi-bulb-on {background-image: url(/web/assets/bigicons/bulb-on.png); }
+
+.bi-cd-fire {background-image: url(/web/assets/bigicons/cd-fire.png); }
+
+.bi-hive {background-image: url(/web/assets/bigicons/hive64.png); }
+
+.bi-mail-contact {background-image: url(/web/assets/bigicons/mail-contact.png); }
+
+.bi-user-orange-add {background-image: url(/web/assets/bigicons/user-orange-add.png); }
+.bi-users-unknow {background-image: url(/web/assets/bigicons/users-unknow.png); }
+.bi-glass-users {background-image: url(/web/assets/bigicons/glass-users.png); }
+.bi-wallet-open {background-image: url(/web/assets/bigicons/wallet-open.png); }
+.bi-note-info {background-image: url(/web/assets/bigicons/note-info.png); }
+
+
+.bi-cancel {background-image: url(/web/assets/bigicons/cancel.png); }
+.bi-cart-full {background-image: url(/web/assets/bigicons/cart-full.png); }
+.bi-cart-good {background-image: url(/web/assets/bigicons/cart-good.png); }
+.bi-cart {background-image: url(/web/assets/bigicons/cart.png); }
+.bi-cat {background-image: url(/web/assets/bigicons/cat.png); }
+.bi-catalog {background-image: url(/web/assets/bigicons/catalog.png); }
+.bi-chat-box {background-image: url(/web/assets/bigicons/chat-box.png); }
+.bi-chat {background-image: url(/web/assets/bigicons/chat.png); }
+.bi-chatb {background-image: url(/web/assets/bigicons/chatb.png); }
+.bi-chats {background-image: url(/web/assets/bigicons/chats.png); }
+.bi-chart-bar {background-image: url(/web/assets/bigicons/chart-bar.png); }
+.bi-chart-line {background-image: url(/web/assets/bigicons/chart-line.png); }
+.bi-checkbox {background-image: url(/web/assets/bigicons/checkbox.png); }
+
+.bi-hp-sorting-hat {background-image: url(/web/assets/bigicons/hp-sorting-hat.png); }
+.bi-graduation-hat {background-image: url(/web/assets/bigicons/graduation-hat.png); }
+
+.bi-bomb-linux {background-image: url(/web/assets/bigicons/bomb-linux.png); }
+.bi-color-pick {background-image: url(/web/assets/bigicons/color-pick.png); }
+.bi-flask {background-image: url(/web/assets/bigicons/flask.png); }
+.bi-hat-magic {background-image: url(/web/assets/bigicons/hat-magic.png); }
+.bi-hat-white {background-image: url(/web/assets/bigicons/hat-white.png); }
+.bi-hat-wizzard {background-image: url(/web/assets/bigicons/hat-wizzard.png); }
+.bi-medal {background-image: url(/web/assets/bigicons/medal.png); }
+.bi-trophy {background-image: url(/web/assets/bigicons/trophy.png); }
+.bi-user-black {background-image: url(/web/assets/bigicons/user-black.png); }
+.bi-user-dark-blus {background-image: url(/web/assets/bigicons/user-dark-blus.png); }
+.bi-user-green {background-image: url(/web/assets/bigicons/user-green.png); }
+.bi-user-red {background-image: url(/web/assets/bigicons/user-red.png); }
+.bi-world-magic-img {background-image: url(/web/assets/bigicons/world-magic-img.png); }
+.bi-world-socket {background-image: url(/web/assets/bigicons/world-socket.png); }
+.bi-world-update {background-image: url(/web/assets/bigicons/world-update.png); }
+
+
+.bi-clients {background-image: url(/web/assets/bigicons/clients.png); }
+.bi-clock-modern {background-image: url(/web/assets/bigicons/clock-modern.png); }
+.bi-clock-off {background-image: url(/web/assets/bigicons/clock-off.png); }
+.bi-clock-red {background-image: url(/web/assets/bigicons/clock-red.png); }
+.bi-clock-yellow {background-image: url(/web/assets/bigicons/clock-yellow.png); }
+.bi-confirm {background-image: url(/web/assets/bigicons/confirm.png); }
+.bi-contacts {background-image: url(/web/assets/bigicons/contacts.png); }
+
+.bi-creditcard {background-image: url(/web/assets/bigicons/creditcard.png); }
+
+
+.bi-creditcard-visa {background-image: url(/web/assets/bigicons/creditcard-visa.png); }
+.bi-creditcard-mastercard {background-image: url(/web/assets/bigicons/creditcard-mastercard.png); }
+
+
+.bi-datacenter {background-image: url(/web/assets/bigicons/datacenter.png); }
+.bi-directory-class {background-image: url(/web/assets/bigicons/directory-class.png); }
+
+.bi-documentation {background-image: url(/web/assets/bigicons/documentation.png); }
+.bi-email-open {background-image: url(/web/assets/bigicons/email-open.png); }
+.bi-eraser {background-image: url(/web/assets/bigicons/eraser.png); }
+
+.bi-cancel {background-image: url(/web/assets/bigicons/cancel.png); }
+
+.bi-exit {background-image: url(/web/assets/bigicons/exit.png); }
+.bi-flag {background-image: url(/web/assets/bigicons/flag.png); }
+
+.bi-group {background-image: url(/web/assets/bigicons/group.png); }
+.bi-group-off {background-image: url(/web/assets/bigicons/group-off.png); }
+
+.bi-globe1 {background-image: url(/web/assets/bigicons/globe1.png); }
+.bi-globe2 {background-image: url(/web/assets/bigicons/globe2.png); }
+
+.bi-help {background-image: url(/web/assets/bigicons/help.png); }
+.bi-key3d {background-image: url(/web/assets/bigicons/key3d.png); }
+.bi-key {background-image: url(/web/assets/bigicons/key.png); }
+
+.bi-map {background-image: url(/web/assets/bigicons/map.png); }
+.bi-money-chart {background-image: url(/web/assets/bigicons/money-chart.png); }
+
+
+.bi-message {background-image: url(/web/assets/bigicons/message.png); }
+.bi-message-ballon {background-image: url(/web/assets/bigicons/message-ballon.png); }
+
+.bi-network {background-image: url(/web/assets/bigicons/network.png); }
+.bi-network-local {background-image: url(/web/assets/bigicons/network-local.png); }
+
+.bi-paypal {background-image: url(/web/assets/bigicons/paypal.png); }
+.bi-photo-view {background-image: url(/web/assets/bigicons/photo-view.png); }
+
+.bi-refresh {background-image: url(/web/assets/bigicons/refresh.png); }
+.bi-recycle-full {background-image: url(/web/assets/bigicons/recycle-full.png); }
+
+.bi-robot-cleaner {background-image: url(/web/assets/bigicons/robot-cleaner.png); }
+.bi-robot-cleaner-angry {background-image: url(/web/assets/bigicons/robot-cleaner-angry.png); }
+
+.bi-sack-blue {background-image: url(/web/assets/bigicons/sack-blue.png); }
+.bi-service-bell {background-image: url(/web/assets/bigicons/service-bell.png); }
+.bi-share-world {background-image: url(/web/assets/bigicons/share-world.png); }
+
+.bi-tag-blue {background-image: url(/web/assets/bigicons/tag-blue.png); }
+.bi-tag-green {background-image: url(/web/assets/bigicons/tag-green.png); }
+.bi-tag-red {background-image: url(/web/assets/bigicons/tag-red.png); }
+.bi-tag-orange {background-image: url(/web/assets/bigicons/tag-orange.png); }
+.bi-tasks {background-image: url(/web/assets/bigicons/tasks.png); }
+.bi-truck-blue {background-image: url(/web/assets/bigicons/truck-blue.png); }
+.bi-truck-red {background-image: url(/web/assets/bigicons/truck-red.png); }
+.bi-truck {background-image: url(/web/assets/bigicons/truck.png); }
+.bi-twitter-mark {background-image: url(/web/assets/bigicons/twitter-mark.png); }
+
+
+.bi-user-info {background-image: url(/web/assets/bigicons/user-info.png); }
+.bi-user-boss {background-image: url(/web/assets/bigicons/user-boss.png); }
+.bi-user-female {background-image: url(/web/assets/bigicons/user-female.png); }
+.bi-user-headset {background-image: url(/web/assets/bigicons/user-headset.png); }
+.bi-user {background-image: url(/web/assets/bigicons/user.png); }
+.bi-wallet-empty {background-image: url(/web/assets/bigicons/wallet-empty.png); }
+.bi-wallet-manager {background-image: url(/web/assets/bigicons/wallet-manager.png); }
+.bi-wallet {background-image: url(/web/assets/bigicons/wallet.png); }
+.bi-warning {background-image: url(/web/assets/bigicons/warning.png); }
+.bi-write {background-image: url(/web/assets/bigicons/write.png); }
+
+.bi-web {background-image: url(/web/assets/bigicons/web.png); }
+.bi-fingerpring-round {background-image: url(/web/assets/bigicons/fingerpring-round.png); }
+
+.bi-bug {background-image: url(/web/assets/bigicons/bug.png); }
+.bi-bomb {background-image: url(/web/assets/bigicons/bomb.png); }
+.bi-clock {background-image: url(/web/assets/bigicons/clock.png); }
+.bi-ghost {background-image: url(/web/assets/bigicons/ghost.png); }
+
+.bi-terminal {background-image: url(/web/assets/bigicons/terminal.png); }
+.bi-sys-graph {background-image: url(/web/assets/bigicons/sys-graph.png); }
+.bi-sys-mon {background-image: url(/web/assets/bigicons/sys-mon.png); }
+.bi-app-mon {background-image: url(/web/assets/bigicons/app-mon.png); }
+
+.bi-certificate {background-image: url(/web/assets/bigicons/certificate.png); }
+.bi-license, .bi-serial {background-image: url(/web/assets/bigicons/license.png); }
+.bi-language {background-image: url(/web/assets/bigicons/language.png); }
+.bi-pipe, .bi-bandwidth {background-image: url(/web/assets/bigicons/pipe.png); }
+
+.bi-vcalendar {background-image: url(/web/assets/bigicons/vcalendar.png); }
+.bi-vcard {background-image: url(/web/assets/bigicons/vcard.png); }
+.bi-dia {background-image: url(/web/assets/bigicons/dia.png); }
+
+
+.bi-binoculars, .bi-find, .bi-lookup {background-image: url(/web/assets/bigicons/find.png); }
+.bi-star, .bi-best, .bi-good {background-image: url(/web/assets/bigicons/star.png); }
+
+.bi-button-timer {background-image: url(/web/assets/bigicons/button-timer.png); }
+.bi-button-shutdown {background-image: url(/web/assets/bigicons/button-shutdown.png); }
+.bi-button-red {background-image: url(/web/assets/bigicons/button-red.png); }
+.bi-button-green {background-image: url(/web/assets/bigicons/button-green.png); }
+.bi-button-search {background-image: url(/web/assets/bigicons/button-search.png); }
+.bi-button-info {background-image: url(/web/assets/bigicons/button-info.png); }
+.bi-ball-error, .bi-error {background-image: url(/web/assets/bigicons/ball-error.png); }
+.bi-ball-check {background-image: url(/web/assets/bigicons/ball-check.png); }
+.bi-box-whitefgreen {background-image: url(/web/assets/bigicons/box-whitefgreen.png); }
+
+.bi-forbidden {background-image: url(/web/assets/bigicons/forbidden.png); }
+
+.bi-lighblue-checked {background-image: url(/web/assets/bigicons/lighblue-checked.png); }
+.bi-lighblue-target {background-image: url(/web/assets/bigicons/lighblue-target.png); }
+.bi-lighblue-targets {background-image: url(/web/assets/bigicons/lighblue-targets.png); }
+.bi-orange-block {background-image: url(/web/assets/bigicons/orange-block.png); }
+.bi-orange-down {background-image: url(/web/assets/bigicons/orange-down.png); }
+.bi-orange-error {background-image: url(/web/assets/bigicons/orange-error.png); }
+.bi-orange-left {background-image: url(/web/assets/bigicons/orange-left.png); }
+.bi-orange-right {background-image: url(/web/assets/bigicons/orange-right.png); }
+.bi-orange-up {background-image: url(/web/assets/bigicons/orange-up.png); }
+
+
+.bi-telegram {background-image: url(/web/assets/bigicons/telegram.png); }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,209 @@
+/*
+
+	janela de letras pequenas predominantemente branca
+
+*/
+
+/* estilo de janela simples, modelo IM */
+
+/* classe do div mestre, dono da janela */
+div.wide_style_white {}
+
+/* estado ativado/desativado da janela */
+/* ambos, propriedades comuns */
+div.wide_style_white.wide_enabled, div.wide_style_white.wide_disabled { position: absolute; border: none; }
+/* borda e fundo da janela ativa */
+div.wide_style_white.wide_enabled {
+	-webkit-box-shadow: rgba(30, 30, 30, 0.109804) 3px 3px 3px 0px;
+	box-shadow: 3px 3px 3px 0px rgba(30, 30, 30, 0.13);
+}
+/* borda e fundo da janela desativada */
+div.wide_style_white.wide_disabled {
+	-webkit-box-shadow: rgba(20, 20, 20, 0.10) 2px 2px 2px 0px;
+	box-shadow: 2px 2px 2px 0px rgba(20, 20, 20, 0.10);
+}
+
+/* ativado */
+div.wide_style_white .wide_enable {}
+
+/* desativado */
+div.wide_style_white .wide_disable {background-color: #f0f0f0;}
+
+
+/* icone a esquerda */
+div.wide_style_white .wide_icon {}
+
+/* botao de FECHAR */
+	div.wide_style_white .wide_close_btn, div.wide_style_white .wide_close_btn:hover, div.wide_style_white .wide_close_btn:active {
+		border-radius: 100%;
+		right: 6px;
+		top: 8px;
+		height: 13px;
+		width: 13px;
+	}
+	div.wide_style_white .wide_close_btn{border: 1px solid #C62a2a; background: #FB4646;}
+	div.wide_style_white .wide_close_btn:hover{border: 1px solid #C61d1d; background: #EC3535;}
+	div.wide_style_white .wide_close_btn:active{background: #DB2424;}
+	/* botao de janela desativada */
+	/*div.wide_style_white.wide_disabled .wide_close_btn{border: 1px solid #E83f2f; background: #E99;}*/
+	div.wide_style_white.wide_disabled .wide_close_btn{border: 1px solid #777; background: #ccc;}
+	div.wide_style_white.wide_disabled .wide_close_btn:hover{border: 1px solid #C62a2a;background: #F44;}
+	div.wide_style_white.wide_disabled .wide_close_btn:active{background: #DB2424;}
+
+	/* botao de fechar desativado */
+	
+	div.wide_style_white.wide_disabled .wide_close_btn_off, div.wide_style_white.wide_disabled .wide_close_btn_off:hover, div.wide_style_white.wide_disabled .wide_close_btn_off:active,
+	div.wide_style_white .wide_close_btn_off, div.wide_style_white .wide_close_btn_off:hover, div.wide_style_white .wide_close_btn_off:active {
+		border: 1px solid #999; background: #ddd;height: 11px;width: 11px;
+		border-radius: 100%;
+	}
+
+
+/* botao de MINIMIZAR/RESTAURAR */
+	div.wide_style_white .wide_minimize_btn, div.wide_style_white .wide_restore_btn,
+	div.wide_style_white .wide_minimze_btn:hover, div.wide_style_white .wide_restore_btn:hover,
+	div.wide_style_white .wide_minimze_btn:active, div.wide_style_white .wide_restore_btn:active {
+		border-radius: 100%;
+		right: 26px;
+		top: 8px;
+		height: 13px;
+		width: 13px;
+	}
+
+	div.wide_style_white .wide_minimize_btn, div.wide_style_white .wide_restore_btn{border: 1px solid #DC9013; background: #FEB025;}
+	div.wide_style_white .wide_minimize_btn:hover, div.wide_style_white .wide_restore_btn:hover{border: 1px solid #BA7001; background: #DB9012;}
+	div.wide_style_white .wide_minimize_btn:active, div.wide_style_white .wide_restore_btn:active{background: #B97000;}
+
+
+/*	div.wide_style_white.wide_disabled .wide_minimize_btn, div.wide_style_white.wide_disabled .wide_restore_btn{border: 1px solid #DC9013; background: #FEB025;} */
+	div.wide_style_white.wide_disabled .wide_minimize_btn, div.wide_style_white.wide_disabled .wide_restore_btn{border: 1px solid #888; background: #ddd;}
+	div.wide_style_white.wide_disabled .wide_minimize_btn:hover, div.wide_style_white.wide_disabled .wide_restore_btn:hover{border: 1px solid #BA7001;background: #DB9012;}
+	div.wide_style_white.wide_disabled .wide_minimize_btn:active, div.wide_style_white.wide_disabled .wide_restore_btn:active{background: #B97000;}
+
+	/* verde: broder: 1px solid #03900a; background: #25c32d */
+
+
+/* tabela com componentes do titulo */
+div.wide_style_white table.wide_table_title {width: 100%; height: 100%;}
+/* texto do titulo */
+div.wide_style_white div.wide_title {
+	color: #000;
+	font-family: Monaco, Courier New;
+	font-size: 11px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: normal;
+	padding-left: 8px;
+	padding-top: 3px;
+	height: 19px;
+	line-height: none;
+	position: absolute;
+	left: 22px;
+	right: 34px;
+}
+/* titulo de janela desativada */
+div.wide_style_white.wide_disabled div.wide_title {color: #999;}
+
+
+/* conteudo da janela */
+div.wide_style_white div.wide_content, div.wide_style_white div.wide_content_noscroll {
+	width: 100%;
+	height: 100%;
+	padding: 0px;
+	margin: 0px;
+	display: block;
+	vertical-align:top;
+	position: relative;
+	line-height: normal;
+	font-family: 'Lucida Grande', 'Lucida Sans Unicode', Arial, Verdana, sans-serif;
+	font-size: 12px;
+	top: 0px;
+	left: 0px;
+	right: 0px;
+	bottom: 0px;
+}
+div.wide_style_white div.wide_content {overflow: auto;}
+/* celula superior ao conteudo */
+div.wide_style_white .wide_inside {}
+
+div.wide_style_white .wide_icon {margin-top: -6px;}
+div.wide_style_white .wide_title {margin-top: -3px;}
+
+/* tabela que envolve componentes do titulo */
+div.wide_style_white .wide_titledrag {
+	height: 100%;
+	margin: 0px;
+	padding: 0px;
+	width: 100%;
+	border: none;
+}
+div.wide_style_white .wide_titledrag tr { margin: 0px; padding: 0px;}
+/* 
+div.wide_style_white .wide_titledrag td { margin: 0px; padding: 0px;}
+*/
+div.wide_style_white div.wide_content {
+	line-height: normal;
+}
+/* cantos da tabela de moldura */
+div.wide_style_white .first_row, div.wide_style_white .first_row_left, div.wide_style_white .first_row_center, div.wide_style_white .first_row_right {height: 8px;}
+
+/* cantos de partes ativas */
+div.wide_style_white .first_row_left {background-position: 0px 0px;}
+div.wide_style_white .first_row_left, div.wide_style_white .first_row_right, div.wide_style_white .title_row_left, div.wide_style_white .title_row_right, div.wide_style_white .bottom_row_left, div.wide_style_white .bottom_row_right {
+	background-image: url(../ui/wide_white_frameparts.gif);
+}
+/* cantos de partes desativadas */
+div.wide_style_white.wide_disabled .first_row_left, div.wide_style_white.wide_disabled .first_row_right, div.wide_style_white.wide_disabled .title_row_left, div.wide_style_white.wide_disabled .title_row_right, div.wide_style_white.wide_disabled .bottom_row_left, div.wide_style_white.wide_disabled .bottom_row_right {
+	background-image: url(../ui/wide_white_offparts.gif);
+}
+
+
+div.wide_style_white .first_row_left, div.wide_style_white .title_row_left, div.wide_style_white .middle_row_left, div.wide_style_white .bottom_row_left {width: 8px;}
+div.wide_style_white .first_row_center {background-position: 0px 0px;}
+
+/* fundo da barra de titulos ativada */
+div.wide_style_white .first_row_center, div.wide_style_white .title_row_center, div.wide_style_white .bottom_row_center {
+	background-image: url(../ui/wide_white_framehorizontal.gif);
+	background-repeat: repeat-x;
+}
+/* fundo da barra de titulos desativada */
+div.wide_style_white.wide_disabled .first_row_center, div.wide_style_white.wide_disabled .title_row_center, div.wide_style_white.wide_disabled .bottom_row_center {
+	background-image: url("../ui/wide_white_offhorizontal.gif");
+	background-repeat: repeat-x;	
+}
+
+
+div.wide_style_white .first_row_right {background-position: -8px 0px;}
+div.wide_style_white .first_row_right, div.wide_style_white .title_row_right, div.wide_style_white .middle_row_right, div.wide_style_white .bottom_row_right {width: 8px;}
+div.wide_style_white .title_row, div.wide_style_white .title_row_left, div.wide_style_white .title_row_center, div.wide_style_white .title_row_right {height: 22px;}
+div.wide_style_white .title_row_left {background-position: 0px -8px;}
+div.wide_style_white .title_row_center {line-height: 0.5;background-position: 0px -8px;}
+div.wide_style_white .title_row_right {background-position: -8px -8px;}
+div.wide_style_white .middle_row_left {background-position: 0px 0px;}
+div.wide_style_white .middle_row_left, div.wide_style_white .middle_row_right {background-image: url(../ui/wide_white_framevertical.gif);background-repeat: repeat-y;}
+div.wide_style_white .middle_row_center {background: #ffffff;}
+div.wide_style_white .middle_row_right {background-position: -8px 0px;}
+div.wide_style_white .bottom_row, div.wide_style_white .bottom_row_left, div.wide_style_white .bottom_row_center {height: 8px;}
+div.wide_style_white .bottom_row_center {line-height: 0.5;background-position: 0px -30px;}
+div.wide_style_white .bottom_row_right {line-height: 0.5;background-position: -8px -30px;}
+div.wide_style_white .bottom_row_left {line-height: 0.5;background-position: 0px -30px;}
+
+/* celulas do titulo, icone e botao de fechar, respectivamente */
+div.wide_style_white .wide_td_icon {width: 18px;}
+div.wide_style_white .wide_td_title {height: 28px;}
+div.wide_style_white .wide_td_close {width: 19px;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

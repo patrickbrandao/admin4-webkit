@@ -1,0 +1,22 @@
+
+.jsmenu {
+	position: fixed;
+	display: block;
+	z-index: 50000;
+}
+
+
+.jsmenu_item {
+	user-select: none;
+	-moz-user-select: none;
+	-webkit-user-select:none;
+	cursor:default;
+}
+
+/* tabela do loading */
+.jsmenu .jsmenu_table_loader {
+	border: 1px solid #A6945A;
+	background-color:#EEEEEE;
+	padding:0;
+	margin:0;
+}

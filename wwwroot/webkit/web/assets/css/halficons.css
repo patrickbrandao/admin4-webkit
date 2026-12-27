@@ -1,0 +1,39 @@
+/* icones medio-grandes, 48x48, prefixo hicon- */
+
+/* configurador */
+.hicon-icon {background-repeat: no-repeat; }
+.hicon-label-with-icon {background-repeat: no-repeat; padding-left: 52px; min-height: 50px; display: block; }
+
+
+/* rede */
+.hicon-server {background-image:url(/web/assets/halficons/server.png);}
+.hicon-macbookpro {background-image:url(/web/assets/halficons/macbookpro.png);}
+
+.hicon-module {background-image:url(/web/assets/halficons/module.png);}
+
+.hicon-checklist {background-image:url(/web/assets/halficons/checklist.png);}
+.hicon-checklistdone {background-image:url(/web/assets/halficons/checklistdone.png);}
+
+.hicon-listproblem {background-image:url(/web/assets/halficons/listproblem.png);}
+
+.hicon-ballgreen {background-image:url(/web/assets/halficons/ballgreen.png);}
+.hicon-ballred {background-image:url(/web/assets/halficons/ballred.png);}
+.hicon-ballyellow {background-image:url(/web/assets/halficons/ballyellow.png);}
+
+.hicon-hive {background-image:url(/web/assets/halficons/hive48.png);}
+
+.hicon-adjust {background-image:url(/web/assets/halficons/adjust.png);}
+.hicon-at {background-image:url(/web/assets/halficons/at.png);}
+.hicon-bug {background-image:url(/web/assets/halficons/bug.png);}
+.hicon-doorclosed {background-image:url(/web/assets/halficons/doorclosed.png);}
+.hicon-filter {background-image:url(/web/assets/halficons/filter.png);}
+.hicon-halfstatus {background-image:url(/web/assets/halficons/halfstatus.png);}
+.hicon-hfinish {background-image:url(/web/assets/halficons/hfinish.png);}
+.hicon-money {background-image:url(/web/assets/halficons/money.png);}
+.hicon-new {background-image:url(/web/assets/halficons/new.png);}
+.hicon-script {background-image:url(/web/assets/halficons/script.png);}
+.hicon-scriptplay {background-image:url(/web/assets/halficons/scriptplay.png);}
+
+.hicon-scriptrec {background-image:url(/web/assets/halficons/scriptrec.png);}
+.hicon-scriptstop {background-image:url(/web/assets/halficons/scriptstop.png);}
+

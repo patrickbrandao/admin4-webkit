@@ -1,0 +1,215 @@
+/*
+	ubuttons estilo "card" (= "card-light") e "card-dark"
+
+	Cartao vertical: icone 32px, titulo (label), subtitulo (subtitle) e rodape
+	de acao (footer + footer_icon). Medidas e cores do bloco "Download" do Cult UI.
+
+	Largura do cartao: --ubc-width (padrao 184px), ex.: numa classe passada em css:'...'.
+*/
+div.ubuttons_card {
+	--ubc-width: 184px;
+	--ubc-bg: #ffffff;
+	--ubc-ink: #0a0a0a;
+	--ubc-ink-hover: rgba(10, 10, 10, 0.8);
+	--ubc-muted: #737373;
+	--ubc-footer: rgba(10, 10, 10, 0.6);
+	--ubc-focus: #a1a1a1;
+	--ubc-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.06), 0 2px 4px 0 rgba(0, 0, 0, 0.04);
+	--ubc-shadow-hover: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.08), 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+	/* molas do movimento; reserva para navegador sem linear() */
+	--ubc-spring-in: cubic-bezier(0.34, 1.56, 0.64, 1);
+	--ubc-spring-out: cubic-bezier(0.34, 1.3, 0.64, 1);
+
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 0;
+	padding: 4px;
+	font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+/* curvas calculadas da mola do original (massa 1, rigidez 400):
+   in = amortecimento 17 em 0.8s (subir/pressionar); out = amortecimento 25 em 0.6s (voltar) */
+@supports (transition-timing-function: linear(0, 1)) {
+	div.ubuttons_card {
+		--ubc-spring-in: linear(0, 0.071, 0.245, 0.471, 0.702, 0.906, 1.065, 1.168, 1.22, 1.227, 1.202, 1.157, 1.104, 1.052, 1.008, 0.976, 0.956, 0.948, 0.949, 0.957, 0.968, 0.98, 0.992, 1.001, 1.007, 1.011, 1.012, 1.011, 1.009, 1.006, 1.004, 1.001, 0.999, 0.998, 0.997, 0.997, 0.998, 0.998, 0.999, 0.999, 1);
+		--ubc-spring-out: linear(0, 0.067, 0.224, 0.415, 0.604, 0.768, 0.896, 0.987, 1.043, 1.072, 1.081, 1.076, 1.064, 1.048, 1.033, 1.019, 1.009, 1.001, 0.997, 0.994, 0.993, 0.994, 0.995, 0.996, 0.997, 0.998, 0.999, 1, 1, 1, 1);
+	}
+}
+div.ubuttons_card.card_dark {
+	--ubc-bg: #202020;
+	--ubc-ink: #fafafa;
+	--ubc-ink-hover: rgba(250, 250, 250, 0.8);
+	--ubc-muted: #a1a1a1;
+	--ubc-footer: rgba(250, 250, 250, 0.6);
+	--ubc-focus: #737373;
+	--ubc-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 2px -1px rgba(255, 255, 255, 0.03), 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+	--ubc-shadow-hover: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 1px 2px -1px rgba(255, 255, 255, 0.05), 0 2px 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* alinhamento da barra (align) */
+div.ubuttons_card.card_align_center { justify-content: center; }
+div.ubuttons_card.card_align_right { justify-content: flex-end; }
+
+/* titulo da barra: linha propria */
+div.ubuttons_card h2.ubuttons_title {
+	flex: 0 0 100%;
+	margin: 0;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 20px;
+	color: var(--ubc-ink);
+}
+
+/* o cartao */
+div.ubuttons_card button.ubutton_unit {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-start;
+	box-sizing: border-box;
+	width: var(--ubc-width);
+	max-width: 100%;
+	margin: 0;
+	padding: 20px;
+	border: 0;
+	border-radius: 16px;
+	background: var(--ubc-bg);
+	box-shadow: var(--ubc-shadow);
+	color: var(--ubc-ink);
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 20px;
+	letter-spacing: normal;
+	text-align: center;
+	cursor: pointer;
+	outline: 0;
+	transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), translate 0.6s var(--ubc-spring-out), scale 0.6s var(--ubc-spring-out);
+}
+div.ubuttons_card button.ubutton_unit:hover { box-shadow: var(--ubc-shadow-hover); }
+/* movimento: sobe 2px com o mouse em cima, encolhe para 98% ao pressionar */
+@media (hover: hover) {
+	div.ubuttons_card button.ubutton_unit:not(.ubutton_disabled):hover {
+		translate: 0 -2px;
+		transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), translate 0.8s var(--ubc-spring-in), scale 0.6s var(--ubc-spring-out);
+	}
+	/* cobre o vao deixado embaixo, para o cartao nao tremer com o mouse na borda */
+	div.ubuttons_card button.ubutton_unit:not(.ubutton_disabled):hover::after {
+		content: '';
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		height: 3px;
+	}
+}
+div.ubuttons_card button.ubutton_unit:not(.ubutton_disabled):active,
+div.ubuttons_card button.ubutton_unit.ubutton_active:not(.ubutton_disabled) {
+	scale: 0.98;
+	transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), translate 0.8s var(--ubc-spring-in), scale 0.8s var(--ubc-spring-in);
+}
+@media (prefers-reduced-motion: reduce) {
+	div.ubuttons_card button.ubutton_unit:not(.ubutton_disabled) {
+		translate: none !important;
+		scale: none !important;
+	}
+}
+div.ubuttons_card button.ubutton_unit:focus-visible {
+	outline: 2px solid var(--ubc-focus);
+	outline-offset: 2px;
+}
+
+/* conteudo */
+div.ubuttons_card span.ubutton_extra {
+	display: block;
+	max-width: 100%;
+}
+div.ubuttons_card span.ubutton_button_inside {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+}
+div.ubuttons_card span.ubutton_icon {
+	display: block;
+	flex: none;
+	width: 32px;
+	height: 32px;
+	color: var(--ubc-ink);
+	background-repeat: no-repeat;
+	background-position: 50% 50%;
+	background-size: contain;
+	transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* smallicons (16px): nao ampliar */
+div.ubuttons_card span.ubutton_icon.ic-sm { background-size: auto; }
+div.ubuttons_card img.ubuttons_image {
+	display: block;
+	width: 32px;
+	height: 32px;
+	object-fit: contain;
+}
+div.ubuttons_card span.ubutton_text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+div.ubuttons_card span.ubutton_label {
+	display: block;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 20px;
+	letter-spacing: -0.35px;
+	color: inherit;
+}
+div.ubuttons_card span.ubutton_subtitle {
+	display: block;
+	font-size: 12px;
+	line-height: 16px;
+	color: var(--ubc-muted);
+}
+
+/* rodape de acao */
+div.ubuttons_card span.ubutton_footer {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 16px;
+	color: var(--ubc-footer);
+	transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+div.ubuttons_card span.ubutton_footer_icon {
+	display: block;
+	flex: none;
+	width: 12px;
+	height: 12px;
+	background-repeat: no-repeat;
+	background-position: 50% 50%;
+	background-size: contain;
+}
+/* seta padrao: arrow-down do Lucide com traco 2.5 (o arquivo em assets/lucide usa 2) */
+div.ubuttons_card span.ubutton_footer_arrow {
+	background-color: currentColor;
+	-webkit-mask: url("../ui/ubuttons_card_arrow.svg") no-repeat 50% 50%;
+	mask: url("../ui/ubuttons_card_arrow.svg") no-repeat 50% 50%;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+}
+
+/* mouse sobre o cartao: icone e rodape a 80% */
+div.ubuttons_card button.ubutton_unit:hover span.ubutton_icon,
+div.ubuttons_card button.ubutton_unit:hover span.ubutton_footer { color: var(--ubc-ink-hover); }
+
+/* desativado: o filtro cinza vem do 01-ubuttons_init.css */
+div.ubuttons_card button.ubutton_unit.ubutton_disabled {
+	cursor: default;
+	opacity: 0.5;
+}
+div.ubuttons_card button.ubutton_unit.ubutton_disabled:hover { box-shadow: var(--ubc-shadow); }
+div.ubuttons_card button.ubutton_unit.ubutton_disabled:hover span.ubutton_icon { color: var(--ubc-ink); }
+div.ubuttons_card button.ubutton_unit.ubutton_disabled:hover span.ubutton_footer { color: var(--ubc-footer); }

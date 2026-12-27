@@ -1,0 +1,170 @@
+
+/* janelas absolutas - todas */
+	div.wide_enabled, div.wide_disabled {
+		position: absolute; border: none;
+		/*
+		-webkit-box-shadow: rgba(30, 30, 30, 0.109804) 3px 3px 3px 0px;
+		box-shadow: rgba(30, 30, 30, 0.129412) 4px 6px 3px -1px;
+		*/
+	}
+
+/* fundo de janelas desativas */
+	div .wide_disable {background-color: #f0f0f0;}
+
+/* experimental, iniciado em 12/07/2012 */
+	.wide_enabled td, .wide_disabled td, .wide_enabled th, .wide_disabled th, .wide_enabled div, .wide_disabled div { font-size: 13px; }
+
+/* nao permitir selecao */
+.wide_noselect, .wide_enabled .resizable, .wide_enabled .dragable, .wide_disabled .resizable, .wide_disabled .dragable, .wide_handle, .bottom_row td, .middle_row_right, .middle_row_left, div.wide_title {
+	-moz-user-select: none;
+	-khtml-user-select: none;
+	user-select: none;
+	cursor:default;
+}
+.wide_enabled div.wide_handle {
+	cursor: se-resize;
+	background-image: url(../ui/wide_allmim_handle.gif);
+	background-repeat: no-repeat;
+	position: absolute;
+	height: 9px;
+	width: 9px;
+	right: 1px;
+	bottom: 1px;
+}
+
+/* camada de bloqueio ao arrastar conteudo reativo */
+.wide_blocklayer {
+	display: block;
+	top: 30px;
+	left: 10px;
+	right: 10px;
+	bottom: 10px;
+	z-index: 20;
+	position: absolute;
+	/* background-color: #f00; */
+}
+
+/* icone a esquerda */
+.wide_icon {
+	background-position: 0px 0px;
+	height: 17px;
+	width: 17px;
+	background-repeat: no-repeat;
+	float: left;
+}
+/* icone em escala cinza quando desativado */
+div.wide_disabled .wide_icon {
+  -webkit-filter: grayscale(100%);
+  -moz-filter: grayscale(100%);
+  -ms-filter: grayscale(100%);
+  -o-filter: grayscale(100%);
+  filter: grayscale(100%);
+  filter: gray; /* IE 6-9 */
+}
+
+
+.wide_title {
+	overflow: hidden;
+	display: inline-block;
+	white-space: nowrap;
+}
+
+
+/* botao de FECHAR */
+	.wide_close_btn, .wide_close_btn_off {
+		right: 7px;
+		top: 7px;
+		background-repeat: no-repeat;
+		cursor: auto;
+		background-repeat: no-repeat;
+		background-position: 0 0;
+		width: 19px;
+		height: 18px;
+		position: absolute;
+		border: none;
+	}
+
+	.wide_enabled .wide_close_btn:hover{background-position: -19px 0;}
+	.wide_enabled .wide_close_btn:active{background-position: -38px 0;}
+	.wide_disabled .wide_close_btn:hover{background-position: -19px 0;}
+	.wide_disabled .wide_close_btn:active{background-position: -38px 0;}
+
+	.wide_disabled .wide_close_btn, .wide_close_btn_off, .wide_close_btn_off:hover, .wide_close_btn_off:active {background: url("../ui/wide_allmim_offclose.png");}
+
+
+/* botao MINIMIZAR */
+	.wide_minimize_btn {
+		right: 28px;
+		top: 7px;
+		background-repeat: no-repeat;
+		cursor: auto;
+		background-repeat: no-repeat;
+		width: 19px;
+		height: 18px;
+		position: absolute;
+		border: none;
+	}
+	.wide_disabled .wide_minimize_btn {
+		background: url("../ui/wide_allmim_offminimize.png");
+	}
+	.wide_enabled .wide_minimize_btn:hover{background-position: -19px 0;}
+	.wide_enabled .wide_minimize_btn:active{background-position: -38px 0;}
+	.wide_disabled .wide_minimize_btn:hover{background-position: -19px 0;}
+	.wide_disabled .wide_minimize_btn:active{background-position: -38px 0;}
+
+
+/* botao RESTAURAR */
+	.wide_restore_btn {
+		right: 28px;
+		top: 7px;
+		background-repeat: no-repeat;
+		cursor: auto;
+		background-repeat: no-repeat;
+		width: 19px;
+		height: 18px;
+		position: absolute;
+		border: none;
+	}
+	.wide_disabled .wide_restore_btn {
+		background: url("../ui/wide_allmim_offrestore.png");
+	}
+	.wide_enabled .wide_restore_btn:hover{background-position: -19px 0;}
+	.wide_enabled .wide_restore_btn:active{background-position: -38px 0;}
+	.wide_disabled .wide_restore_btn:hover{background-position: -19px 0;}
+	.wide_disabled .wide_restore_btn:active{background-position: -38px 0;}
+
+
+/* fundo da barra de titulos desativada dos modelos *min  */
+div.wide_disabled td.first_row_center, div.wide_disabled td.title_row_center, div.wide_disabled td.bottom_row_center {
+	background-image: url("../ui/wide_allmim_offhorizontal.gif");
+	background-repeat: repeat-x;
+}
+
+
+/* cantos de partes desativadas dos modelos *mim */
+div.wide_disabled td.first_row_left, div.wide_disabled td.first_row_right, div.wide_disabled td.title_row_left, div.wide_disabled td.title_row_right, div.wide_disabled td.bottom_row_left, div.wide_disabled td.bottom_row_right {
+	background-image: url("../ui/wide_allmim_offparts.gif");
+}
+
+/* conteudo da janela */
+.wide_content {color: black; z-index: 10; }
+
+/* conteudo sem scrool */
+div.wide_content_noscroll {overflow: hidden; z-index: 10; }
+
+
+/* desativar selecao de texto em algumas partes */
+div.wide_title, .wide_close_btn, .wide_minimize_btn, .wide_maximize_btn, .wide_icon {
+	-moz-user-select: none;
+	-khtml-user-select: none;
+	user-select: none;
+	cursor: default;
+}
+
+
+
+
+
+
+
+

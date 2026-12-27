@@ -1,0 +1,21 @@
+
+.jpage{
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	-khtml-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+}
+
+.jpage div.jpage_loader {
+	display:block;
+	min-height: 20px;
+	border: none;
+	background-position: 49% 49%;
+	background-repeat:no-repeat;
+}
+
+.jpage div.jpage_list span, .jpage div.jpage_list a {float: left;}
+
+

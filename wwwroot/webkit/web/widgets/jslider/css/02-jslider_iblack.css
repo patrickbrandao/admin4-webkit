@@ -1,0 +1,136 @@
+
+/* estilo - iblue ---------------------------------------------------------------- */
+div.jslider_iblack .jslider_container {
+	display: block;
+	height: 20px;
+	background-position: 0px 2px;
+	position: relative;
+}
+
+/* parte esquerda */
+div.jslider_iblack .jslider_leftpart {
+	background-image: url(../ui/jslider_black_leftpart.png);
+	background-repeat: no-repeat;
+	left: 6px;
+	top: 4px;
+	height: 9px;
+	width: 4px;
+	top: 5px;
+}
+/* parte direita */
+div.jslider_iblack .jslider_rightpart {
+	background-image: url(../ui/jslider_black_rightpart.png);
+	background-repeat: no-repeat;
+	right: 0px;
+	width: 4px;
+	height: 9px;
+	top: 5px;
+}
+
+/* parte preenchida a esquerda */
+div.jslider_iblack .jslider_rightside {
+	background-image: url(../ui/jslider_black_bg_empty.png);
+	background-repeat: repeat-x;
+	right: 0px;
+	width: 1px;
+	height: 9px;
+	top: 5px;
+}
+/* parte preenchida a direita */
+div.jslider_iblack .jslider_leftside {
+	background-image: url(../ui/jslider_black_bg_fill.png);
+	background-repeat: repeat-x;
+	left: 10px;
+	right: 4px;
+	height: 9px;
+	top: 5px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* estilo - iblue reverso ---------------------------------------------------------------- */
+div.jslider_iblackr .jslider_container {
+	display: block;
+	height: 20px;
+	background-position: 0px 2px;
+	position: relative;
+}
+
+/* parte esquerda */
+div.jslider_iblackr .jslider_leftpart {
+	background-image: url(../ui/jslider_black_leftpart_r.png);
+	background-repeat: no-repeat;
+	left: 6px;
+	top: 4px;
+	height: 9px;
+	width: 4px;
+	top: 5px;
+}
+/* parte direita */
+div.jslider_iblackr .jslider_rightpart {
+	background-image: url(../ui/jslider_black_rightpart_r.png);
+	background-repeat: no-repeat;
+	right: 0px;
+	width: 4px;
+	height: 9px;
+	top: 5px;
+}
+
+/* parte preenchida a esquerda */
+div.jslider_iblackr .jslider_rightside {
+	background-image: url(../ui/jslider_black_bg_fill.png);
+	background-repeat: repeat-x;
+	right: 0px;
+	width: 1px;
+	height: 9px;
+	top: 5px;
+}
+/* parte preenchida a direita */
+div.jslider_iblackr .jslider_leftside {
+	background-image: url(../ui/jslider_black_bg_empty.png);
+
+	background-repeat: repeat-x;
+	left: 10px;
+	right: 4px;
+	height: 9px;
+	top: 5px;
+}
+
+
+
+
+
+/* selector igual nos dois modos */
+div.jslider_iblack .jslider_selector, div.jslider_iblackr .jslider_selector {
+	margin: 0px;
+	padding: 0px;
+	top: 0px;
+	width: 18px;
+	height: 18px;
+	position: absolute;
+}
+div.jslider_iblack .jslider_selector_default, div.jslider_iblackr .jslider_selector_default {
+	background-color: transparent;
+	background-image: url(../ui/jslider_sel_black.png);
+	background-repeat: no-repeat;
+}
+div.jslider_iblack .jslider_selector.jslider_icon, div.jslider_iblackr .jslider_selector.jslider_icon {
+	width: 16px;
+	height: 16px;
+	background-repeat: no-repeat;
+	background-position: 0px 0px;
+	margin-left: -4px;
+}

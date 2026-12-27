@@ -1,0 +1,12 @@
+
+10000 ; js  ; /js/copyright.js
+10000 ; css ; /css/copyright.css
+
+# Arquivos gerados pela compilacao do pacote
+# e montados via alias /web/ em /admin/share/webkit/
+10001 ; js  ; /admin/share/webkit/js/sdk.js
+10001 ; css ; /admin/share/webkit/css/sdk.css
+
+# CSS legado de icones por classe (sm-<nome>, bi-<nome>), fora do sdk.css.
+# Mantido para o HTML que ainda usa class="sm-x"; codigo novo usa stdlib.icon_class().
+10002 ; css ; /admin/share/webkit/css/sdk-icons-legacy.css

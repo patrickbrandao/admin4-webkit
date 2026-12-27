@@ -1,0 +1,179 @@
+/*
+	ubuttons estilo "cult" (= "cult-light") e "cult-dark"
+
+	Azulejos quadrados com icone (label opcional), em linhas centralizadas (rows).
+	Medidas, cores e molas do bloco "Integrations Vertical" do Cult UI.
+
+	Ajustes por classe passada em css:'...': --ubk-size (80px), --ubk-icon (28px), --ubk-gap (8px).
+*/
+div.ubuttons_cult {
+	--ubk-size: 80px;
+	--ubk-icon: 28px;
+	--ubk-gap: 8px;
+	--ubk-bg: #ffffff;
+	--ubk-title: #0a0a0a;
+	--ubk-ink: rgba(10, 10, 10, 0.8);
+	--ubk-focus: #a1a1a1;
+	--ubk-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.06), 0 2px 4px 0 rgba(0, 0, 0, 0.04);
+	--ubk-shadow-hover: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.1), 0 4px 8px 0 rgba(0, 0, 0, 0.06);
+	/* molas do movimento; reserva para navegador sem linear() */
+	--ubk-spring-hover: cubic-bezier(0.34, 1.56, 0.64, 1);
+	--ubk-spring-base: cubic-bezier(0.34, 1.3, 0.64, 1);
+
+	display: flex;
+	flex-direction: column;
+	gap: var(--ubk-gap);
+	margin: 0;
+	padding: 4px;
+	font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+/* curvas calculadas das molas do original (massa 1):
+   hover = rigidez 400, amortecimento 17, em 0.8s (subir e escala, ida e volta)
+   base  = rigidez 300, amortecimento 24, em 0.7s (descer e entrada) */
+@supports (transition-timing-function: linear(0, 1)) {
+	div.ubuttons_cult {
+		--ubk-spring-hover: linear(0, 0.071, 0.245, 0.471, 0.702, 0.906, 1.065, 1.168, 1.22, 1.227, 1.202, 1.157, 1.104, 1.052, 1.008, 0.976, 0.956, 0.948, 0.949, 0.957, 0.968, 0.98, 0.992, 1.001, 1.007, 1.011, 1.012, 1.011, 1.009, 1.006, 1.004, 1.001, 0.999, 0.998, 0.997, 0.997, 0.998, 0.998, 0.999, 0.999, 1);
+		--ubk-spring-base: linear(0, 0.051, 0.172, 0.325, 0.483, 0.63, 0.756, 0.857, 0.933, 0.986, 1.02, 1.04, 1.048, 1.048, 1.044, 1.037, 1.03, 1.022, 1.015, 1.01, 1.005, 1.002, 1, 0.999, 0.998, 0.998, 0.998, 0.998, 0.998, 0.999, 0.999, 0.999, 1, 1, 1, 1);
+	}
+}
+div.ubuttons_cult.cult_dark {
+	--ubk-bg: rgba(255, 255, 255, 0.03);
+	--ubk-title: #fafafa;
+	--ubk-ink: rgba(250, 250, 250, 0.8);
+	--ubk-focus: #737373;
+	--ubk-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 2px -1px rgba(255, 255, 255, 0.03), 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+	--ubk-shadow-hover: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 2px 4px -1px rgba(255, 255, 255, 0.05), 0 4px 8px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* titulo da barra */
+div.ubuttons_cult h2.ubuttons_title {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 20px;
+	color: var(--ubk-title);
+}
+
+/* linhas: centralizadas por padrao (align: left, right para mudar) */
+div.ubuttons_cult div.cult_row {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--ubk-gap);
+}
+div.ubuttons_cult.cult_align_left div.cult_row { justify-content: flex-start; }
+div.ubuttons_cult.cult_align_right div.cult_row { justify-content: flex-end; }
+
+/* o azulejo */
+div.ubuttons_cult button.ubutton_unit {
+	position: relative;
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: var(--ubk-size);
+	height: var(--ubk-size);
+	margin: 0;
+	padding: 4px;
+	border: 0;
+	border-radius: 14px;
+	background: var(--ubk-bg);
+	box-shadow: var(--ubk-shadow);
+	color: var(--ubk-ink);
+	font-family: inherit;
+	letter-spacing: normal;
+	text-align: center;
+	cursor: pointer;
+	outline: 0;
+	transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), translate 0.7s var(--ubk-spring-base), scale 0.8s var(--ubk-spring-hover);
+}
+/* mouse sobre o azulejo: sobe 2px, cresce para 108% e a sombra se aprofunda */
+@media (hover: hover) {
+	div.ubuttons_cult button.ubutton_unit:not(.ubutton_disabled):hover {
+		translate: 0 -2px;
+		scale: 1.08;
+		box-shadow: var(--ubk-shadow-hover);
+		transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), translate 0.8s var(--ubk-spring-hover), scale 0.8s var(--ubk-spring-hover);
+	}
+}
+div.ubuttons_cult button.ubutton_unit:focus-visible {
+	outline: 2px solid var(--ubk-focus);
+	outline-offset: 2px;
+}
+
+/* conteudo */
+div.ubuttons_cult span.ubutton_extra {
+	display: block;
+	max-width: 100%;
+}
+div.ubuttons_cult span.ubutton_button_inside {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+}
+div.ubuttons_cult span.ubutton_icon {
+	display: block;
+	flex: none;
+	width: var(--ubk-icon);
+	height: var(--ubk-icon);
+	color: inherit;
+	background-repeat: no-repeat;
+	background-position: 50% 50%;
+	background-size: contain;
+}
+/* smallicons (16px): nao ampliar */
+div.ubuttons_cult span.ubutton_icon.ic-sm { background-size: auto; }
+div.ubuttons_cult img.ubuttons_image {
+	display: block;
+	width: var(--ubk-icon);
+	height: var(--ubk-icon);
+	object-fit: contain;
+}
+div.ubuttons_cult span.ubutton_label {
+	display: block;
+	max-width: 100%;
+	overflow: hidden;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 14px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	color: inherit;
+}
+div.ubuttons_cult button.ubutton_icononly span.ubutton_label { display: none; }
+
+/* desativado: o filtro cinza vem do 01-ubuttons_init.css */
+div.ubuttons_cult button.ubutton_unit.ubutton_disabled {
+	cursor: default;
+	opacity: 0.5;
+}
+
+/* entrada em cascata: cada linha 80ms apos a anterior e cada azulejo 60ms apos o vizinho
+   (animation-delay vem do ubuttons_build) */
+@keyframes ubuttons_cult_fade {
+	from { opacity: 0; }
+}
+@keyframes ubuttons_cult_tile {
+	from { opacity: 0; translate: 0 12px; filter: blur(4px); }
+}
+div.ubuttons_cult.cult_enter,
+div.ubuttons_cult.cult_enter div.cult_row {
+	animation: ubuttons_cult_fade 0.3s cubic-bezier(0.25, 0.1, 0.35, 1) backwards;
+}
+div.ubuttons_cult.cult_enter button.ubutton_unit {
+	animation: ubuttons_cult_tile 0.7s var(--ubk-spring-base) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	div.ubuttons_cult button.ubutton_unit:not(.ubutton_disabled) {
+		translate: none !important;
+		scale: none !important;
+	}
+	div.ubuttons_cult.cult_enter,
+	div.ubuttons_cult.cult_enter div.cult_row,
+	div.ubuttons_cult.cult_enter button.ubutton_unit { animation: none; }
+}

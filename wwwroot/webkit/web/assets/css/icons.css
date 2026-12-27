@@ -1,0 +1,107 @@
+/* icones pequenos de 32x32, prefixo icon- */
+
+/* configurador */
+.icon {background-repeat: no-repeat; min-width: 32px; min-height: 32px; display: block; }
+.label-with-icon {background-repeat: no-repeat; padding-left: 35px; min-height: 32px; display: block; }
+
+.icon-up-green {background-image:url(/web/assets/icons/up-green.png);}
+.icon-up-red {background-image:url(/web/assets/icons/up-red.png);}
+.icon-up-blue {background-image:url(/web/assets/icons/up-blue.png);}
+
+.icon-down-green {background-image:url(/web/assets/icons/down-green.png);}
+.icon-down-red {background-image:url(/web/assets/icons/down-red.png);}
+.icon-down-blue {background-image:url(/web/assets/icons/down-blue.png);}
+
+.icon-pdf {background-image:url(/web/assets/icons/pdf.png);}
+.icon-windows {background-image:url(/web/assets/icons/windows.png);}
+
+.icon-network_ethernet {background-image:url(/web/assets/icons/network_ethernet.png);}
+.icon-network_adapter {background-image:url(/web/assets/icons/network_adapter.png);}
+
+.icon-network_ethernet_carrier {background-image:url(/web/assets/icons/network_ethernet_carrier.png);}
+.icon-network_ethernet_off {background-image:url(/web/assets/icons/network_ethernet_off.png);}
+
+.icon-bamboo {background-image:url(/web/assets/icons/bamboo.png);}
+.icon-bamboos {background-image:url(/web/assets/icons/bamboos.png);}
+
+.icon-broom {background-image:url(/web/assets/icons/broom.png);}
+.icon-bulb {background-image:url(/web/assets/icons/bulb.png);}
+
+.icon-dragon-red-left {background-image:url(/web/assets/icons/dragon-red-left.png);}
+.icon-dragon-red-right {background-image:url(/web/assets/icons/dragon-red-right.png);}
+
+.icon-hive,.icon-hive32 {background-image:url(/web/assets/icons/hive32.png);}
+
+.icon-diagramm {background-image:url(/web/assets/icons/diagramm.png);}
+.icon-exclamation {background-image:url(/web/assets/icons/exclamation.png);}
+.icon-error-into {background-image:url(/web/assets/icons/error-into.png);}
+.icon-fingerprint {background-image:url(/web/assets/icons/fingerprint.png);}
+.icon-flask {background-image:url(/web/assets/icons/flask.png);}
+.icon-vyos {background-image:url(/web/assets/icons/vyos.png);}
+.icon-network_cloud {background-image:url(/web/assets/icons/network_cloud.png);}
+.icon-network_clouds {background-image:url(/web/assets/icons/network_clouds.png);}
+.icon-radiolocator {background-image:url(/web/assets/icons/radiolocator.png);}
+.icon-server_components {background-image:url(/web/assets/icons/server_components.png);}
+.icon-system_monitor {background-image:url(/web/assets/icons/system_monitor.png);}
+
+.icon-thumb_down {background-image:url(/web/assets/icons/thumb_down.png);}
+.icon-thumb_up {background-image:url(/web/assets/icons/thumb_up.png);}
+.icon-tick {background-image:url(/web/assets/icons/tick.png);}
+.icon-tux {background-image:url(/web/assets/icons/tux.png);}
+.icon-ubuntu {background-image:url(/web/assets/icons/ubuntu.png);}
+.icon-user_patrick {background-image:url(/web/assets/icons/user_patrick.png);}
+
+.icon-license_key {background-image:url(/web/assets/icons/license_key.png);}
+
+.icon-module {background-image:url(/web/assets/icons/module.png);}
+
+.icon-updater {background-image:url(/web/assets/icons/updater.png);}
+
+.icon-mappin {background-image:url(/web/assets/icons/mappin.png);}
+
+.icon-notes {background-image:url(/web/assets/icons/notes.png);}
+
+.icon-installcd {background-image:url(/web/assets/icons/installcd.png);}
+
+
+.icon-adjust {background-image:url(/web/assets/icons/adjust.png);}
+.icon-bug {background-image:url(/web/assets/icons/bug.png);}
+.icon-filter {background-image:url(/web/assets/icons/filter.png);}
+.icon-halfstatus {background-image:url(/web/assets/icons/halfstatus.png);}
+.icon-hfinish {background-image:url(/web/assets/icons/hfinish.png);}
+.icon-money {background-image:url(/web/assets/icons/money.png);}
+.icon-new {background-image:url(/web/assets/icons/new.png);}
+.icon-script {background-image:url(/web/assets/icons/script.png);}
+.icon-scriptplay {background-image:url(/web/assets/icons/scriptplay.png);}
+.icon-scriptrec {background-image:url(/web/assets/icons/scriptrec.png);}
+.icon-scriptstop {background-image:url(/web/assets/icons/scriptstop.png);}
+
+
+.icon-contact-blue {background-image:url(/web/assets/icons/contact-blue.png);}
+.icon-earth {background-image:url(/web/assets/icons/earth.png);}
+.icon-location-black {background-image:url(/web/assets/icons/location-black.png);}
+.icon-location-blue {background-image:url(/web/assets/icons/location-blue.png);}
+.icon-location-gray {background-image:url(/web/assets/icons/location-gray.png);}
+.icon-location-green {background-image:url(/web/assets/icons/location-green.png);}
+.icon-location-orange {background-image:url(/web/assets/icons/location-orange.png);}
+.icon-location-red {background-image:url(/web/assets/icons/location-red.png);}
+.icon-location-white {background-image:url(/web/assets/icons/location-white.png);}
+.icon-mailbox-in {background-image:url(/web/assets/icons/mailbox-in.png);}
+.icon-mailbox-out {background-image:url(/web/assets/icons/mailbox-out.png);}
+.icon-mailbox {background-image:url(/web/assets/icons/mailbox.png);}
+.icon-map {background-image:url(/web/assets/icons/map.png);}
+
+.icon-checklist {background-image:url(/web/assets/icons/checklist.png);}
+.icon-checklistdone {background-image:url(/web/assets/icons/checklistdone.png);}
+.icon-checklisterr {background-image:url(/web/assets/icons/checklisterr.png);}
+
+.icon-listdone {background-image:url(/web/assets/icons/listdone.png);}
+
+
+
+
+
+
+
+
+

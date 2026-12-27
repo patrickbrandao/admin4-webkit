@@ -1,0 +1,347 @@
+/*
+	Tema MinUI para uform (composer/well, inputbox, selectbox e text)
+
+	Usa os tokens --mui-* definidos em core/css/25-minui.css.
+	Dentro de uma janela wide MinUI (swhite/sblack/xwhite/xblack),
+	style:'minui' herda automaticamente a paleta clara ou escura.
+	Fora de wide, use 'minui-light' ou 'minui-dark'.
+*/
+
+/* ================================================================ uform composer (poco) */
+
+.uform_host_composer {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-height: 0;
+}
+
+.uform_composer.uform_minui {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-height: 0;
+	box-sizing: border-box;
+	border-radius: 14px;
+	background: var(--mui-well);
+	box-shadow: inset 0 0 0 1px var(--mui-well-line);
+	color: var(--mui-body);
+	font-family: var(--mui-font);
+	-webkit-font-smoothing: antialiased;
+	transition: box-shadow 0.14s ease;
+}
+.uform_composer.uform_minui:focus-within {
+	box-shadow: inset 0 0 0 1px var(--mui-well-focus);
+}
+
+.uform_composer.uform_minui .uform_composer_body {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+.uform_composer.uform_minui .uform_composer_body > .uform_slot {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+}
+.uform_composer.uform_minui .uform_composer_body > .uform_slot > div {
+	flex: 1 1 auto;
+	min-height: 0;
+	width: 100%;
+	display: flex;
+}
+
+/* barra inferior do composer */
+.uform_composer.uform_minui .uform_composer_foot {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 24px;
+	padding: 0 10px 8px 10px;
+	font-size: 11px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+.uform_composer.uform_minui .uform_composer_foot > .uform_slot {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+}
+.uform_composer.uform_minui .uform_composer_gap {
+	flex: 1 1 auto;
+	min-width: 4px;
+}
+
+/* ================================================================ uform_input (minui) */
+
+.uform_inputbox.uform_input_minui {
+	display: flex;
+	flex: 1 1 auto;
+	width: 100%;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+}
+.uform_inputbox.uform_input_minui .uform_control {
+	display: flex;
+	flex: 1 1 auto;
+	width: 100%;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+}
+.uform_inputbox.uform_input_minui INPUT,
+.uform_inputbox.uform_input_minui TEXTAREA {
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+	border: none;
+	outline: none;
+	background: transparent;
+	font-family: var(--mui-font);
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 20px;
+	color: var(--mui-text);
+	caret-color: var(--mui-text);
+	-webkit-font-smoothing: antialiased;
+}
+.uform_inputbox.uform_input_minui INPUT {
+	height: 30px;
+	padding: 4px 12px;
+	border-radius: 10px;
+	background: var(--mui-well);
+	box-shadow: inset 0 0 0 1px var(--mui-well-line);
+}
+.uform_inputbox.uform_input_minui.uform_focus INPUT {
+	box-shadow: inset 0 0 0 1px var(--mui-well-focus);
+}
+.uform_inputbox.uform_input_minui TEXTAREA {
+	flex: 1 1 auto;
+	height: 100%;
+	min-height: 44px;
+	padding: 8px 14px 4px 14px;
+	resize: none;
+	overflow-y: auto;
+}
+.uform_inputbox.uform_input_minui INPUT::placeholder,
+.uform_inputbox.uform_input_minui TEXTAREA::placeholder {
+	color: var(--mui-ghost);
+	opacity: 1;
+}
+.uform_inputbox.uform_input_minui .uform_erricon {
+	display: none;
+}
+
+/* ================================================================ uform_select (minui) */
+
+.uform_selectbox.uform_selectbox_minui {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	height: 22px;
+	min-height: 22px;
+	padding: 0 5px;
+	margin: 0;
+	border: none;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--mui-muted);
+	font-family: var(--mui-font);
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 22px;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 0.14s ease, color 0.14s ease;
+}
+.uform_selectbox.uform_selectbox_minui:hover {
+	background: var(--mui-action);
+	color: var(--mui-text);
+}
+.uform_selectbox.uform_selectbox_minui.uform_selectbox_var_faint {
+	color: var(--mui-faint);
+}
+.uform_selectbox.uform_selectbox_minui.uform_selectbox_var_faint:hover {
+	color: var(--mui-text);
+}
+.uform_selectbox.uform_selectbox_minui div.uform_selectbox_icon {
+	position: static;
+	display: inline-block;
+	flex: 0 0 auto;
+	width: 13px;
+	height: 13px;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 13px 13px;
+}
+.uform_selectbox.uform_selectbox_minui div.uform_selectbox_label {
+	position: static;
+	display: inline-block;
+	height: auto;
+	line-height: 22px;
+	padding: 0;
+	font-size: 11px;
+	font-weight: 500;
+	color: inherit;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+/* chevron minimalista desenhado em CSS */
+.uform_selectbox.uform_selectbox_minui div.uform_selectbox_arrow {
+	position: relative;
+	display: inline-block;
+	flex: 0 0 auto;
+	width: 8px;
+	height: 8px;
+	background-image: none;
+}
+.uform_selectbox.uform_selectbox_minui div.uform_selectbox_arrow::after {
+	content: "";
+	position: absolute;
+	left: 1.5px;
+	top: 1.5px;
+	width: 4px;
+	height: 4px;
+	border-right: 1.3px solid currentColor;
+	border-bottom: 1.3px solid currentColor;
+	transform: rotate(45deg);
+	box-sizing: border-box;
+}
+.uform_selectbox.uform_selectbox_minui.uform_selectbox_readonly {
+	cursor: default;
+}
+.uform_selectbox.uform_selectbox_minui.uform_selectbox_readonly:hover {
+	background: transparent;
+}
+.uform_selectbox.uform_selectbox_minui.uform_selectbox_readonly div.uform_selectbox_arrow {
+	display: none;
+}
+
+/* menu suspenso do selectbox (anexado ao body no tema minui) */
+.uform_selectbox_minui.uform_select_menu {
+	box-sizing: border-box;
+	border: none;
+	border-radius: 10px;
+	background: var(--mui-menu-bg);
+	box-shadow: inset 0 0 0 1px var(--mui-menu-line), var(--mui-menu-shadow);
+	padding: 4px;
+	font-family: var(--mui-font);
+	font-size: 11.5px;
+	color: var(--mui-body);
+	-webkit-font-smoothing: antialiased;
+	user-select: none;
+	-webkit-user-select: none;
+}
+.uform_selectbox_minui.uform_select_menu .uform_select_inside {
+	border: none;
+	background: transparent;
+	padding: 0;
+	max-height: 220px;
+	overflow-y: auto;
+}
+.uform_selectbox_minui.uform_select_menu .uform_select_option {
+	display: flex;
+	align-items: center;
+	height: 24px;
+	line-height: 24px;
+	margin: 1px 0;
+	padding: 0 8px;
+	border: none;
+	border-radius: 6px;
+	color: var(--mui-body);
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 0.1s ease, color 0.1s ease;
+}
+.uform_selectbox_minui.uform_select_menu .uform_select_option:hover,
+.uform_selectbox_minui.uform_select_menu .uform_select_option_hotselected {
+	background: var(--mui-menu-hover);
+	color: var(--mui-text);
+}
+.uform_selectbox_minui.uform_select_menu .uform_select_selected,
+.uform_selectbox_minui.uform_select_menu .uform_select_selected:hover {
+	background: var(--mui-menu-sel);
+	color: var(--mui-text);
+	font-weight: 600;
+}
+.uform_selectbox_minui.uform_select_menu .uform_select_option_label {
+	display: block;
+	padding: 0;
+	color: inherit;
+	font-size: 11.5px;
+}
+.uform_selectbox_minui.uform_select_menu .uform_select_option_icon {
+	background-repeat: no-repeat;
+	background-position: 0px center;
+	background-size: 13px 13px;
+}
+.uform_selectbox_minui.uform_select_menu .uform_select_empty {
+	padding: 6px 8px;
+	color: var(--mui-faint);
+	font-size: 11px;
+}
+
+/* ================================================================ uform_text (minui e base) */
+
+.uform_text {
+	display: inline-flex;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+	user-select: none;
+	-webkit-user-select: none;
+}
+.uform_text .uform_text_inner {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	white-space: nowrap;
+}
+.uform_text.uform_text_clickable .uform_text_inner {
+	cursor: pointer;
+}
+.uform_text .uform_text_icon {
+	display: inline-block;
+	flex: 0 0 auto;
+	width: 12px;
+	height: 12px;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 12px 12px;
+}
+
+.uform_text.uform_text_minui {
+	font-family: var(--mui-font);
+	font-size: 11px;
+	font-weight: 500;
+	color: var(--mui-muted);
+	-webkit-font-smoothing: antialiased;
+}
+.uform_text.uform_text_minui.uform_text_var_hint {
+	font-size: 10.5px;
+	font-weight: 500;
+	color: var(--mui-faint);
+}
+.uform_text.uform_text_minui.uform_text_var_muted {
+	color: var(--mui-muted);
+}
+.uform_text.uform_text_minui.uform_text_var_mono {
+	font-family: var(--mui-mono);
+	font-size: 11px;
+	font-weight: 400;
+	color: var(--mui-ghost);
+}
+.uform_text.uform_text_minui.uform_text_var_pill {
+	height: 22px;
+	padding: 0 10px 0 8px;
+	border-radius: 11px;
+	background: var(--mui-chip);
+	box-shadow: inset 0 0 0 1px var(--mui-chip-line);
+	color: var(--mui-body);
+}

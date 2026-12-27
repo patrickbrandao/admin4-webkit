@@ -1,0 +1,67 @@
+/*
+	jtree: estrutura, comum a todos os estilos
+
+	As medidas vem do javascript (jtree_apply_sizes), calculadas pelo tamanho do icone:
+		--jtree-icon  lado do icone
+		--jtree-row   altura da linha
+		--jtree-cell  largura de cada nivel de recuo
+		--jtree-box   lado da caixa [+] / [-]
+		--jtree-font  tamanho do texto
+*/
+
+div.jtree {
+	margin: 0px;
+	padding: 0px;
+}
+.jtree .jtree_inside {
+	padding: 4px 2px 4px 8px;
+	overflow: hidden;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+/* aguardando o menu remoto */
+.jtree .jtree_loading {
+	padding: 4px 4px 4px 24px;
+	line-height: 16px;
+	background: url(../ui/jtree_loader.gif) 4px 4px no-repeat;
+}
+
+/* linha: celulas de recuo + juncao + link */
+.jtree .jtree_row {
+	display: flex;
+	align-items: center;
+	height: var(--jtree-row);
+	white-space: nowrap;
+}
+.jtree .jtree_hidden { display: none; }
+
+.jtree .jtree_cell {
+	position: relative;
+	flex: none;
+	width: var(--jtree-cell);
+	height: var(--jtree-row);
+}
+.jtree .jtree_fold { cursor: pointer; }
+
+/* icone + texto */
+.jtree .jtree_link, .jtree .jtree_root {
+	display: flex;
+	flex: none;
+	align-items: center;
+	box-sizing: border-box;
+	height: var(--jtree-row);
+	text-decoration: none;
+}
+.jtree .jtree_link { cursor: pointer; }
+
+/* o icone, de qualquer familia, e' ajustado ao tamanho pedido */
+.jtree .jtree_icon {
+	flex: none;
+	width: var(--jtree-icon);
+	height: var(--jtree-icon);
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: contain;
+}
+.jtree .jtree_label { font-size: var(--jtree-font); }

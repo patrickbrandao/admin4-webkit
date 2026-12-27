@@ -1,0 +1,101 @@
+
+/* estilo VISTA ------------------------------------------------------------------------------------- */
+
+
+/* RADIO */
+	.uform_radiobox.uform_radio_vista {
+		padding: 4px 0px;
+		height: auto;
+		line-height: 14px;
+	}
+	.uform_radiobox.uform_radio_vista div.uform_control {
+		height: 14px;
+		width: 18px;
+		margin: 0px 4px 2px 1px;
+		float: left;
+	}
+	.uform_radiobox.uform_radio_vista div.uform_label {}
+	/* marcado */
+	.uform_radiobox.uform_radio_vista.uform_radio_checked div.uform_control {
+		background-position: -129px 1px;
+	}
+	/* marcado over */
+	.uform_radiobox.uform_radio_vista.uform_radio_checked:hover div.uform_control {
+		background-position: -129px -36px;
+	}
+
+	/* desmarcado */
+	.uform_radiobox.uform_radio_vista.uform_radio_unchecked div.uform_control {
+		background-position: -129px -18px;
+	}
+	/* desmarcado over */
+	.uform_radiobox.uform_radio_vista.uform_radio_unchecked:hover div.uform_control {
+		background-position: -129px -54px;
+	}
+	/* desmarcado clicad */
+	.uform_radiobox.uform_radio_vista.uform_radio_unchecked:active div.uform_control {
+		background-position: -129px -36px;
+	}
+
+	/* DESATIVADO marcado */
+	.uform_radiobox.uform_radio_vista.uform_radio_checked.uform_radio_disabled div.uform_control {
+		background-position: -129px -90px;
+	}
+	/* DESATIVADO desmarcado */
+	.uform_radiobox.uform_radio_vista.uform_radio_unchecked.uform_radio_disabled div.uform_control {
+		background-position: -129px -74px;
+	}
+
+
+/* CHECKBOX */
+	.uform_checkbox.uform_check_vista {
+		padding: 4px 0px;
+		height: 14px;
+		line-height: 14px;
+	}
+	.uform_checkbox.uform_check_vista div.uform_control {
+		height: 14px;
+		width: 18px;
+		margin: 0px 4px 2px 1px;
+		float: left;
+	}
+	.uform_checkbox.uform_check_vista div.uform_label {}
+	/* marcado */
+	.uform_checkbox.uform_check_vista.uform_check_checked div.uform_control {
+		background-position: -94px 1px;
+	}
+	/* marcado over */
+	.uform_checkbox.uform_check_vista.uform_check_checked:hover div.uform_control {
+		background-position: -94px -36px;
+	}
+	/* marcado clicado */
+	.uform_checkbox.uform_check_vista.uform_check_checked:active div.uform_control {
+		background-position: -94px -54px;
+	}
+
+	/* desmarcado */
+	.uform_checkbox.uform_check_vista.uform_check_unchecked div.uform_control {
+		background-position: -94px -18px;
+	}
+	/* desmarcado over */
+	.uform_checkbox.uform_check_vista.uform_check_unchecked:hover div.uform_control {
+		background-position: -94px -54px;
+	}
+	/* desmarcado clicad */
+	.uform_checkbox.uform_check_vista.uform_check_unchecked:active div.uform_control {
+		background-position: -94px -36px;
+	}
+
+	/* DESATIVADO marcado */
+	.uform_checkbox.uform_check_vista.uform_check_checked.uform_check_disabled div.uform_control {
+		background-position: -94px -90px;
+	}
+	/* DESATIVADO desmarcado */
+	.uform_checkbox.uform_check_vista.uform_check_unchecked.uform_check_disabled div.uform_control {
+		background-position: -94px -74px;
+	}
+
+
+
+
+

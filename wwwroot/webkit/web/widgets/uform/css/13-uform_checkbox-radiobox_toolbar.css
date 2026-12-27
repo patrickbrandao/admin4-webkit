@@ -1,0 +1,138 @@
+/* estilo BAR (barra funda) ------------------------------------------------------------------------------------- */
+
+/* RADIO */
+
+	.uform_radio_frame_toolbar {
+		background-color: #eeeeee;
+	
+		border: 1px solid #ddd;
+		background-color: #F2F2F3;
+		border-radius: 4px;
+		display: inline-block;
+	
+		/*
+		background-color: #eeeeee;
+		background-image: -moz-linear-gradient(#fcfcfc, #eee);
+		background-image: -webkit-linear-gradient(#fcfcfc, #eee);
+		background-image: linear-gradient(#fcfcfc, #eee);
+		background-repeat: no-repeat;
+		*/
+		background-color: #fbfbfc;
+		background-image: -moz-linear-gradient(top,#fff,#f6f6f6);
+		background-image: -ms-linear-gradient(top,#fff,#f6f6f6);
+		background-image: -webkit-gradient(linear,0 0,0 100%,from(#fff),to(#f6f6f6));
+		background-image: -webkit-linear-gradient(top,#fff,#f6f6f6);
+
+		border-radius: 3px;
+		border: 1px solid #d5d5d5;
+		vertical-align: middle;
+		
+		overflow:hidden;
+
+	}
+
+	.uform_radiobox.uform_radio_toolbar {
+		height: auto;
+		line-height: 14px;
+		margin: 0px;
+		padding: 5px 6px;
+		border-right: 1px solid #999;
+	}
+	.uform_radiobox.uform_radio_toolbar.uform_radio_last{border: none;}
+
+	.uform_radiobox.uform_radio_toolbar div.uform_control {
+		display: none;
+	}
+
+	.uform_radiobox.uform_radio_toolbar div.uform_label {}
+	.uform_radiobox.uform_radio_toolbar div.uform_icon {width: 22px;}
+
+	/* marcado */
+	.uform_radiobox.uform_radio_toolbar.uform_radio_checked div.uform_control {}
+	.uform_radiobox.uform_radio_toolbar.uform_radio_checked {
+		border-bottom: 2px solid #39f;
+		
+		/*
+		background-color: #dbdbde;
+		background-color: #fcfcfc;
+		background-image: -moz-linear-gradient(#eee, #fcfcfc);
+		background-image: -webkit-linear-gradient(#eee, #fcfcfc);
+		background-image: linear-gradient(#eee, #fcfcfc);
+		*/
+	}
+	
+	/* marcado over */
+	.uform_radiobox.uform_radio_toolbar.uform_radio_checked:hover div.uform_control {}
+
+	/* desmarcado */
+	.uform_radiobox.uform_radio_toolbar.uform_radio_unchecked div.uform_control {}
+
+	/* desmarcado over */
+	.uform_radiobox.uform_radio_toolbar.uform_radio_unchecked:hover div.uform_control {
+
+	}
+	/* desmarcado clicad */
+	.uform_radiobox.uform_radio_toolbar.uform_radio_unchecked:active div.uform_control {
+
+	}
+
+	/* DESATIVADO marcado */
+	.uform_radiobox.uform_radio_toolbar.uform_radio_checked.uform_radio_disabled div.uform_control {
+
+	}
+	/* DESATIVADO desmarcado */
+	.uform_radiobox.uform_radio_toolbar.uform_radio_unchecked.uform_radio_disabled div.uform_control {
+
+	}
+
+
+	.uform_radiobox.uform_radio_toolbar {
+		float: left;
+	}
+
+/* CHECKBOX */
+	.uform_checkbox.uform_check_toolbar {
+		padding: 4px 0px;
+		height: 14px;
+		line-height: 14px;
+	}
+	.uform_checkbox.uform_check_toolbar div.uform_control {
+		display: none;
+	}
+	.uform_checkbox.uform_check_toolbar div.uform_label {}
+	/* marcado */
+	.uform_checkbox.uform_check_toolbar.uform_check_checked div.uform_control {
+
+	}
+	/* marcado over */
+	.uform_checkbox.uform_check_toolbar.uform_check_checked:hover div.uform_control {
+
+	}
+	/* marcado clicado */
+	.uform_checkbox.uform_check_toolbar.uform_check_checked:active div.uform_control {
+
+	}
+
+	/* desmarcado */
+	.uform_checkbox.uform_check_toolbar.uform_check_unchecked div.uform_control {
+
+	}
+	/* desmarcado over */
+	.uform_checkbox.uform_check_toolbar.uform_check_unchecked:hover div.uform_control {
+
+	}
+	/* desmarcado clicad */
+	.uform_checkbox.uform_check_toolbar.uform_check_unchecked:active div.uform_control {
+
+	}
+
+	/* DESATIVADO marcado */
+	.uform_checkbox.uform_check_toolbar.uform_check_checked.uform_check_disabled div.uform_control {
+
+	}
+	/* DESATIVADO desmarcado */
+	.uform_checkbox.uform_check_toolbar.uform_check_unchecked.uform_check_disabled div.uform_control {
+
+	}
+
+

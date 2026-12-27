@@ -1,0 +1,196 @@
+
+/* ubutton estilo simple */
+div.ubuttons_simple {
+	overflow: hidden;
+	display: block;
+	vertical-align:middle;
+}
+
+/* texto */
+div.ubuttons_simple h2.ubuttons_title {
+	margin: 0px 8px 0px 2px;
+	display: inline-block;
+	font-size: 12px;
+	font-weight:normal;
+	color: #000000;
+	text-shadow: 0px 1px 0px rgba(255, 255, 255, 0.7);
+	height: 21px;
+	line-height: 20px;
+	vertical-align: middle;
+}
+
+div.ubuttons_simple button.ubutton_unit, div.ubuttons_simple img.ubuttons_image {
+	padding: 0;
+	margin: 0;
+}
+
+/* botao comum */
+div.ubuttons_simple button.ubutton_unit {
+	-moz-border-radius: 4px;
+	-khtml-border-radius: 4px;
+	-webkit-border-radius: 4px;
+	background-color: #DDD;
+	background-image: -webkit-gradient(
+		linear,
+		left bottom,
+		left top,
+		color-stop(0, #E0E0E0),
+		color-stop(0.67, #FAFAFA)
+	);
+	background-image: -moz-linear-gradient(
+		center bottom,
+		#E0E0E0 0%,
+		#FAFAFA 67%
+	);
+
+	border-color: #BBB #BBB #999;
+	border-radius: 4px;
+	border-style: solid;
+	border-width: 1px;
+
+	cursor:default;
+	display: inline-block;
+	font: 12px/15px Helvetica Neue,Arial,"Lucida Grande",Sans-serif;
+	margin: 0 7px 0px 0px;
+	overflow: hidden;
+	padding: 4px 9px 4px 9px;
+	text-shadow: 0 1px #F0F0F0;
+	color: #333;
+	-moz-box-shadow: 0 1px 0 #F8F8F8;
+	-wekbit-box-shadow: 0 1px 0 #F8F8F8;
+	box-shadow: 0 1px 0 #F8F8F8;
+}
+div.ubuttons_simple button.ubutton_unit .ubutton_extra {
+	display: block;
+}
+/* mouse over */
+div.ubuttons_simple button.ubutton_unit:hover {
+	border-color:#999 #999 #666;
+	color:#000;
+	background-color: #EAEAEA;
+	background-image: none;
+}
+/* mouse down */
+div.ubuttons_simple button.ubutton_unit:active {
+	background-color: #DDD;
+	background-image: none;
+	text-shadow:none;
+	outline:none;
+}
+
+
+/* textos do titulo e do botao */
+div.ubuttons_simple h2.ubuttons_title, div.ubuttons_simple button.ubutton_unit {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	white-space: nowrap;
+}
+
+
+
+/* botao padrao */
+	div.ubuttons_simple button.ubutton_default, div.ubuttons_simple button.ubutton_default:hover, div.ubuttons_simple button.ubutton_default:active {
+		background-color: #39D;
+		background-image: -webkit-gradient(
+			linear,
+			left bottom,
+			left top,
+			color-stop(0.23, #6AB7EB),
+			color-stop(0.97, #B1DDFA)
+		);
+		background-image: -moz-linear-gradient(
+			center bottom,
+			#6AB7EB 23%,
+			#B1DDFA 97%
+		);
+		background-position: 0 0;
+		border-color: #39D #39D #28C;
+		color: white;
+		font-family: 'Helvetica Neue', Arial, 'Lucida Grande', sans-serif;
+		font-size: 12px;
+		line-height: 15px;
+
+		text-shadow: -1px -1px 0 #39D;
+	}
+	div.ubuttons_simple button.ubutton_default:hover, div.ubuttons_simple button.ubutton_default:active {
+		border-color: #39D #39D #28C;
+		background-color: #39D;
+		background-image: none;
+	}
+	div.ubuttons_simple button.ubutton_default:active {
+		border-color: #17B #17B #06A;
+		background-color: #17B;
+
+	}
+
+
+	/* desativado */
+	div.ubuttons_simple button.ubutton_unit.ubutton_disabled, div.ubuttons_simple button.ubutton_unit.ubutton_disabled:hover {
+		border: 1px solid #AAA;
+		background-color: #ddd;
+		background-image: none;
+	}
+	div.ubuttons_simple button.ubutton_unit.ubutton_disabled span.ubutton_label { color: #777; }
+	div.ubuttons_simple button.ubutton_unit.ubutton_disabled span.ubutton_icon {
+		opacity:0.8;
+		-moz-opacity: 0.8;
+		filter: alpha(opacity=80);
+	}
+
+
+
+/* botao cancelar */
+	div.ubuttons_simple button.ubutton_cancel, div.ubuttons_simple button.ubutton_cancel:hover, div.ubuttons_simple button.ubutton_cancel:active {
+		background-color: #F44;
+		background-image: -webkit-gradient(
+			linear,
+			left bottom,
+			left top,
+			color-stop(0.37, rgb(255,0,0)),
+			color-stop(1, rgb(245,155,155))
+		);
+		background-image: -moz-linear-gradient(
+			center bottom,
+			rgb(255,0,0) 37%,
+			rgb(245,155,155) 100%
+		);
+		background-position: 0 0;
+		border-color: #D33 #D33 #C22;
+		color: white;
+		font-family: 'Helvetica Neue', Arial, 'Lucida Grande', sans-serif;
+		font-size: 12px;
+		line-height: 15px;
+
+		text-shadow: -1px -1px 0 #D33;
+	}
+	div.ubuttons_simple button.ubutton_cancel:hover, div.ubuttons_simple button.ubutton_cancel:active {
+		border-color: #D93 #D93 #C82;
+		background-color: #F00;
+		background-image: none;
+	}
+	div.ubuttons_simple button.ubutton_cancel:active {
+		border-color: #B71 #B71 #A60;
+		background-color: #A22;
+
+	}
+	
+	/* icone via CSS */
+	div.ubuttons_simple span.ubutton_icon {
+		float: left;
+		height: 16px;
+		width: 16px;
+		display: inline-block;
+		background-repeat: no-repeat;
+		background-position: 50% 50%;
+		margin-right: 6px;
+	}
+
+	/* label do botao */
+	div.ubuttons_simple span.ubutton_label {
+		float: left;
+		display: inline-block;
+		white-space: nowrap;
+		height: 16px;
+		line-height: 16px;
+
+	}

@@ -1,0 +1,21 @@
+/* configs CSS padroes */
+
+/* sem barra de rolagem */
+.noscroll {overflow: hidden; z-index: 10; }
+
+/* impedir selecao de texto */
+.noselect {
+	-moz-user-select: none;
+	-khtml-user-select: none;
+	-webkit-user-select: none;
+	user-select: none;
+	cursor: default;
+}
+
+.blockselect {
+	-moz-user-select: none;
+	-khtml-user-select: none;
+	user-select: none;
+	cursor:default;
+}
+

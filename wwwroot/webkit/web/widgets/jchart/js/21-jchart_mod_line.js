@@ -1,0 +1,7 @@
+
+/*
+	modulo para representar linhas
+
+*/
+
+

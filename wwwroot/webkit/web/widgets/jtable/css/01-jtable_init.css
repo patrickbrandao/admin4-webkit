@@ -1,0 +1,84 @@
+
+.jtable_frame, .jtable_frame_top20, .jtable_frame_top22, .jtable_frame_top24, .jtable_frame_top26, .jtable_frame_top28, .jtable_frame_top30 {
+	position:absolute;
+	left:0px;
+	right:0px;
+	bottom:0px;
+	border:1px solid #aaa;
+	background-color: #FaFaFa;
+	overflow:auto;
+}
+.jtable_frame { top: 0px; }
+.jtable_frame_top20 { top: 20px; }
+.jtable_frame_top22 { top: 22px; }
+.jtable_frame_top24 { top: 24px; }
+.jtable_frame_top26 { top: 26px; }
+.jtable_frame_top28 { top: 28px; }
+.jtable_frame_top30 { top: 30px; }
+
+/* loading */
+/* celula */
+.jtable td.jtable_cel_loading {
+	text-align: center;
+}
+/* div */
+.jtable div.jtable_loader {
+	display:block;
+	width: 100%;
+	min-height: 100px;
+	height: 100%;
+	border: none;
+	background-position: 49% 49%;
+	background-repeat:no-repeat;
+}
+
+/* div principal */
+div.jtable {
+	clear: both;
+	border: none;
+	display: block;
+
+}
+
+/* selector mestre */
+div.jtable .jtable_selector {
+	float: left;
+	height: 17px;
+	width: 20px;
+	background-repeat:no-repeat;
+	background-position: 2px 0px;
+}
+
+/* comum a todas as tabela */
+div.jtable TABLE {
+	border-collapse: inherit;
+	border-spacing: 0;
+}
+
+/* celula de "nenhum registro encontrado" */
+div.jtable .jtable_empty {
+	height: 60px;
+	min-height: 60px;
+	text-align:center;
+	font-style:italic;
+}
+
+/* alinhar conteudo do selector */
+div.jtable tbody th.selector {
+	text-align:center;
+}
+
+/* desativar selecao de texto no cabecalho */
+span.jtable_header_text {
+	-moz-user-select: -moz-none;
+	-khtml-user-select: none;
+	-webkit-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+}
+
+
+/*My-SAB*/
+
+

@@ -1,0 +1,86 @@
+/*
+	jtree estilo "simple": arvore classica do Windows Explorer, igual ao jstree
+	Linhas e caixa [+] / [-] desenhadas em css, para acompanhar o tamanho do icone
+*/
+
+.jtree.jtree_simple {
+	--jtree-line-color: #808080;
+	--jtree-box-color: #6085ab;
+}
+
+/* linhas pontilhadas: 1px pintado, 1px vazio */
+.jtree.jtree_simple .jtree_with_lines .jtree_line::before, .jtree.jtree_simple .jtree_with_lines .jtree_junction::before {
+	content: "";
+	position: absolute;
+	top: 0px;
+	bottom: 0px;
+	left: calc(var(--jtree-cell) / 2);
+	width: 1px;
+	background: linear-gradient(to bottom, var(--jtree-line-color) 50%, transparent 50%) 0px 0px / 1px 2px;
+}
+.jtree.jtree_simple .jtree_with_lines .jtree_junction::after {
+	content: "";
+	position: absolute;
+	top: calc(var(--jtree-row) / 2);
+	left: calc(var(--jtree-cell) / 2);
+	right: 0px;
+	height: 1px;
+	background: linear-gradient(to right, var(--jtree-line-color) 50%, transparent 50%) 0px 0px / 2px 1px;
+}
+/* no ultimo filho a linha vertical para no meio */
+.jtree.jtree_simple .jtree_with_lines .jtree_junction_last::before { bottom: 50%; }
+
+/* caixa [+] / [-], centrada no cruzamento das linhas */
+.jtree.jtree_simple .jtree_box {
+	position: absolute;
+	z-index: 1;
+	box-sizing: border-box;
+	top: calc((var(--jtree-row) - var(--jtree-box) + 1px) / 2);
+	left: calc((var(--jtree-cell) - var(--jtree-box) + 1px) / 2);
+	width: var(--jtree-box);
+	height: var(--jtree-box);
+	border: 1px solid var(--jtree-box-color);
+	border-radius: 1px;
+	background: linear-gradient(135deg, #ffffff, #c0b8a8);
+}
+/* sinal: traco horizontal sempre, vertical so com a pasta fechada */
+.jtree.jtree_simple .jtree_box::before, .jtree.jtree_simple .jtree_closed .jtree_box::after {
+	content: "";
+	position: absolute;
+	background-color: #000000;
+}
+.jtree.jtree_simple .jtree_box::before {
+	top: calc((var(--jtree-box) - 3px) / 2);
+	left: 1px;
+	right: 1px;
+	height: 1px;
+}
+.jtree.jtree_simple .jtree_closed .jtree_box::after {
+	left: calc((var(--jtree-box) - 3px) / 2);
+	top: 1px;
+	bottom: 1px;
+	width: 1px;
+}
+
+/* texto */
+.jtree.jtree_simple .jtree_label, .jtree.jtree_simple .jtree_loading {
+	color: #000000;
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+}
+.jtree.jtree_simple .jtree_loading { font-size: 11px; }
+.jtree.jtree_simple .jtree_icon { margin-right: 5px; }
+
+/* link do item */
+.jtree.jtree_simple .jtree_link {
+	padding: 0px 5px 0px 3px;
+	border: 1px solid transparent;
+	border-radius: 3px;
+}
+.jtree.jtree_simple .jtree_link:hover, .jtree.jtree_simple .jtree_selected .jtree_link { border-color: #0066cc; }
+.jtree.jtree_simple .jtree_selected .jtree_link { background-color: #dffeff; }
+.jtree.jtree_simple .jtree_link:active { background-color: #cfeeef; }
+
+/* icones padroes, para quem nao define .icon */
+.jtree.jtree_simple .jtree_icon_folder { background-image: url(../ui/jtree_simple_folder-closed.png); }
+.jtree.jtree_simple .jtree_icon_folder_open { background-image: url(../ui/jtree_simple_folder-opened.png); }
+.jtree.jtree_simple .jtree_icon_page { background-image: url(../ui/jtree_simple_page.png); }

@@ -1,0 +1,70 @@
+
+/* estilo - simple ---------------------------------------------------------------- */
+div.jslider_simple .jslider_container {
+	display: block;
+	height: 28px;
+	background-position: 0px 2px;
+	position: relative;
+}
+
+/* parte esquerda */
+div.jslider_simple .jslider_leftpart {
+	display: none;
+}
+/* parte direita */
+div.jslider_simple .jslider_rightpart {
+	display: none;
+}
+
+/* parte preenchida a esquerda */
+div.jslider_simple .jslider_rightside {
+	background-image: url(../ui/jslider_simple_bg.png);
+	background-repeat: repeat-x;
+	right: 0px;
+	width: 1px;
+	height: 9px;
+	top: 5px;
+}
+/* parte preenchida a direita */
+div.jslider_simple .jslider_leftside {
+	background-image: url(../ui/jslider_simple_bg.png);
+	background-repeat: repeat-x;
+	left: 10px;
+	right: 4px;
+	height: 9px;
+	top: 5px;
+}
+
+
+
+
+/* selector igual nos dois modos */
+div.jslider_simple .jslider_selector {
+	margin: 0px;
+	padding: 0px;
+	top: 0px;
+	width: 20px;
+	height: 20px;
+	position: absolute;
+}
+
+div.jslider_simple .jslider_selector_default {
+	background-color: transparent;
+	background-image: url(../ui/jslider_simple_sel.png);
+	background-repeat: no-repeat;
+}
+
+div.jslider_simple .jslider_selector.jslider_icon {
+	width: 16px;
+	height: 16px;
+	top: 0px;
+	background-repeat: no-repeat;
+	background-position: 50% 50%;
+	margin-left: -4px;
+}
+
+div.jslider_simple .jslider_label {
+	margin: 0px 0px 0px -6px;
+}
+
+

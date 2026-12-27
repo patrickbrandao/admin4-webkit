@@ -1,0 +1,8 @@
+
+// globais
+
+jgauge_list={};
+
+
+
+

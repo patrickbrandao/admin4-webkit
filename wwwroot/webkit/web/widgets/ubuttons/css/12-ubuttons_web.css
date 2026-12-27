@@ -1,0 +1,110 @@
+
+/* ubutton estilo WebSite YOOTheme */
+div.ubuttons_web {
+	margin-bottom: 20px;
+	text-align: right;
+	clear: both;
+}
+
+div.ubuttons_web nav.ubuttons_nav {
+	background-color: #fff;
+	border: none;
+	display: block;
+	border-radius: 7px;
+	float: right;
+
+	background-color: #D7D7D7;
+	background-image: url("../ui/web_border.svg");
+	background-position: 0 0;
+	background-repeat: repeat-x;
+	background-size: 100% 100%;
+}
+
+div.ubuttons_web ul.ubuttons_list {
+	border: 1px solid white;
+	border-radius: 6px;
+	background: #D7D7D7;
+	background: url("../ui/web_bg.svg") 0 0 repeat-x;
+	background-size: 100% 100%;
+	float: left;
+	margin: 1px;
+}
+
+div.ubuttons_web li.ubutton_unit {
+	margin: -1px;
+	float: left;
+	border-top:1px solid transparent;
+	border-left:1px solid transparent;
+	cursor:pointer;
+}
+div.ubuttons_web li.ubutton_unit:hover, div.ubuttons_web li.ubutton_unit:active {
+	margin-top:-1px;
+	border-top:1px solid #d2d3d4;
+	border-left:1px solid #DCDDDE;
+	box-shadow:0 1px 2px rgba(0,0,0,0.07) inset;
+	color:#000
+}
+div.ubuttons_web li.ubutton_unit.ubutton_first, div.ubuttons_web li.ubutton_unit.ubutton_first:hover {border-left: none;}
+div.ubuttons_web li.ubutton_unit:active {background: #F2F3F4}
+
+div.ubuttons_web li.ubutton_unit.ubutton_first {
+	border-top-left-radius: 6px;
+	border-bottom-left-radius: 6px;
+}
+div.ubuttons_web li.ubutton_unit.ubutton_last {
+	border-top-right-radius: 6px;
+	border-bottom-right-radius: 6px;
+}
+
+div.ubuttons_web span.ubutton_extra {
+	float: left;
+	display: block;
+	text-decoration: none;
+}
+
+div.ubuttons_web span.ubutton_label {
+	display: block;
+	height: 36px;
+	padding: 0 20px;
+
+	height: 38px;
+	line-height: 38px;
+	text-shadow: white 0px 1px 0px;
+	color: #444;
+
+	font-family: DroidSansRegular, Arial, Helvetica, sans-serif;
+	font-size: 15px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: normal;
+}
+div.ubuttons_web span.ubutton_label.ubutton_icon {
+	padding: 0 17px 0 32px;
+	background-repeat: no-repeat;
+	background-position: 9px 50%;
+}
+
+
+/*div.ubuttons_web button.ubutton_unit, div.ubuttons_web img.ubuttons_image {}
+div.ubuttons_web h2.ubuttons_title {margin: 0px 0px 8px 0px;}
+div.ubuttons_web span.ubutton_extra {}
+div.ubuttons_web button.ubutton_unit {}
+
+
+div.ubuttons_web button.ubutton_unit.ubutton_first {
+	border-top-left-radius: 6px;
+	border-bottom-left-radius: 6px;
+}
+div.ubuttons_web span.ubutton_button_inside {}
+div.ubuttons_web img.ubuttons_image {}
+div.ubuttons_web button.ubutton_unit:hover {}
+div.ubuttons_web button.ubutton_unit:hover span.ubutton_button_inside {}
+div.ubuttons_web div:active {}
+div.ubuttons_web button.ubutton_unit:active span.ubutton_button_inside {}
+div.ubuttons_web span.ubutton_icon {}
+div.ubuttons_web span.ubutton_label {}
+div.ubuttons_web button.ubutton_unit.ubutton_disabled {}
+div.ubuttons_web button.ubutton_unit.ubutton_disabled span.ubutton_button_inside {}
+div.ubuttons_web button.ubutton_unit.ubutton_disabled span.ubutton_label {}
+div.ubuttons_web button.ubutton_unit.ubutton_disabled span.ubutton_icon {}
+*/

@@ -1,0 +1,30 @@
+/*
+	Fontes livres distribuidas com o SDK (assets/fonts, ver o README.md de la)
+
+	O navegador so' baixa o arquivo quando algum texto usa a familia. local()
+	evita o download quando a fonte ja' esta' instalada no computador.
+	Fontes proprietarias (Arial, Verdana, Segoe UI...) nao entram aqui.
+*/
+
+/* Inter - SIL OFL 1.1 */
+@font-face { font-family: 'Inter Variable'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/web/assets/fonts/inter/InterVariable.woff2) format("woff2"); }
+@font-face { font-family: 'Inter Variable'; font-style: italic; font-weight: 100 900; font-display: swap; src: url(/web/assets/fonts/inter/InterVariable-Italic.woff2) format("woff2"); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/web/assets/fonts/inter/InterVariable.woff2) format("woff2"); }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 100 900; font-display: swap; src: url(/web/assets/fonts/inter/InterVariable-Italic.woff2) format("woff2"); }
+
+/* Roboto - SIL OFL 1.1 */
+@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 100 900; font-stretch: 75% 100%; font-display: swap; src: url(/web/assets/fonts/roboto/Roboto-Variable.woff2) format("woff2"); }
+@font-face { font-family: 'Roboto'; font-style: italic; font-weight: 100 900; font-stretch: 75% 100%; font-display: swap; src: url(/web/assets/fonts/roboto/Roboto-Variable-Italic.woff2) format("woff2"); }
+
+/* Droid Sans - Apache 2.0 (DroidSansRegular: nome usado pelo ubuttons estilo web) */
+@font-face { font-family: 'DroidSansRegular'; font-style: normal; font-weight: 400; font-display: swap; src: local("Droid Sans"), url(/web/assets/fonts/droid-sans/DroidSans-Regular.woff2) format("woff2"); }
+@font-face { font-family: 'DroidSansRegular'; font-style: normal; font-weight: 700; font-display: swap; src: local("Droid Sans Bold"), url(/web/assets/fonts/droid-sans/DroidSans-Bold.woff2) format("woff2"); }
+
+/* Ubuntu Mono - Ubuntu Font Licence 1.0 */
+@font-face { font-family: 'Ubuntu Mono'; font-style: normal; font-weight: 400; font-display: swap; src: local("Ubuntu Mono"), url(/web/assets/fonts/ubuntu-mono/UbuntuMono-Regular.ttf) format("truetype"); }
+@font-face { font-family: 'Ubuntu Mono'; font-style: normal; font-weight: 700; font-display: swap; src: local("Ubuntu Mono Bold"), url(/web/assets/fonts/ubuntu-mono/UbuntuMono-Bold.ttf) format("truetype"); }
+@font-face { font-family: 'Ubuntu Mono'; font-style: italic; font-weight: 400; font-display: swap; src: local("Ubuntu Mono Italic"), url(/web/assets/fonts/ubuntu-mono/UbuntuMono-Italic.ttf) format("truetype"); }
+@font-face { font-family: 'Ubuntu Mono'; font-style: italic; font-weight: 700; font-display: swap; src: local("Ubuntu Mono Bold Italic"), url(/web/assets/fonts/ubuntu-mono/UbuntuMono-BoldItalic.ttf) format("truetype"); }
+
+/* Noto Color Emoji - SIL OFL 1.1 */
+@font-face { font-family: 'Noto Color Emoji'; font-style: normal; font-weight: 400; font-display: swap; src: local("Noto Color Emoji"), url(/web/assets/fonts/noto-color-emoji/NotoColorEmoji.woff2) format("woff2"); }

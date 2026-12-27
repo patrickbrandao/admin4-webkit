@@ -1,0 +1,14 @@
+.DS_Store
+/tmp/
+.env
+.claude/settings.local.json
+
+# Assets sem permissao clara de redistribuicao: ficam so no disco, nunca no
+# repositorio (ver specs/003-assets-de-terceiros.md)
+/wwwroot/webkit/web/assets/sounds/
+/wwwroot/webkit/web/assets/emoji/
+/wwwroot/webkit/web/assets/neticons/cisco-*
+/wwwroot/webkit/web/assets/neticons/flat-cisco-*
+/wwwroot/webkit/web/assets/neticons/x3d-*
+/wwwroot/webkit/web/assets/smallicons/flat-cisco-*
+/wwwroot/webkit/web/assets/smallicons/bank-[0-9]*

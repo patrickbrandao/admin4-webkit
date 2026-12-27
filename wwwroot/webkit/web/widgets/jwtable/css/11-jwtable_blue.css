@@ -1,0 +1,46 @@
+
+/* jwtable - estilo simples azul - inspirado no myauth3 (agendamento do grupo) e estilo de agendamento do windows server */
+
+/* celula */
+.jwtable_blue .jwtable_cell_nrm, .jwtable_blue .jwtable_cell_alt, .jwtable_blue .jwtable_cell_nrm_over, .jwtable_blue .jwtable_cell_alt_over {}
+
+/* celula - cor alternada para discriminar uma celula da outra */
+.jwtable_blue .jwtable_cell_nrm {background-color: #f4f4f4;}
+.jwtable_blue .jwtable_cell_alt {background-color: #fafafa;}
+
+/* celula MARCADA */
+.jwtable_blue .jwtable_cell_nrm.jwtable_mark {background-color: #369AF7;}
+.jwtable_blue .jwtable_cell_alt.jwtable_mark {background-color: #369AF7;}
+
+.jwtable_blue .jwtable_day_null {}
+.jwtable_blue .jwtable_day_part {}
+.jwtable_blue .jwtable_day_part span { background-color: #fff; }
+.jwtable_blue .jwtable_day_part span:hover {background-color: #36EFFF;}
+.jwtable_blue .jwtable_day_part.jwtable_day_star {}
+.jwtable_blue .jwtable_day_part.jwtable_day_sun {}
+.jwtable_blue .jwtable_day_part.jwtable_day_moon {}
+
+/* celula destacada */
+.jwtable_blue .jwtable_cell_nrm_over {background-color: #00F;}
+.jwtable_blue .jwtable_cell_alt_over {background-color: #22F;}
+
+/* celula MARCADA */
+.jwtable_blue .jwtable_cell_nrm_over.jwtable_mark {background-color: #36EFFF;}
+.jwtable_blue .jwtable_cell_alt_over.jwtable_mark {background-color: #36EFFD;}
+
+/* classes do cabeçalho */
+.jwtable_blue div.jwtable_hour {
+	color: #333;
+	background-color: #fff;
+    border-bottom: 2px solid #fff;
+}
+.jwtable_blue div.jwtable_hour:hover {background-color: #36EFFF; border-bottom: 2px solid blue; }
+
+/* linha dos dias da semana */
+.jwtable_blue .jwtable_line { background-color: #fbfbfb; }
+.jwtable_blue .jwtable_label { border-right: 2px solid #fff; }
+.jwtable_blue .jwtable_label:hover { background-color: #36EFFF; border-right: 2px solid blue; }
+.jwtable_blue .jwtable_line_div { background-color: #000; }
+
+
+

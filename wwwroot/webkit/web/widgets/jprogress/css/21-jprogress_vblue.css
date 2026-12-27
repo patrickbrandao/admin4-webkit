@@ -1,0 +1,56 @@
+
+
+.jprogress_vblue .jprogress_bg_middle {
+	background-image: url(../ui/jprogress_vblue_bg_middle.png);
+	background-repeat: repeat-x;
+	overflow:hidden;
+}
+
+.jprogress_vblue .jprogress_bg_right {
+	background-image: url(../ui/jprogress_vblue_bg_right.png);
+	background-repeat: no-repeat;
+	background-position: right;
+}
+
+.jprogress_vblue .jprogress_bg_left {
+	background-image: url(../ui/jprogress_vblue_bg_left.png);
+	background-repeat: no-repeat;
+	background-position: left;
+	padding: 1px;
+}
+
+.jprogress_vblue .jprogress_fill {
+	width: 0%;
+	background-image: url(../ui/jprogress_vblue_fg_middle.png);
+	background-repeat: repeat-x;
+	overflow:hidden;
+}
+
+.jprogress_vblue .jprogress_fill_right {
+	background-image: url(../ui/jprogress_vblue_fg_right.png);
+	background-repeat: no-repeat;
+	background-position: right;
+}
+
+.jprogress_vblue .jprogress_fill_left {
+	background-image: url(../ui/jprogress_vblue_fg_left.png);
+	background-repeat: no-repeat;
+	background-position: left;
+	height: 14px;
+}
+
+.jprogress_vblue .jprogress_highlight{
+	background-image: url(../ui/jprogress_vblue_highlight.png);
+	margin-left:-120px;
+	height: 14px;
+	width:120px;
+}
+
+.jprogress_vblue .jprogress_highlight_ind{
+	background-image: url(../ui/jprogress_vblue_ind-highlight.png);
+	height: 14px;
+	width:120px;
+}
+
+
+

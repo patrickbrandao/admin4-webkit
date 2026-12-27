@@ -1,0 +1,48 @@
+
+.jslider {
+	display: block;
+	border: none;
+	min-width: 1;
+	width: auto;
+	margin: 0px;
+	padding: 0px;
+
+	-moz-user-select: none;
+	-khtml-user-select: none;
+	user-select: none;
+	cursor:default;
+
+}
+/* todas as partes internas absoluta */
+.jslider_leftpart, .jslider_rightpart, .jslider_leftside, .jslider_rightside, .jslider_selector {position: absolute;}
+
+/* partes dos cantos */
+.jslider_leftpart {}
+.jslider_rightpart {}
+
+
+/* container que envolve o slider */
+.jslider_container {}
+
+/* lados preenchidos a esquerda e direita */
+.jslider_selector {
+	overflow: hidden;
+	display: block;
+	border: none;
+}
+
+.jslider_label {
+	position: absolute;
+	height: 12px;
+	line-height: 12px;
+	font-size: 10px;
+	color: #999;
+	min-width: 30px;
+	width: auto;
+	top: 20px;
+	text-align: center;
+	margin: 0px 0px 0px -8px;	
+}
+
+
+

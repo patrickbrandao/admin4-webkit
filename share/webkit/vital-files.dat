@@ -1,0 +1,24 @@
+
+# Manifesto dos arquivos de INFRAESTRUTURA deste repositorio.
+#
+# Conferido por _vitalcheck() (admin4-core/share/core/libaux.sh) contra a arvore
+# do proprio repositorio, durante o project-close.sh. Portanto so pode listar
+# arquivos que existem aqui.
+#
+# Os cinco artefatos do SDK compilado
+#   /admin/share/webkit/js/sdk.js       /admin/share/webkit/css/sdk.css
+#   /admin/share/webkit/js/sdk-core.js  /admin/share/webkit/css/sdk-core.css
+#   /admin/share/webkit/css/sdk-icons-legacy.css
+# NAO entram neste manifesto: sao gerados pelo make.sh, distribuidos no pacote
+# admin4-webkit.zst e nao versionados. Quem confere a presenca deles no
+# container e' o install.sh (funcao _find_webkit).
+
+/admin/wwwroot/admin/css/copyright.css
+/admin/wwwroot/admin/js/copyright.js
+
+/admin/share/webkit/webinc.dat
+/admin/share/webkit/service.sh
+
+/admin/share/webkit/install.sh
+/admin/share/webkit/docker-build.sh
+/admin/share/webkit/docker-boot.sh

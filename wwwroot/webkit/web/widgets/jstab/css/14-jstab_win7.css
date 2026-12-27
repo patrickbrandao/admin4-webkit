@@ -1,0 +1,127 @@
+
+/* div que envolve tudo */
+.jstab_win7 {
+	position: relative;
+
+	margin: 0px;
+	padding: 0px;
+	box-sizing: content-box;
+}
+
+/* div que envolve as abas */
+.jstab_win7 div.jstab_nav {
+	margin: 0px;
+	padding: 0px 4px;
+	cursor: default;
+	height: 27px;
+	border-bottom: 1px solid #777;
+
+	clear: both;
+
+	user-select: none;
+	-moz-user-select: none;
+	-webkit-user-select:none;
+	cursor:default;
+	box-sizing: content-box;
+
+}
+
+/* aba individual */
+.jstab_win7 .jstab_tab {
+	margin: 0px;
+	padding: 2px 4px;
+	float: left;
+	display: block;
+
+	border-top: 1px solid #777;
+	border-left: 1px solid #777;
+/*	border-left: 1px solid #aaa; */
+	border-right: 1px solid #777;
+	border-bottom: none;
+
+	vertical-align: middle;
+	white-space: nowrap;
+	text-align: left;
+
+	font-family:Tahoma, Geneva, sans-serif;
+	font-size: 11px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: normal;
+
+	line-height: 19px;
+	height: 19px;
+	/*
+	outline: rgba(150,150,150,0.5) solid 1px
+	*/
+	/* box-sizing: border-box; */
+	box-sizing: content-box;
+}
+
+/* comparacao entre aba selecionada e aba deselecionada */
+.jstab_win7 .jstab_tab.jstab_normal {
+	margin-top: 3px;
+	background: #F5F6F8 url(../ui/jstab_win7_bg1.png) 0 50%;
+}
+.jstab_win7 .jstab_tab.jstab_active {
+	height: 23px;
+	margin: 0px -1px 0px -1px;
+	padding: 2px 5px;
+	background-image: none;
+	border: 1px solid #777;
+	border-bottom: none;
+}
+
+/* tabs com mouse over */
+.jstab_win7 .jstab_tab.jstab_normal:hover {
+	margin-top: 2px;
+	line-height: 20px;
+	height: 20px;
+
+	background: #F5F6F8 url(../ui/jstab_win7_bg2.png) 0 50%;
+}
+.jstab_win7 .jstab_tab.jstab_normal:active {
+	background: #F5F6F8 url(../ui/jstab_win7_bg3.png) 0 50%;
+}
+
+
+/* aba ativada */
+.jstab_win7 .jstab_tab.jstab_active {
+	border-bottom: 1px solid #fff;
+	background-color: #ffffff;
+}
+
+/* icone e label dentro da tab */
+.jstab_win7 span.jstab_icon, .jstab_win7 span.jstab_label { float: left; }
+.jstab_win7 span.jstab_icon { height: 19px; width: 19px; background-repeat: no-repeat; background-position: 1px 1px; }
+.jstab_win7 span.jstab_label { padding: 0px 3px 0px 1px; }
+
+/* detalhes de conteudo selecionado */
+.jstab_win7 .jstab_container_normal {
+	border: none;
+	background-color: transparent;
+	position: absolute;
+	color: black;
+
+	top: 6px;
+	bottom: 4px;
+	left: 4px;
+	right: 4px;
+}
+.jstab_win7 .jstab_container_normal, .jstab_win7 .jstab_inside {}
+.jstab_win7 .jstab_inside {
+	padding: 1px;
+	border: 1px solid #333;
+	border-top: none;
+
+	background-color: #FFFFFF;
+	position:absolute;
+	top: 28px;
+	bottom: 0px;
+	left: 0px;
+	right: 0px;
+	color: black;
+	/* box-sizing: border-box; */
+	box-sizing: content-box;
+}
+	

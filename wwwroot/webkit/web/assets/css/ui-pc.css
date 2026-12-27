@@ -1,0 +1,70 @@
+
+/* icones UI para conexoes */
+.pc16, .pc20 {background-repeat: no-repeat;}
+
+/* icones de conexao 16x16 */
+.pc16-con-d0u0, .sm-pc16-con-d0u0 {background-image: url(/web/assets/ui-pc/pc16-con-d0u0.gif);}
+.pc16-con-d0u1, .sm-pc16-con-d0u1 {background-image: url(/web/assets/ui-pc/pc16-con-d0u1.gif);}
+.pc16-con-d0u2, .sm-pc16-con-d0u2 {background-image: url(/web/assets/ui-pc/pc16-con-d0u2.gif);}
+.pc16-con-d0u3, .sm-pc16-con-d0u3 {background-image: url(/web/assets/ui-pc/pc16-con-d0u3.gif);}
+.pc16-con-d0ua, .sm-pc16-con-d0ua {background-image: url(/web/assets/ui-pc/pc16-con-d0ua.gif);}
+.pc16-con-d1u0, .sm-pc16-con-d1u0 {background-image: url(/web/assets/ui-pc/pc16-con-d1u0.gif);}
+.pc16-con-d1u1, .sm-pc16-con-d1u1 {background-image: url(/web/assets/ui-pc/pc16-con-d1u1.gif);}
+.pc16-con-d2u0, .sm-pc16-con-d2u0 {background-image: url(/web/assets/ui-pc/pc16-con-d2u0.gif);}
+.pc16-con-d2u2, .sm-pc16-con-d2u2 {background-image: url(/web/assets/ui-pc/pc16-con-d2u2.gif);}
+.pc16-con-d3u0, .sm-pc16-con-d3u0 {background-image: url(/web/assets/ui-pc/pc16-con-d3u0.gif);}
+.pc16-con-d3u3, .sm-pc16-con-d3u3 {background-image: url(/web/assets/ui-pc/pc16-con-d3u3.gif);}
+.pc16-con-daua, .sm-pc16-con-daua {background-image: url(/web/assets/ui-pc/pc16-con-daua.gif);}
+.pc16-con-r1, .sm-pc16-con-r1 {background-image: url(/web/assets/ui-pc/pc16-con-r1.gif);}
+.pc16-con-r2, .sm-pc16-con-r2 {background-image: url(/web/assets/ui-pc/pc16-con-r2.gif);}
+.pc16-con-r3, .sm-pc16-con-r3 {background-image: url(/web/assets/ui-pc/pc16-con-r3.gif);}
+.pc16-web-d0u0, .sm-pc16-web-d0u0 {background-image: url(/web/assets/ui-pc/pc16-web-d0u0.gif);}
+.pc16-web-d0u1, .sm-pc16-web-d0u1 {background-image: url(/web/assets/ui-pc/pc16-web-d0u1.gif);}
+.pc16-web-d0u2, .sm-pc16-web-d0u2 {background-image: url(/web/assets/ui-pc/pc16-web-d0u2.gif);}
+.pc16-web-d0u3, .sm-pc16-web-d0u3 {background-image: url(/web/assets/ui-pc/pc16-web-d0u3.gif);}
+.pc16-web-d0ua, .sm-pc16-web-d0ua {background-image: url(/web/assets/ui-pc/pc16-web-d0ua.gif);}
+.pc16-web-d1u0, .sm-pc16-web-d1u0 {background-image: url(/web/assets/ui-pc/pc16-web-d1u0.gif);}
+.pc16-web-d1u1, .sm-pc16-web-d1u1 {background-image: url(/web/assets/ui-pc/pc16-web-d1u1.gif);}
+.pc16-web-d2u0, .sm-pc16-web-d2u0 {background-image: url(/web/assets/ui-pc/pc16-web-d2u0.gif);}
+.pc16-web-d2u2, .sm-pc16-web-d2u2 {background-image: url(/web/assets/ui-pc/pc16-web-d2u2.gif);}
+.pc16-web-d3u0, .sm-pc16-web-d3u0 {background-image: url(/web/assets/ui-pc/pc16-web-d3u0.gif);}
+.pc16-web-d3u3, .sm-pc16-web-d3u3 {background-image: url(/web/assets/ui-pc/pc16-web-d3u3.gif);}
+.pc16-web-daua, .sm-pc16-web-daua {background-image: url(/web/assets/ui-pc/pc16-web-daua.gif);}
+.pc16-web-r1, .sm-pc16-web-r1 {background-image: url(/web/assets/ui-pc/pc16-web-r1.gif);}
+.pc16-web-r2, .sm-pc16-web-r2 {background-image: url(/web/assets/ui-pc/pc16-web-r2.gif);}
+.pc16-web-r3, .sm-pc16-web-r3 {background-image: url(/web/assets/ui-pc/pc16-web-r3.gif);}
+
+/* icones de conexao 20x20 */
+.pc20-con-d0u0, .sm-pc20-con-d0u0 {background-image: url(/web/assets/ui-pc/pc20-con-d0u0.gif);}
+.pc20-con-d0u1, .sm-pc20-con-d0u1 {background-image: url(/web/assets/ui-pc/pc20-con-d0u1.gif);}
+.pc20-con-d0u2, .sm-pc20-con-d0u2 {background-image: url(/web/assets/ui-pc/pc20-con-d0u2.gif);}
+.pc20-con-d0u3, .sm-pc20-con-d0u3 {background-image: url(/web/assets/ui-pc/pc20-con-d0u3.gif);}
+.pc20-con-d0ua, .sm-pc20-con-d0ua {background-image: url(/web/assets/ui-pc/pc20-con-d0ua.gif);}
+.pc20-con-d1u0, .sm-pc20-con-d1u0 {background-image: url(/web/assets/ui-pc/pc20-con-d1u0.gif);}
+.pc20-con-d1u1, .sm-pc20-con-d1u1 {background-image: url(/web/assets/ui-pc/pc20-con-d1u1.gif);}
+.pc20-con-d2u0, .sm-pc20-con-d2u0 {background-image: url(/web/assets/ui-pc/pc20-con-d2u0.gif);}
+.pc20-con-d2u2, .sm-pc20-con-d2u2 {background-image: url(/web/assets/ui-pc/pc20-con-d2u2.gif);}
+.pc20-con-d3u0, .sm-pc20-con-d3u0 {background-image: url(/web/assets/ui-pc/pc20-con-d3u0.gif);}
+.pc20-con-d3u3, .sm-pc20-con-d3u3 {background-image: url(/web/assets/ui-pc/pc20-con-d3u3.gif);}
+.pc20-con-dau0, .sm-pc20-con-dau0 {background-image: url(/web/assets/ui-pc/pc20-con-dau0.gif);}
+.pc20-con-daua, .sm-pc20-con-daua {background-image: url(/web/assets/ui-pc/pc20-con-daua.gif);}
+.pc20-con-r1, .sm-pc20-con-r1 {background-image: url(/web/assets/ui-pc/pc20-con-r1.gif);}
+.pc20-con-r2, .sm-pc20-con-r2 {background-image: url(/web/assets/ui-pc/pc20-con-r2.gif);}
+.pc20-con-r3, .sm-pc20-con-r3 {background-image: url(/web/assets/ui-pc/pc20-con-r3.gif);}
+.pc20-web-d0u0, .sm-pc20-web-d0u0 {background-image: url(/web/assets/ui-pc/pc20-web-d0u0.gif);}
+.pc20-web-d0u1, .sm-pc20-web-d0u1 {background-image: url(/web/assets/ui-pc/pc20-web-d0u1.gif);}
+.pc20-web-d0u2, .sm-pc20-web-d0u2 {background-image: url(/web/assets/ui-pc/pc20-web-d0u2.gif);}
+.pc20-web-d0u3, .sm-pc20-web-d0u3 {background-image: url(/web/assets/ui-pc/pc20-web-d0u3.gif);}
+.pc20-web-d0ua, .sm-pc20-web-d0ua {background-image: url(/web/assets/ui-pc/pc20-web-d0ua.gif);}
+.pc20-web-d1u0, .sm-pc20-web-d1u0 {background-image: url(/web/assets/ui-pc/pc20-web-d1u0.gif);}
+.pc20-web-d1u1, .sm-pc20-web-d1u1 {background-image: url(/web/assets/ui-pc/pc20-web-d1u1.gif);}
+.pc20-web-d2u0, .sm-pc20-web-d2u0 {background-image: url(/web/assets/ui-pc/pc20-web-d2u0.gif);}
+.pc20-web-d2u2, .sm-pc20-web-d2u2 {background-image: url(/web/assets/ui-pc/pc20-web-d2u2.gif);}
+.pc20-web-d3u0, .sm-pc20-web-d3u0 {background-image: url(/web/assets/ui-pc/pc20-web-d3u0.gif);}
+.pc20-web-d3u3, .sm-pc20-web-d3u3 {background-image: url(/web/assets/ui-pc/pc20-web-d3u3.gif);}
+.pc20-web-dau0, .sm-pc20-web-dau0 {background-image: url(/web/assets/ui-pc/pc20-web-dau0.gif);}
+.pc20-web-daua, .sm-pc20-web-daua {background-image: url(/web/assets/ui-pc/pc20-web-daua.gif);}
+.pc20-web-r1, .sm-pc20-web-r1 {background-image: url(/web/assets/ui-pc/pc20-web-r1.gif);}
+.pc20-web-r2, .sm-pc20-web-r2 {background-image: url(/web/assets/ui-pc/pc20-web-r2.gif);}
+.pc20-web-r3, .sm-pc20-web-r3 {background-image: url(/web/assets/ui-pc/pc20-web-r3.gif);}
+

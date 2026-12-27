@@ -1,0 +1,333 @@
+/*
+
+	Estilos da familia MinUI
+
+		swhite - tema claro, conteudo num "poco" (moldura interna)
+		sblack - tema escuro, conteudo num "poco" (moldura interna)
+		xwhite - tema claro, sem poco: conteudo direto no fundo do painel
+		xblack - tema escuro, sem poco: conteudo direto no fundo do painel
+
+	Visual das janelas do MinUI (AgentSessionForm / AgentSessionView):
+	painel com cantos de 16px, anel de 1px, sombra suave, cabecalho de 36px
+	com icone em "chip", titulo 12px/600 e botoes de 22x22 sem moldura.
+
+	Os quatro estilos recebem a classe comum wide_minui (ver wide_style_class);
+	as regras compartilhadas usam div.wide_minui e cada estilo so define a
+	sua paleta (variaveis --wsm-*) e, nas variantes x*, a ausencia do poco.
+
+	Medidas (precisam bater com wide_style_metric), iguais nos quatro estilos:
+		largura +16px, altura +46px
+			topo: first_row 2px + title_row 32px + espacador 4px = 38px
+			laterais 8px, base 8px (mesmo espacamento do estilo white)
+		o conteudo tem raio de 8px: 16px do painel menos os 8px de espacamento
+
+	Nenhuma imagem: tudo em CSS.
+
+*/
+
+/* ---------------------------------------------------------------- paletas */
+
+/* tema claro */
+div.wide_style_swhite, div.wide_style_xwhite {
+	--wsm-panel: #fcfcfb;
+	--wsm-ring: rgba(0, 0, 0, 0.10);
+	--wsm-shadow: rgba(24, 24, 32, 0.15);
+	--wsm-shadow-off: rgba(24, 24, 32, 0.08);
+	--wsm-chip: #f0f0ee;
+	--wsm-well: #f3f3f1;
+	--wsm-well-line: rgba(0, 0, 0, 0.08);
+	--wsm-text: #18181b;
+	--wsm-text-body: #3f3f46;
+	--wsm-text-faint: #85858e;
+	--wsm-text-ghost: #9a9aa3;
+	--wsm-action: rgba(0, 0, 0, 0.05);
+	--wsm-danger: #dc2626;
+	--wsm-danger-soft: rgba(220, 38, 38, 0.10);
+	color-scheme: light;
+}
+
+/* tema escuro */
+div.wide_style_sblack, div.wide_style_xblack {
+	--wsm-panel: #0c0c0e;
+	--wsm-ring: rgba(255, 255, 255, 0.08);
+	--wsm-shadow: rgba(0, 0, 0, 0.70);
+	--wsm-shadow-off: rgba(0, 0, 0, 0.45);
+	--wsm-chip: #1b1b1e;
+	--wsm-well: #1a1a1d;
+	--wsm-well-line: rgba(255, 255, 255, 0.07);
+	--wsm-text: #ededed;
+	--wsm-text-body: #c4c4c9;
+	--wsm-text-faint: #6a6a70;
+	--wsm-text-ghost: #5e5e64;
+	--wsm-action: rgba(255, 255, 255, 0.05);
+	--wsm-danger: #f87171;
+	--wsm-danger-soft: rgba(248, 113, 113, 0.12);
+	color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------- painel */
+
+div.wide_minui.wide_enabled, div.wide_minui.wide_disabled {
+	position: absolute;
+	border: none;
+	/* ao minimizar o wide zera a altura do div; o painel precisa cobrir o cabecalho */
+	min-height: 34px;
+	border-radius: 16px;
+	background: var(--wsm-panel);
+	color: var(--wsm-text);
+	font-family: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+/* anel de 1px (inset) + sombra */
+div.wide_minui.wide_enabled {
+	box-shadow: inset 0 0 0 1px var(--wsm-ring), 0 6px 15px var(--wsm-shadow);
+}
+div.wide_minui.wide_disabled {
+	box-shadow: inset 0 0 0 1px var(--wsm-ring), 0 3px 8px var(--wsm-shadow-off);
+}
+
+/* tabela de moldura: sem imagens, sem fundo */
+div.wide_minui .wide_titledrag {
+	margin: 0px; padding: 0px; border: none;
+	width: 100%; height: 100%;
+	background: transparent;
+}
+div.wide_minui td, div.wide_minui.wide_disabled td {
+	background: transparent none;
+	padding: 0px;
+	margin: 0px;
+	border: none;
+}
+
+/* celulas da moldura: sem texto (os &nbsp; nao podem forcar altura) */
+div.wide_minui td.first_row_left, div.wide_minui td.first_row_center, div.wide_minui td.first_row_right,
+div.wide_minui td.title_row_left, div.wide_minui td.title_row_right,
+div.wide_minui td.middle_row_left, div.wide_minui td.middle_row_right,
+div.wide_minui td.bottom_row_left, div.wide_minui td.bottom_row_center, div.wide_minui td.bottom_row_right {
+	font-size: 0px;
+	line-height: 0;
+}
+
+/* alturas e larguras da moldura */
+div.wide_minui .first_row, div.wide_minui .first_row td { height: 2px; }
+div.wide_minui .title_row, div.wide_minui .title_row td { height: 32px; }
+div.wide_minui .bottom_row, div.wide_minui .bottom_row td { height: 8px; }
+
+div.wide_minui .first_row_left, div.wide_minui .title_row_left, div.wide_minui .middle_row_left, div.wide_minui .bottom_row_left,
+div.wide_minui .first_row_right, div.wide_minui .title_row_right, div.wide_minui .middle_row_right, div.wide_minui .bottom_row_right { width: 8px; }
+
+/* ---------------------------------------------------------------- cabecalho */
+
+div.wide_minui td.title_row_center {
+	line-height: normal;
+	font-size: 12px;
+}
+
+/* icone em "chip" de 18x18, a 14px da borda, centralizado nos 36px do cabecalho */
+div.wide_minui .wide_icon {
+	position: absolute;
+	float: none;
+	left: 14px;
+	top: 9px;
+	width: 18px;
+	height: 18px;
+	margin: 0px;
+	border-radius: 4.7px;
+	background-color: var(--wsm-chip);
+	background-position: center center;
+	background-repeat: no-repeat;
+}
+/* icone vetorial Lucide no chip do cabecalho */
+div.wide_minui .wide_icon.ic-lu {
+	background-size: 13px 13px;
+}
+div.wide_style_sblack .wide_icon.ic-lu,
+div.wide_style_xblack .wide_icon.ic-lu {
+	background-color: #e4e4e1;
+	filter: invert(1);
+}
+
+/* titulo: 12px/600, reticencias quando nao couber */
+div.wide_minui div.wide_title {
+	position: absolute;
+	left: 40px;
+	right: 64px;
+	top: 0px;
+	height: 36px;
+	line-height: 36px;
+	margin: 0px;
+	padding: 0px;
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--wsm-text);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+div.wide_minui.wide_disabled div.wide_title { color: var(--wsm-text-ghost); }
+/* texto e subtitulo (ignoram o mouse para o arraste continuar no cabecalho) */
+div.wide_minui .wide_title_text,
+div.wide_minui .wide_subtitle {
+	pointer-events: none;
+}
+div.wide_minui .wide_subtitle {
+	margin-left: 8px;
+	font-family: var(--mui-mono, ui-monospace, 'SF Mono', Menlo, monospace);
+	font-size: 11px;
+	font-weight: 400;
+	color: var(--wsm-text-ghost);
+}
+
+/* ---------------------------------------------------------------- botoes */
+
+/* base comum: 22x22, raio 6px, sem moldura, glifo desenhado em CSS */
+div.wide_minui .wide_close_btn, div.wide_minui .wide_minimize_btn, div.wide_minui .wide_restore_btn,
+div.wide_minui.wide_disabled .wide_close_btn, div.wide_minui.wide_disabled .wide_minimize_btn, div.wide_minui.wide_disabled .wide_restore_btn {
+	-webkit-appearance: none;
+	appearance: none;
+	position: absolute;
+	top: 7px;
+	width: 22px;
+	height: 22px;
+	padding: 0px;
+	margin: 0px;
+	border: none;
+	border-radius: 6px;
+	background: transparent none;
+	color: var(--wsm-text-faint);
+	cursor: default;
+	outline: none;
+}
+div.wide_minui .wide_close_btn { right: 8px; }
+div.wide_minui .wide_minimize_btn, div.wide_minui .wide_restore_btn { right: 32px; }
+
+/* hover / clique */
+div.wide_minui .wide_minimize_btn:hover, div.wide_minui .wide_restore_btn:hover,
+div.wide_minui.wide_disabled .wide_minimize_btn:hover, div.wide_minui.wide_disabled .wide_restore_btn:hover {
+	background: var(--wsm-action);
+	color: var(--wsm-text);
+}
+div.wide_minui .wide_close_btn:hover, div.wide_minui.wide_disabled .wide_close_btn:hover {
+	background: var(--wsm-danger-soft);
+	color: var(--wsm-danger);
+}
+div.wide_minui .wide_close_btn:active, div.wide_minui .wide_minimize_btn:active, div.wide_minui .wide_restore_btn:active {
+	transform: scale(0.92);
+}
+
+/* glifos */
+div.wide_minui .wide_close_btn::before, div.wide_minui .wide_close_btn::after,
+div.wide_minui .wide_minimize_btn::before, div.wide_minui .wide_restore_btn::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	box-sizing: border-box;
+}
+/* X */
+div.wide_minui .wide_close_btn::before, div.wide_minui .wide_close_btn::after {
+	width: 11px; height: 1.5px; margin: -0.75px 0 0 -5.5px;
+	border-radius: 1px;
+	background: currentColor;
+	transform: rotate(45deg);
+}
+div.wide_minui .wide_close_btn::after { transform: rotate(-45deg); }
+/* traco de minimizar */
+div.wide_minui .wide_minimize_btn::before {
+	width: 10px; height: 1.5px; margin: -0.75px 0 0 -5px;
+	border-radius: 1px;
+	background: currentColor;
+}
+/* quadrado de restaurar */
+div.wide_minui .wide_restore_btn::before {
+	width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px;
+	border: 1.5px solid currentColor;
+	border-radius: 2.5px;
+	background: none;
+}
+
+/* janela nao fechavel: sem botao */
+div.wide_minui .wide_close_btn_off, div.wide_minui.wide_disabled .wide_close_btn_off { display: none; }
+
+/* ---------------------------------------------------------------- conteudo (poco) */
+
+/* so a celula central da linha de conteudo (a da linha espacadora nao tem valign) */
+div.wide_minui td.middle_row_center[valign], div.wide_minui.wide_disabled td.middle_row_center[valign] {
+	position: relative;
+	border-radius: 8px;
+	background: var(--wsm-well);
+	box-shadow: inset 0 0 0 1px var(--wsm-well-line);
+}
+
+div.wide_minui div.wide_content, div.wide_minui div.wide_content_noscroll {
+	display: block;
+	position: relative;
+	padding: 0px;
+	margin: 0px;
+	border-radius: 8px;
+	color: var(--wsm-text-body);
+	font-family: inherit;
+	font-size: 12px;
+	line-height: normal;
+	vertical-align: top;
+}
+div.wide_minui div.wide_content { overflow: auto; }
+div.wide_minui div.wide_content_noscroll { overflow: hidden; }
+/* filho direto com width/height 100% ocupa exatamente o espaco util: borda e padding
+   contam para dentro, e iframe/textarea/img nao deixam a sobra da linha de base */
+div.wide_minui div.wide_content > *, div.wide_minui div.wide_content_noscroll > * {
+	box-sizing: border-box;
+	vertical-align: top;
+}
+
+/* camada de bloqueio durante arrasto: cobre o conteudo */
+div.wide_minui .wide_blocklayer {
+	top: 0px; left: 0px; right: 0px; bottom: 0px;
+}
+
+/* alca de redimensionar: invisivel, so o cursor; area de 24x24 no canto,
+   acima do conteudo (z-index 10) para nao ser encoberta por ele */
+div.wide_minui div.wide_handle, div.wide_minui.wide_enabled div.wide_handle {
+	position: absolute;
+	background: none;
+	width: 24px;
+	height: 24px;
+	right: 0px;
+	bottom: 0px;
+	z-index: 30;
+	cursor: se-resize;
+	border-bottom-right-radius: 16px;
+}
+
+/* ---------------------------------------------------------------- variantes sem poco (x*) */
+
+/* ao minimizar sobra so o cabecalho */
+div.wide_style_xwhite.wide_minui, div.wide_style_xblack.wide_minui { min-height: 36px; }
+
+/* sem poco: o conteudo fica direto no fundo do painel */
+div.wide_style_xwhite td.middle_row_center[valign], div.wide_style_xwhite.wide_disabled td.middle_row_center[valign],
+div.wide_style_xblack td.middle_row_center[valign], div.wide_style_xblack.wide_disabled td.middle_row_center[valign] {
+	background: transparent;
+	box-shadow: none;
+}
+
+/* layout stack: pilha vertical com margens internas MinUI (ex: chip + composer) */
+div.wide_minui div.wide_layout_stack {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	box-sizing: border-box;
+	padding: 8px;
+}
+/* sem poco, o espacamento da propria janela ja basta */
+div.wide_style_xwhite div.wide_layout_stack, div.wide_style_xblack div.wide_layout_stack { padding: 0px; }
+div.wide_minui div.wide_layout_stack > div {
+	flex: 0 0 auto;
+}
+div.wide_minui div.wide_layout_stack > div.uform_host_composer {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}

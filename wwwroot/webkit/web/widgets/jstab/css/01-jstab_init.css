@@ -1,0 +1,54 @@
+
+/* tag mestre */
+.jstab {}
+
+/* tabela do loading */
+.jstab .jstab_table_loader {
+	border: 1px solid #A6945A;
+	background-color:#EEEEEE;
+	padding:0;
+	margin:0;
+}
+
+/* header -  navegacao entre tabs */
+.jstab .jstab_nav {}
+.jstab .jstab_nav {list-style-type:none;}
+
+/* celula onde ficarao os console */
+.jstab .jstab_inside {}
+
+/* div que envolve todos os consoles */
+.jstab .jstab_consoles {}
+
+/* conteudo normal */
+.jstab .jstab_container_normal {}
+/* conteudo ocultado */
+.jstab .jstab_container_hide {display:none;}
+
+/* retirar moldes do iframe */
+.jstab iframe { margin: 0px; padding: 0px; border: none; width: 100%; height: 100%; }
+
+/* botao de fechar tab */
+.jstab .jstab_close {
+	border: none;
+	width: 14px;
+	height: 14px;
+	padding: 0;
+	margin: 1px 1px 1px 4px;
+	background-color: transparent;
+	float: right;
+	right: 1px;
+	background-image: url(../ui/jstab_close3.png);
+	background-repeat: no-repeat;
+	background-position: 0px 0px;
+	z-index: 2;
+}
+.jstab .jstab_close:hover {
+	background-image: url(../ui/jstab_close2.png);
+}
+.jstab .jstab_close:active {
+	background-image: url(../ui/jstab_close4.png);
+}
+.jstab .jstab_label {color: black; }
+
+

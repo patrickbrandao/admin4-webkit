@@ -1,0 +1,839 @@
+
+.jgrid_frame {
+	position:absolute; 
+	top:0px; 
+	left:0px; 
+	right:0px; 
+	bottom:0px; 
+	border:1px solid #aaa;
+	background-color: #FaFaFa;
+	overflow:auto;
+}
+
+
+/* loading */
+/* celula */
+.jgrid td.jgrid_cel_loading {
+	text-align: center;
+}
+/* div */
+.jgrid div.jgrid_loader {
+	display:block;
+	width: 100%;
+	min-height: 40px;
+	height: 100%;
+	border: none;
+	background-position: 49% 49%;
+	background-repeat:no-repeat;
+}
+
+/* div principal */
+div.jgrid {
+	clear: both;
+	display: block;
+	width: 100%;
+	min-height: 40px;
+	height: 100%;
+	border: none;
+	background-position: 49% 49%;
+	background-repeat: no-repeat;
+}
+
+/* desativar selecao de texto no cabecalho */
+span.jgrid_header_text {
+	-moz-user-select: -moz-none;
+	-khtml-user-select: none;
+	-webkit-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+}
+
+
+
+
+/* --------------------------------------------------------------------------------------------- */
+
+/*
+	Estilos 
+		- CORES
+*/
+.jgrid_hive_blank {background-color: transparent;}.jgrid_hive_blank:before {border-bottom-color: transparent;}.jgrid_hive_blank:after {border-top-color: transparent;}
+
+/* CORES DE VERDE A PRETO - passando pelo vermelho - VERDE -> AMARELO -> VERMELHO -> PRETO */
+.jgrid_hcp0_0 {background-color: #a3f4bb;}.jgrid_hcp0_0:before {border-bottom-color: #a3f4bb;}.jgrid_hcp0_0:after {border-top-color: #a3f4bb;}
+.jgrid_hcp0_0:hover {background-color: #83d49b;}.jgrid_hcp0_0:hover:before {border-bottom-color: #83d49b;}.jgrid_hcp0_0:hover:after {border-top-color: #83d49b;}
+
+.jgrid_hcp0_1 {background-color: #92e3aa;}.jgrid_hcp0_1:before {border-bottom-color: #92e3aa;}.jgrid_hcp0_1:after {border-top-color: #92e3aa;}
+.jgrid_hcp0_1:hover {background-color: #72c38a;}.jgrid_hcp0_1:hover:before {border-bottom-color: #72c38a;}.jgrid_hcp0_1:hover:after {border-top-color: #72c38a;}
+
+.jgrid_hcp0_2 {background-color: #8fcd9d;}.jgrid_hcp0_2:before {border-bottom-color: #8fcd9d;}.jgrid_hcp0_2:after {border-top-color: #8fcd9d;}
+.jgrid_hcp0_2:hover {background-color: #6fad7d;}.jgrid_hcp0_2:hover:before {border-bottom-color: #6fad7d;}.jgrid_hcp0_2:hover:after {border-top-color: #6fad7d;}
+
+.jgrid_hcp0_3 {background-color: #7fbd8d;}.jgrid_hcp0_3:before {border-bottom-color: #7fbd8d;}.jgrid_hcp0_3:after {border-top-color: #7fbd8d;}
+.jgrid_hcp0_3:hover {background-color: #5f9d6d;}.jgrid_hcp0_3:hover:before {border-bottom-color: #5f9d6d;}.jgrid_hcp0_3:hover:after {border-top-color: #5f9d6d;}
+
+.jgrid_hcp0_4 {background-color: #b0c481;}.jgrid_hcp0_4:before {border-bottom-color: #b0c481;}.jgrid_hcp0_4:after {border-top-color: #b0c481;}
+.jgrid_hcp0_4:hover {background-color: #90a461;}.jgrid_hcp0_4:hover:before {border-bottom-color: #90a461;}.jgrid_hcp0_4:hover:after {border-top-color: #90a461;}
+
+.jgrid_hcp0_5 {background-color: #b0c481;}.jgrid_hcp0_5:before {border-bottom-color: #b0c481;}.jgrid_hcp0_5:after {border-top-color: #b0c481;}
+.jgrid_hcp0_5:hover {background-color: #90a461;}.jgrid_hcp0_5:hover:before {border-bottom-color: #90a461;}.jgrid_hcp0_5:hover:after {border-top-color: #90a461;}
+
+.jgrid_hcp0_6 {background-color: #c3b976;}.jgrid_hcp0_6:before {border-bottom-color: #c3b976;}.jgrid_hcp0_6:after {border-top-color: #c3b976;}
+.jgrid_hcp0_6:hover {background-color: #a29855;}.jgrid_hcp0_6:hover:before {border-bottom-color: #a29855;}.jgrid_hcp0_6:hover:after {border-top-color: #a29855;}
+
+.jgrid_hcp0_7 {background-color: #beb371;}.jgrid_hcp0_7:before {border-bottom-color: #beb371;}.jgrid_hcp0_7:after {border-top-color: #beb371;}
+.jgrid_hcp0_7:hover {background-color: #a29855;}.jgrid_hcp0_7:hover:before {border-bottom-color: #a29855;}.jgrid_hcp0_7:hover:after {border-top-color: #a29855;}
+
+.jgrid_hcp0_8 {background-color: #ffd74e;}.jgrid_hcp0_8:before {border-bottom-color: #ffd74e;}.jgrid_hcp0_8:after {border-top-color: #ffd74e;}
+.jgrid_hcp0_8:hover {background-color: #dfa71e;}.jgrid_hcp0_8:hover:before {border-bottom-color: #dfa71e;}.jgrid_hcp0_8:hover:after {border-top-color: #dfa71e;}
+
+.jgrid_hcp0_9 {background-color: #fac139;}.jgrid_hcp0_9:before {border-bottom-color: #fac139;}.jgrid_hcp0_9:after {border-top-color: #fac139;}
+.jgrid_hcp0_9:hover {background-color: #dfa71e;}.jgrid_hcp0_9:hover:before {border-bottom-color: #dfa71e;}.jgrid_hcp0_9:hover:after {border-top-color: #dfa71e;}
+
+.jgrid_hcp0_10 {background-color: #FC8600;}.jgrid_hcp0_10:before {border-bottom-color: #FC8600;}.jgrid_hcp0_10:after {border-top-color: #FC8600;}
+.jgrid_hcp0_10:hover {background-color: #dC6600;}.jgrid_hcp0_10:hover:before {border-bottom-color: #dC6600;}.jgrid_hcp0_10:hover:after {border-top-color: #dC6600;}
+
+.jgrid_hcp0_11 {background-color: #ff6130;}.jgrid_hcp0_11:before {border-bottom-color: #ff6130;}.jgrid_hcp0_11:after {border-top-color: #ff6130;}
+.jgrid_hcp0_11:hover {background-color: #df4110;}.jgrid_hcp0_11:hover:before {border-bottom-color: #df4110;}.jgrid_hcp0_11:hover:after {border-top-color: #df4110;}
+
+.jgrid_hcp0_12 {background-color: #f12700;}.jgrid_hcp0_12:before {border-bottom-color: #f12700;}.jgrid_hcp0_12:after {border-top-color: #f12700;}
+.jgrid_hcp0_12:hover {background-color: #d10700;}.jgrid_hcp0_12:hover:before {border-bottom-color: #d10700;}.jgrid_hcp0_12:hover:after {border-top-color: #d10700;}
+
+.jgrid_hcp0_13 {background-color: #f12700;}.jgrid_hcp0_13:before {border-bottom-color: #f12700;}.jgrid_hcp0_13:after {border-top-color: #f12700;}
+.jgrid_hcp0_13:hover {background-color: #d10700;}.jgrid_hcp0_13:hover:before {border-bottom-color: #d10700;}.jgrid_hcp0_13:hover:after {border-top-color: #d10700;}
+
+.jgrid_hcp0_14 {background-color: #bb1920;}.jgrid_hcp0_14:before {border-bottom-color: #bb1920;}.jgrid_hcp0_14:after {border-top-color: #bb1920;}
+.jgrid_hcp0_14:hover {background-color: #9b0900;}.jgrid_hcp0_14:hover:before {border-bottom-color: #9b0900;}.jgrid_hcp0_14:hover:after {border-top-color: #9b0900;}
+
+.jgrid_hcp0_15 {background-color: #bb1920;}.jgrid_hcp0_15:before {border-bottom-color: #bb1920;}.jgrid_hcp0_15:after {border-top-color: #bb1920;}
+.jgrid_hcp0_15:hover {background-color: #9b0900;}.jgrid_hcp0_15:hover:before {border-bottom-color: #9b0900;}.jgrid_hcp0_15:hover:after {border-top-color: #9b0900;}
+
+.jgrid_hcp0_16 {background-color: #aa0000;}.jgrid_hcp0_16:before {border-bottom-color: #aa0000;}.jgrid_hcp0_16:after {border-top-color: #aa0000;}
+.jgrid_hcp0_16:hover {background-color: #9a0000;}.jgrid_hcp0_16:hover:before {border-bottom-color: #9a0000;}.jgrid_hcp0_16:hover:after {border-top-color: #9a0000;}
+
+.jgrid_hcp0_17 {background-color: #aa0000;}.jgrid_hcp0_17:before {border-bottom-color: #aa0000;}.jgrid_hcp0_17:after {border-top-color: #aa0000;}
+.jgrid_hcp0_17:hover {background-color: #9a0000;}.jgrid_hcp0_17:hover:before {border-bottom-color: #9a0000;}.jgrid_hcp0_17:hover:after {border-top-color: #9a0000;}
+
+.jgrid_hcp0_18 {background-color: #830f25;}.jgrid_hcp0_18:before {border-bottom-color: #830f25;}.jgrid_hcp0_18:after {border-top-color: #830f25;}
+.jgrid_hcp0_18:hover {background-color: #630f05;}.jgrid_hcp0_18:hover:before {border-bottom-color: #630f05;}.jgrid_hcp0_18:hover:after {border-top-color: #630f05;}
+
+.jgrid_hcp0_19 {background-color: #830f25;}.jgrid_hcp0_19:before {border-bottom-color: #830f25;}.jgrid_hcp0_19:after {border-top-color: #830f25;}
+.jgrid_hcp0_19:hover {background-color: #630f05;}.jgrid_hcp0_19:hover:before {border-bottom-color: #630f05;}.jgrid_hcp0_19:hover:after {border-top-color: #630f05;}
+
+.jgrid_hcp0_20 {background-color: #101010;}.jgrid_hcp0_20:before {border-bottom-color: #101010;}.jgrid_hcp0_20:after {border-top-color: #101010;}
+.jgrid_hcp0_20:hover {background-color: #333333;}.jgrid_hcp0_20:hover:before {border-bottom-color: #333333;}.jgrid_hcp0_20:hover:after {border-top-color: #333333;}
+
+.jgrid_hcp0_z {background-color: #fafafa;}.jgrid_hcp0_z:before {border-bottom-color: #fafafa;}.jgrid_hcp0_z:after {border-top-color: #fafafa;}
+.jgrid_hcp0_z:hover {background-color: #dadada;}.jgrid_hcp0_z:hover:before {border-bottom-color: #dadada;}.jgrid_hcp0_z:hover:after {border-top-color: #dadada;}
+
+/* CORES DE VERDE A PRETO - passando pelo azul - VERDE -> AZUL -> AMARELO -> VERMELHO -> PRETO */
+
+/* VERDE */
+.jgrid_hcp1_0 {background-color: #a3f4bb;}.jgrid_hcp1_0:before {border-bottom-color: #a3f4bb;}.jgrid_hcp1_0:after {border-top-color: #a3f4bb;}
+.jgrid_hcp1_0:hover {background-color: #00dd00;}.jgrid_hcp1_0:hover:before {border-bottom-color: #00dd00;}.jgrid_hcp1_0:hover:after {border-top-color: #00dd00;}
+
+.jgrid_hcp1_1 {background-color: #92e3aa;}.jgrid_hcp1_1:before {border-bottom-color: #92e3aa;}.jgrid_hcp1_1:after {border-top-color: #92e3aa;}
+.jgrid_hcp1_1:hover {background-color: #00dd00;}.jgrid_hcp1_1:hover:before {border-bottom-color: #00dd00;}.jgrid_hcp1_1:hover:after {border-top-color: #00dd00;}
+
+.jgrid_hcp1_2 {background-color: #8fcd9d;}.jgrid_hcp1_2:before {border-bottom-color: #8fcd9d;}.jgrid_hcp1_2:after {border-top-color: #8fcd9d;}
+.jgrid_hcp1_2:hover {background-color: #00dd00;}.jgrid_hcp1_2:hover:before {border-bottom-color: #00dd00;}.jgrid_hcp1_2:hover:after {border-top-color: #00dd00;}
+
+.jgrid_hcp1_3 {background-color: #7fbd8d;}.jgrid_hcp1_3:before {border-bottom-color: #7fbd8d;}.jgrid_hcp1_3:after {border-top-color: #7fbd8d;}
+.jgrid_hcp1_3:hover {background-color: #00dd00;}.jgrid_hcp1_3:hover:before {border-bottom-color: #00dd00;}.jgrid_hcp1_3:hover:after {border-top-color: #00dd00;}
+
+/* AZUL */
+.jgrid_hcp1_4 {background-color: #55E0DE;}.jgrid_hcp1_4:before {border-bottom-color: #55E0DE;}.jgrid_hcp1_4:after {border-top-color: #55E0DE;}
+.jgrid_hcp1_4:hover {background-color: #0000EE;}.jgrid_hcp1_4:hover:before {border-bottom-color: #0000EE;}.jgrid_hcp1_4:hover:after {border-top-color: #0000EE;}
+
+.jgrid_hcp1_5 {background-color: #55c0D7;}.jgrid_hcp1_5:before {border-bottom-color: #55c0D7;}.jgrid_hcp1_5:after {border-top-color: #55c0D7;}
+.jgrid_hcp1_5:hover {background-color: #0000EE;}.jgrid_hcp1_5:hover:before {border-bottom-color: #0000EE;}.jgrid_hcp1_5:hover:after {border-top-color: #0000EE;}
+
+.jgrid_hcp1_6 {background-color: #55ABE0;}.jgrid_hcp1_6:before {border-bottom-color: #55ABE0;}.jgrid_hcp1_6:after {border-top-color: #55ABE0;}
+.jgrid_hcp1_6:hover {background-color: #0000EE;}.jgrid_hcp1_6:hover:before {border-bottom-color: #0000EE;}.jgrid_hcp1_6:hover:after {border-top-color: #0000EE;}
+
+.jgrid_hcp1_7 {background-color: #54AAFE;}.jgrid_hcp1_7:before {border-bottom-color: #54AAFE;}.jgrid_hcp1_7:after {border-top-color: #54AAFE;}
+.jgrid_hcp1_7:hover {background-color: #0000EE;}.jgrid_hcp1_7:hover:before {border-bottom-color: #0000EE;}.jgrid_hcp1_7:hover:after {border-top-color: #0000EE;}
+
+/* AMARELO */
+/* #ffd74e  */
+.jgrid_hcp1_8 {background-color: #fffa00;}.jgrid_hcp1_8:before {border-bottom-color: #fffa00;}.jgrid_hcp1_8:after {border-top-color: #fffa00;}
+.jgrid_hcp1_8:hover {background-color: #dfa71e;}.jgrid_hcp1_8:hover:before {border-bottom-color: #dfa71e;}.jgrid_hcp1_8:hover:after {border-top-color: #dfa71e;}
+
+/* fac139 */
+.jgrid_hcp1_9 {background-color: #ffee00;}.jgrid_hcp1_9:before {border-bottom-color: #ffee00;}.jgrid_hcp1_9:after {border-top-color: #ffee00;}
+.jgrid_hcp1_9:hover {background-color: #dfa71e;}.jgrid_hcp1_9:hover:before {border-bottom-color: #dfa71e;}.jgrid_hcp1_9:hover:after {border-top-color: #dfa71e;}
+
+/* FC8600 */
+.jgrid_hcp1_10 {background-color: #eedd00;}.jgrid_hcp1_10:before {border-bottom-color: #eedd00;}.jgrid_hcp1_10:after {border-top-color: #eedd00;}
+.jgrid_hcp1_10:hover {background-color: #dfa71e;}.jgrid_hcp1_10:hover:before {border-bottom-color: #dfa71e;}.jgrid_hcp1_10:hover:after {border-top-color: #dfa71e;}
+
+/* ff6130 */
+.jgrid_hcp1_11 {background-color: #ddcc00;}.jgrid_hcp1_11:before {border-bottom-color: #ddcc00;}.jgrid_hcp1_11:after {border-top-color: #ddcc00;}
+.jgrid_hcp1_11:hover {background-color: #dfa71e;}.jgrid_hcp1_11:hover:before {border-bottom-color: #dfa71e;}.jgrid_hcp1_11:hover:after {border-top-color: #dfa71e;}
+
+/* VERMELHO */
+/* f12700 */
+.jgrid_hcp1_12 {background-color: #FC8600;}.jgrid_hcp1_12:before {border-bottom-color: #FC8600;}.jgrid_hcp1_12:after {border-top-color: #FC8600;}
+.jgrid_hcp1_12:hover {background-color: #ff0000;}.jgrid_hcp1_12:hover:before {border-bottom-color: #ff0000;}.jgrid_hcp1_12:hover:after {border-top-color: #ff0000;}
+
+/* f12700 */
+.jgrid_hcp1_13 {background-color: #ff6130;}.jgrid_hcp1_13:before {border-bottom-color: #ff6130;}.jgrid_hcp1_13:after {border-top-color: #ff6130;}
+.jgrid_hcp1_13:hover {background-color: #ff0000;}.jgrid_hcp1_13:hover:before {border-bottom-color: #ff0000;}.jgrid_hcp1_13:hover:after {border-top-color: #ff0000;}
+
+/* bb1920  */
+.jgrid_hcp1_14 {background-color: #f12700;}.jgrid_hcp1_14:before {border-bottom-color: #f12700;}.jgrid_hcp1_14:after {border-top-color: #f12700;}
+.jgrid_hcp1_14:hover {background-color: #990000;}.jgrid_hcp1_14:hover:before {border-bottom-color: #990000;}.jgrid_hcp1_14:hover:after {border-top-color: #990000;}
+
+/* bb1920 */
+.jgrid_hcp1_15 {background-color: #990000;}.jgrid_hcp1_15:before {border-bottom-color: #990000;}.jgrid_hcp1_15:after {border-top-color: #990000;}
+.jgrid_hcp1_15:hover {background-color: #770000;}.jgrid_hcp1_15:hover:before {border-bottom-color: #770000;}.jgrid_hcp1_15:hover:after {border-top-color: #770000;}
+
+
+/* PRETO/CINZA */
+.jgrid_hcp1_16 {background-color: #999999;}.jgrid_hcp1_16:before {border-bottom-color: #999999;}.jgrid_hcp1_16:after {border-top-color: #999999;}
+.jgrid_hcp1_16:hover {background-color: #000000;}.jgrid_hcp1_16:hover:before {border-bottom-color: #000000;}.jgrid_hcp1_16:hover:after {border-top-color: #000000;}
+
+.jgrid_hcp1_17 {background-color: #777777;}.jgrid_hcp1_17:before {border-bottom-color: #777777;}.jgrid_hcp1_17:after {border-top-color: #777777;}
+.jgrid_hcp1_17:hover {background-color: #000000;}.jgrid_hcp1_17:hover:before {border-bottom-color: #000000;}.jgrid_hcp1_17:hover:after {border-top-color: #000000;}
+
+.jgrid_hcp1_18 {background-color: #555555;}.jgrid_hcp1_18:before {border-bottom-color: #555555;}.jgrid_hcp1_18:after {border-top-color: #555555;}
+.jgrid_hcp1_18:hover {background-color: #000000;}.jgrid_hcp1_18:hover:before {border-bottom-color: #000000;}.jgrid_hcp1_18:hover:after {border-top-color: #000000;}
+
+.jgrid_hcp1_19 {background-color: #333333;}.jgrid_hcp1_19:before {border-bottom-color: #333333;}.jgrid_hcp1_19:after {border-top-color: #333333;}
+.jgrid_hcp1_19:hover {background-color: #777777;}.jgrid_hcp1_19:hover:before {border-bottom-color: #777777;}.jgrid_hcp1_19:hover:after {border-top-color: #777777;}
+
+.jgrid_hcp1_20 {background-color: #101010;}.jgrid_hcp1_20:before {border-bottom-color: #101010;}.jgrid_hcp1_20:after {border-top-color: #101010;}
+.jgrid_hcp1_20:hover {background-color: #777777;}.jgrid_hcp1_20:hover:before {border-bottom-color: #777777;}.jgrid_hcp1_20:hover:after {border-top-color: #777777;}
+
+.jgrid_hcp1_z {background-color: #fafafa;}.jgrid_hcp1_z:before {border-bottom-color: #fafafa;}.jgrid_hcp1_z:after {border-top-color: #fafafa;}
+.jgrid_hcp1_z:hover {background-color: #dadada;}.jgrid_hcp1_z:hover:before {border-bottom-color: #dadada;}.jgrid_hcp1_z:hover:after {border-top-color: #dadada;}
+
+
+/* CORES DE VERDE A PRETO - 20 tons, VERDE -> PALHA VERDE -> AMARELO -> VERMELHO -> LILAS -> PRETO */
+.jgrid_hcp2_0 {background-color: #a3f4bb;}.jgrid_hcp2_0:before {border-bottom-color: #a3f4bb;}.jgrid_hcp2_0:after {border-top-color: #a3f4bb;}
+.jgrid_hcp2_0:hover {background-color: #83d49b;}.jgrid_hcp2_0:hover:before {border-bottom-color: #83d49b;}.jgrid_hcp2_0:hover:after {border-top-color: #83d49b;}
+
+.jgrid_hcp2_1 {background-color: #92e3aa;}.jgrid_hcp2_1:before {border-bottom-color: #92e3aa;}.jgrid_hcp2_1:after {border-top-color: #92e3aa;}
+.jgrid_hcp2_1:hover {background-color: #72c38a;}.jgrid_hcp2_1:hover:before {border-bottom-color: #72c38a;}.jgrid_hcp2_1:hover:after {border-top-color: #72c38a;}
+
+.jgrid_hcp2_2 {background-color: #8fcd9d;}.jgrid_hcp2_2:before {border-bottom-color: #8fcd9d;}.jgrid_hcp2_2:after {border-top-color: #8fcd9d;}
+.jgrid_hcp2_2:hover {background-color: #6fad7d;}.jgrid_hcp2_2:hover:before {border-bottom-color: #6fad7d;}.jgrid_hcp2_2:hover:after {border-top-color: #6fad7d;}
+
+.jgrid_hcp2_3 {background-color: #b0c481;}.jgrid_hcp2_3:before {border-bottom-color: #b0c481;}.jgrid_hcp2_3:after {border-top-color: #b0c481;}
+.jgrid_hcp2_3:hover {background-color: #90a461;}.jgrid_hcp2_3:hover:before {border-bottom-color: #90a461;}.jgrid_hcp2_3:hover:after {border-top-color: #90a461;}
+
+.jgrid_hcp2_4 {background-color: #c2b875;}.jgrid_hcp2_4:before {border-bottom-color: #c2b875;}.jgrid_hcp2_4:after {border-top-color: #c2b875;}
+.jgrid_hcp2_4:hover {background-color: #a29855;}.jgrid_hcp2_4:hover:before {border-bottom-color: #a29855;}.jgrid_hcp2_4:hover:after {border-top-color: #a29855;}
+
+.jgrid_hcp2_5 {background-color: #ffc73e;}.jgrid_hcp2_5:before {border-bottom-color: #ffc73e;}.jgrid_hcp2_5:after {border-top-color: #ffc73e;}
+.jgrid_hcp2_5:hover {background-color: #dfa71e;}.jgrid_hcp2_5:hover:before {border-bottom-color: #dfa71e;}.jgrid_hcp2_5:hover:after {border-top-color: #dfa71e;}
+
+.jgrid_hcp2_6 {background-color: #ff6130;}.jgrid_hcp2_6:before {border-bottom-color: #ff6130;}.jgrid_hcp2_6:after {border-top-color: #ff6130;}
+.jgrid_hcp2_6:hover {background-color: #df4110;}.jgrid_hcp2_6:hover:before {border-bottom-color: #df4110;}.jgrid_hcp2_6:hover:after {border-top-color: #df4110;}
+
+.jgrid_hcp2_7 {background-color: #f12700;}.jgrid_hcp2_7:before {border-bottom-color: #f12700;}.jgrid_hcp2_7:after {border-top-color: #f12700;}
+.jgrid_hcp2_7:hover {background-color: #d10700;}.jgrid_hcp2_7:hover:before {border-bottom-color: #d10700;}.jgrid_hcp2_7:hover:after {border-top-color: #d10700;}
+
+.jgrid_hcp2_8 {background-color: #bb1920;}.jgrid_hcp2_8:before {border-bottom-color: #bb1920;}.jgrid_hcp2_8:after {border-top-color: #bb1920;}
+.jgrid_hcp2_8:hover {background-color: #9b0900;}.jgrid_hcp2_8:hover:before {border-bottom-color: #9b0900;}.jgrid_hcp2_8:hover:after {border-top-color: #9b0900;}
+
+.jgrid_hcp2_9 {background-color: #aa0000;}.jgrid_hcp2_9:before {border-bottom-color: #aa0000;}.jgrid_hcp2_9:after {border-top-color: #aa0000;}
+.jgrid_hcp2_9:hover {background-color: #9a0000;}.jgrid_hcp2_9:hover:before {border-bottom-color: #9a0000;}.jgrid_hcp2_9:hover:after {border-top-color: #9a0000;}
+
+.jgrid_hcp2_10 {background-color: #830f25;}.jgrid_hcp2_10:before {border-bottom-color: #830f25;}.jgrid_hcp2_10:after {border-top-color: #830f25;}
+.jgrid_hcp2_10:hover {background-color: #630f05;}.jgrid_hcp2_10:hover:before {border-bottom-color: #630f05;}.jgrid_hcp2_10:hover:after {border-top-color: #630f05;}
+
+.jgrid_hcp2_11 {background-color: #BB00BB;}.jgrid_hcp2_11:before {border-bottom-color: #BB00BB;}.jgrid_hcp2_11:after {border-top-color: #BB00BB;}
+.jgrid_hcp2_11:hover {background-color: #DD00DD;}.jgrid_hcp2_11:hover:before {border-bottom-color: #DD00DD;}.jgrid_hcp2_11:hover:after {border-top-color: #DD00DD;}
+
+.jgrid_hcp2_12 {background-color: #990099;}.jgrid_hcp2_12:before {border-bottom-color: #990099;}.jgrid_hcp2_12:after {border-top-color: #990099;}
+.jgrid_hcp2_12:hover {background-color: #BB00BB;}.jgrid_hcp2_12:hover:before {border-bottom-color: #BB00BB;}.jgrid_hcp2_12:hover:after {border-top-color: #BB00BB;}
+
+.jgrid_hcp2_13 {background-color: #880088;}.jgrid_hcp2_13:before {border-bottom-color: #880088;}.jgrid_hcp2_13:after {border-top-color: #880088;}
+.jgrid_hcp2_13:hover {background-color: #AA00AA;}.jgrid_hcp2_13:hover:before {border-bottom-color: #AA00AA;}.jgrid_hcp2_13:hover:after {border-top-color: #AA00AA;}
+
+.jgrid_hcp2_14 {background-color: #770077;}.jgrid_hcp2_14:before {border-bottom-color: #770077;}.jgrid_hcp2_14:after {border-top-color: #770077;}
+.jgrid_hcp2_14:hover {background-color: #990099;}.jgrid_hcp2_14:hover:before {border-bottom-color: #990099;}.jgrid_hcp2_14:hover:after {border-top-color: #990099;}
+
+.jgrid_hcp2_15 {background-color: #660066;}.jgrid_hcp2_15:before {border-bottom-color: #660066;}.jgrid_hcp2_15:after {border-top-color: #660066;}
+.jgrid_hcp2_15:hover {background-color: #880088;}.jgrid_hcp2_15:hover:before {border-bottom-color: #880088;}.jgrid_hcp2_15:hover:after {border-top-color: #880088;}
+
+.jgrid_hcp2_16 {background-color: #550055;}.jgrid_hcp2_16:before {border-bottom-color: #550055;}.jgrid_hcp2_16:after {border-top-color: #550055;}
+.jgrid_hcp2_16:hover {background-color: #770077;}.jgrid_hcp2_16:hover:before {border-bottom-color: #770077;}.jgrid_hcp2_16:hover:after {border-top-color: #770077;}
+
+.jgrid_hcp2_17 {background-color: #440044;}.jgrid_hcp2_17:before {border-bottom-color: #440044;}.jgrid_hcp2_17:after {border-top-color: #440044;}
+.jgrid_hcp2_17:hover {background-color: #660066;}.jgrid_hcp2_17:hover:before {border-bottom-color: #660066;}.jgrid_hcp2_17:hover:after {border-top-color: #660066;}
+
+.jgrid_hcp2_18 {background-color: #330033;}.jgrid_hcp2_18:before {border-bottom-color: #330033;}.jgrid_hcp2_18:after {border-top-color: #330033;}
+.jgrid_hcp2_18:hover {background-color: #550055;}.jgrid_hcp2_18:hover:before {border-bottom-color: #550055;}.jgrid_hcp2_18:hover:after {border-top-color: #550055;}
+
+.jgrid_hcp2_19 {background-color: #220022;}.jgrid_hcp2_19:before {border-bottom-color: #220022;}.jgrid_hcp2_19:after {border-top-color: #220022;}
+.jgrid_hcp2_19:hover {background-color: #440044;}.jgrid_hcp2_19:hover:before {border-bottom-color: #440044;}.jgrid_hcp2_19:hover:after {border-top-color: #440044;}
+
+.jgrid_hcp2_20 {background-color: #101010;}.jgrid_hcp2_20:before {border-bottom-color: #101010;}.jgrid_hcp2_20:after {border-top-color: #101010;}
+.jgrid_hcp2_20:hover {background-color: #333333;}.jgrid_hcp2_20:hover:before {border-bottom-color: #333333;}.jgrid_hcp2_20:hover:after {border-top-color: #333333;}
+
+.jgrid_hcp2_z {background-color: #fafafa;}.jgrid_hcp2_z:before {border-bottom-color: #fafafa;}.jgrid_hcp2_z:after {border-top-color: #fafafa;}
+.jgrid_hcp2_z:hover {background-color: #dadada;}.jgrid_hcp2_z:hover:before {border-bottom-color: #dadada;}.jgrid_hcp2_z:hover:after {border-top-color: #dadada;}
+
+
+/* CORES DE VERDE A VERDE ESCULO - Tons de verde */
+.jgrid_hcp3_0 {background-color: #D7F8A8;}.jgrid_hcp3_0:before {border-bottom-color: #D7F8A8;}.jgrid_hcp3_0:after {border-top-color: #D7F8A8;}
+.jgrid_hcp3_0:hover {background-color: #A8EB46;}.jgrid_hcp3_0:hover:before {border-bottom-color: #A8EB46;}.jgrid_hcp3_0:hover:after {border-top-color: #A8EB46;}
+
+.jgrid_hcp3_1 {background-color: #CDF594;}.jgrid_hcp3_1:before {border-bottom-color: #CDF594;}.jgrid_hcp3_1:after {border-top-color: #CDF594;}
+.jgrid_hcp3_1:hover {background-color: #8DD622;}.jgrid_hcp3_1:hover:before {border-bottom-color: #8DD622;}.jgrid_hcp3_1:hover:after {border-top-color: #8DD622;}
+
+.jgrid_hcp3_2 {background-color: #B8F165;}.jgrid_hcp3_2:before {border-bottom-color: #B8F165;}.jgrid_hcp3_2:after {border-top-color: #B8F165;}
+.jgrid_hcp3_2:hover {background-color: #8DC241;}.jgrid_hcp3_2:hover:before {border-bottom-color: #8DC241;}.jgrid_hcp3_2:hover:after {border-top-color: #8DC241;}
+
+.jgrid_hcp3_3 {background-color: #A8EB46;}.jgrid_hcp3_3:before {border-bottom-color: #A8EB46;}.jgrid_hcp3_3:after {border-top-color: #A8EB46;}
+.jgrid_hcp3_3:hover {background-color: #71A623;}.jgrid_hcp3_3:hover:before {border-bottom-color: #71A623;}.jgrid_hcp3_3:hover:after {border-top-color: #71A623;}
+
+.jgrid_hcp3_4 {background-color: #8DD622;}.jgrid_hcp3_4:before {border-bottom-color: #8DD622;}.jgrid_hcp3_4:after {border-top-color: #8DD622;}
+.jgrid_hcp3_4:hover {background-color: #63A10A;}.jgrid_hcp3_4:hover:before {border-bottom-color: #63A10A;}.jgrid_hcp3_4:hover:after {border-top-color: #63A10A;}
+
+.jgrid_hcp3_5 {background-color: #8DC241;}.jgrid_hcp3_5:before {border-bottom-color: #8DC241;}.jgrid_hcp3_5:after {border-top-color: #8DC241;}
+.jgrid_hcp3_5:hover {background-color: #5C9B00;}.jgrid_hcp3_5:hover:before {border-bottom-color: #5C9B00;}.jgrid_hcp3_5:hover:after {border-top-color: #5C9B00;}
+
+.jgrid_hcp3_6 {background-color: #71A623;}.jgrid_hcp3_6:before {border-bottom-color: #71A623;}.jgrid_hcp3_6:after {border-top-color: #71A623;}
+.jgrid_hcp3_6:hover {background-color: #558A07;}.jgrid_hcp3_6:hover:before {border-bottom-color: #558A07;}.jgrid_hcp3_6:hover:after {border-top-color: #558A07;}
+
+.jgrid_hcp3_7 {background-color: #63A10A;}.jgrid_hcp3_7:before {border-bottom-color: #63A10A;}.jgrid_hcp3_7:after {border-top-color: #63A10A;}
+.jgrid_hcp3_7:hover {background-color: #558A07;}.jgrid_hcp3_7:hover:before {border-bottom-color: #558A07;}.jgrid_hcp3_7:hover:after {border-top-color: #558A07;}
+
+.jgrid_hcp3_8 {background-color: #5C9B00;}.jgrid_hcp3_8:before {border-bottom-color: #5C9B00;}.jgrid_hcp3_8:after {border-top-color: #5C9B00;}
+.jgrid_hcp3_8:hover {background-color: #548E00;}.jgrid_hcp3_8:hover:before {border-bottom-color: #548E00;}.jgrid_hcp3_8:hover:after {border-top-color: #548E00;}
+
+.jgrid_hcp3_9 {background-color: #558A07;}.jgrid_hcp3_9:before {border-bottom-color: #558A07;}.jgrid_hcp3_9:after {border-top-color: #558A07;}
+.jgrid_hcp3_9:hover {background-color: #4F8500;}.jgrid_hcp3_9:hover:before {border-bottom-color: #4F8500;}.jgrid_hcp3_9:hover:after {border-top-color: #4F8500;}
+
+.jgrid_hcp3_10 {background-color: #548E00;}.jgrid_hcp3_10:before {border-bottom-color: #548E00;}.jgrid_hcp3_10:after {border-top-color: #548E00;}
+.jgrid_hcp3_10:hover {background-color: #3A6200;}.jgrid_hcp3_10:hover:before {border-bottom-color: #3A6200;}.jgrid_hcp3_10:hover:after {border-top-color: #3A6200;}
+
+.jgrid_hcp3_11 {background-color: #53840B;}.jgrid_hcp3_11:before {border-bottom-color: #53840B;}.jgrid_hcp3_11:after {border-top-color: #53840B;}
+.jgrid_hcp3_11:hover {background-color: #3E6900;}.jgrid_hcp3_11:hover:before {border-bottom-color: #3E6900;}.jgrid_hcp3_11:hover:after {border-top-color: #3E6900;}
+
+.jgrid_hcp3_12 {background-color: #4F8500;}.jgrid_hcp3_12:before {border-bottom-color: #4F8500;}.jgrid_hcp3_12:after {border-top-color: #4F8500;}
+.jgrid_hcp3_12:hover {background-color: #396100;}.jgrid_hcp3_12:hover:before {border-bottom-color: #396100;}.jgrid_hcp3_12:hover:after {border-top-color: #396100;}
+
+.jgrid_hcp3_13 {background-color: #3A6200;}.jgrid_hcp3_13:before {border-bottom-color: #3A6200;}.jgrid_hcp3_13:after {border-top-color: #3A6200;}
+.jgrid_hcp3_13:hover {background-color: #385E00;}.jgrid_hcp3_13:hover:before {border-bottom-color: #385E00;}.jgrid_hcp3_13:hover:after {border-top-color: #385E00;}
+
+.jgrid_hcp3_14 {background-color: #3E6900;}.jgrid_hcp3_14:before {border-bottom-color: #3E6900;}.jgrid_hcp3_14:after {border-top-color: #3E6900;}
+.jgrid_hcp3_14:hover {background-color: #2B4800;}.jgrid_hcp3_14:hover:before {border-bottom-color: #2B4800;}.jgrid_hcp3_14:hover:after {border-top-color: #2B4800;}
+
+.jgrid_hcp3_15 {background-color: #396100;}.jgrid_hcp3_15:before {border-bottom-color: #396100;}.jgrid_hcp3_15:after {border-top-color: #396100;}
+.jgrid_hcp3_15:hover {background-color: #274002;}.jgrid_hcp3_15:hover:before {border-bottom-color: #274002;}.jgrid_hcp3_15:hover:after {border-top-color: #274002;}
+
+.jgrid_hcp3_16 {background-color: #385E00;}.jgrid_hcp3_16:before {border-bottom-color: #385E00;}.jgrid_hcp3_16:after {border-top-color: #385E00;}
+.jgrid_hcp3_16:hover {background-color: #1D3100;}.jgrid_hcp3_16:hover:before {border-bottom-color: #1D3100;}.jgrid_hcp3_16:hover:after {border-top-color: #1D3100;}
+
+.jgrid_hcp3_17 {background-color: #2B4800;}.jgrid_hcp3_17:before {border-bottom-color: #2B4800;}.jgrid_hcp3_17:after {border-top-color: #2B4800;}
+.jgrid_hcp3_17:hover {background-color: #1D3100;}.jgrid_hcp3_17:hover:before {border-bottom-color: #1D3100;}.jgrid_hcp3_17:hover:after {border-top-color: #1D3100;}
+
+.jgrid_hcp3_18 {background-color: #274002;}.jgrid_hcp3_18:before {border-bottom-color: #274002;}.jgrid_hcp3_18:after {border-top-color: #274002;}
+.jgrid_hcp3_18:hover {background-color: #396100;}.jgrid_hcp3_18:hover:before {border-bottom-color: #396100;}.jgrid_hcp3_18:hover:after {border-top-color: #396100;}
+
+.jgrid_hcp3_19 {background-color: #1D3100;}.jgrid_hcp3_19:before {border-bottom-color: #1D3100;}.jgrid_hcp3_19:after {border-top-color: #1D3100;}
+.jgrid_hcp3_19:hover {background-color: #385E00;}.jgrid_hcp3_19:hover:before {border-bottom-color: #385E00;}.jgrid_hcp3_19:hover:after {border-top-color: #385E00;}
+
+.jgrid_hcp3_20 {background-color: #101010;}.jgrid_hcp3_20:before {border-bottom-color: #101010;}.jgrid_hcp3_20:after {border-top-color: #101010;}
+.jgrid_hcp3_20:hover {background-color: #333333;}.jgrid_hcp3_20:hover:before {border-bottom-color: #333333;}.jgrid_hcp3_20:hover:after {border-top-color: #333333;}
+
+.jgrid_hcp3_z {background-color: #fafafa;}.jgrid_hcp3_z:before {border-bottom-color: #fafafa;}.jgrid_hcp3_z:after {border-top-color: #fafafa;}
+.jgrid_hcp3_z:hover {background-color: #dadada;}.jgrid_hcp3_z:hover:before {border-bottom-color: #dadada;}.jgrid_hcp3_z:hover:after {border-top-color: #dadada;}
+
+
+/* CORES DE AMARELO CLARO A VERMELHO ESCURO - Tons quentes */
+.jgrid_hcp4_0 {background-color: #ffed9f;}.jgrid_hcp4_0:before {border-bottom-color: #ffed9f;}.jgrid_hcp4_0:after {border-top-color: #ffed9f;}
+.jgrid_hcp4_0:hover {background-color: #ffdc69;}.jgrid_hcp4_0:hover:before {border-bottom-color: #ffdc69;}.jgrid_hcp4_0:hover:after {border-top-color: #ffdc69;}
+
+.jgrid_hcp4_1 {background-color: #ffe178;}.jgrid_hcp4_1:before {border-bottom-color: #ffe178;}.jgrid_hcp4_1:after {border-top-color: #ffe178;}
+.jgrid_hcp4_1:hover {background-color: #ffc954;}.jgrid_hcp4_1:hover:before {border-bottom-color: #ffc954;}.jgrid_hcp4_1:hover:after {border-top-color: #ffc954;}
+
+.jgrid_hcp4_2 {background-color: #ffde6d;}.jgrid_hcp4_2:before {border-bottom-color: #ffde6d;}.jgrid_hcp4_2:after {border-top-color: #ffde6d;}
+.jgrid_hcp4_2:hover {background-color: #ffc651;}.jgrid_hcp4_2:hover:before {border-bottom-color: #ffc651;}.jgrid_hcp4_2:hover:after {border-top-color: #ffc651;}
+
+.jgrid_hcp4_3 {background-color: #ffdc69;}.jgrid_hcp4_3:before {border-bottom-color: #ffdc69;}.jgrid_hcp4_3:after {border-top-color: #ffdc69;}
+.jgrid_hcp4_3:hover {background-color: #ffbc43;}.jgrid_hcp4_3:hover:before {border-bottom-color: #ffbc43;}.jgrid_hcp4_3:hover:after {border-top-color: #ffbc43;}
+
+.jgrid_hcp4_4 {background-color: #ffc954;}.jgrid_hcp4_4:before {border-bottom-color: #ffc954;}.jgrid_hcp4_4:after {border-top-color: #ffc954;}
+.jgrid_hcp4_4:hover {background-color: #ffb238;}.jgrid_hcp4_4:hover:before {border-bottom-color: #ffb238;}.jgrid_hcp4_4:hover:after {border-top-color: #ffb238;}
+
+.jgrid_hcp4_5 {background-color: #ffc651;}.jgrid_hcp4_5:before {border-bottom-color: #ffc651;}.jgrid_hcp4_5:after {border-top-color: #ffc651;}
+.jgrid_hcp4_5:hover {background-color: #ffad36;}.jgrid_hcp4_5:hover:before {border-bottom-color: #ffad36;}.jgrid_hcp4_5:hover:after {border-top-color: #ffad36;}
+
+.jgrid_hcp4_6 {background-color: #ffbc43;}.jgrid_hcp4_6:before {border-bottom-color: #ffbc43;}.jgrid_hcp4_6:after {border-top-color: #ffbc43;}
+.jgrid_hcp4_6:hover {background-color: #ff9a2d;}.jgrid_hcp4_6:hover:before {border-bottom-color: #ff9a2d;}.jgrid_hcp4_6:hover:after {border-top-color: #ff9a2d;}
+
+.jgrid_hcp4_7 {background-color: #ffb238;}.jgrid_hcp4_7:before {border-bottom-color: #ffb238;}.jgrid_hcp4_7:after {border-top-color: #ffb238;}
+.jgrid_hcp4_7:hover {background-color: #FC8600;}.jgrid_hcp4_7:hover:before {border-bottom-color: #FC8600;}.jgrid_hcp4_7:hover:after {border-top-color: #FC8600;}
+
+.jgrid_hcp4_8 {background-color: #ffad36;}.jgrid_hcp4_8:before {border-bottom-color: #ffad36;}.jgrid_hcp4_8:after {border-top-color: #ffad36;}
+.jgrid_hcp4_8:hover {background-color: #ff6130;}.jgrid_hcp4_8:hover:before {border-bottom-color: #ff6130;}.jgrid_hcp4_8:hover:after {border-top-color: #ff6130;}
+
+.jgrid_hcp4_9 {background-color: #ff9a2d;}.jgrid_hcp4_9:before {border-bottom-color: #ff9a2d;}.jgrid_hcp4_9:after {border-top-color: #ff9a2d;}
+.jgrid_hcp4_9:hover {background-color: #f32a03;}.jgrid_hcp4_9:hover:before {border-bottom-color: #f32a03;}.jgrid_hcp4_9:hover:after {border-top-color: #f32a03;}
+
+.jgrid_hcp4_10 {background-color: #FC8600;}.jgrid_hcp4_10:before {border-bottom-color: #FC8600;}.jgrid_hcp4_10:after {border-top-color: #FC8600;}
+.jgrid_hcp4_10:hover {background-color: #f12700;}.jgrid_hcp4_10:hover:before {border-bottom-color: #f12700;}.jgrid_hcp4_10:hover:after {border-top-color: #f12700;}
+
+.jgrid_hcp4_11 {background-color: #ff6130;}.jgrid_hcp4_11:before {border-bottom-color: #ff6130;}.jgrid_hcp4_11:after {border-top-color: #ff6130;}
+.jgrid_hcp4_11:hover {background-color: #bb1920;}.jgrid_hcp4_11:hover:before {border-bottom-color: #bb1920;}.jgrid_hcp4_11:hover:after {border-top-color: #bb1920;}
+
+.jgrid_hcp4_12 {background-color: #f32a03;}.jgrid_hcp4_12:before {border-bottom-color: #f32a03;}.jgrid_hcp4_12:after {border-top-color: #f32a03;}
+.jgrid_hcp4_12:hover {background-color: #ba1720;}.jgrid_hcp4_12:hover:before {border-bottom-color: #ba1720;}.jgrid_hcp4_12:hover:after {border-top-color: #ba1720;}
+
+.jgrid_hcp4_13 {background-color: #f12700;}.jgrid_hcp4_13:before {border-bottom-color: #f12700;}.jgrid_hcp4_13:after {border-top-color: #f12700;}
+.jgrid_hcp4_13:hover {background-color: #aa0000;}.jgrid_hcp4_13:hover:before {border-bottom-color: #aa0000;}.jgrid_hcp4_13:hover:after {border-top-color: #aa0000;}
+
+.jgrid_hcp4_14 {background-color: #bb1920;}.jgrid_hcp4_14:before {border-bottom-color: #bb1920;}.jgrid_hcp4_14:after {border-top-color: #bb1920;}
+.jgrid_hcp4_14:hover {background-color: #9b0900;}.jgrid_hcp4_14:hover:before {border-bottom-color: #9b0900;}.jgrid_hcp4_14:hover:after {border-top-color: #9b0900;}
+
+.jgrid_hcp4_15 {background-color: #ba1720;}.jgrid_hcp4_15:before {border-bottom-color: #ba1720;}.jgrid_hcp4_15:after {border-top-color: #ba1720;}
+.jgrid_hcp4_15:hover {background-color: #9b0900;}.jgrid_hcp4_15:hover:before {border-bottom-color: #9b0900;}.jgrid_hcp4_15:hover:after {border-top-color: #9b0900;}
+
+.jgrid_hcp4_16 {background-color: #aa0000;}.jgrid_hcp4_16:before {border-bottom-color: #aa0000;}.jgrid_hcp4_16:after {border-top-color: #aa0000;}
+.jgrid_hcp4_16:hover {background-color: #9a0000;}.jgrid_hcp4_16:hover:before {border-bottom-color: #9a0000;}.jgrid_hcp4_16:hover:after {border-top-color: #9a0000;}
+
+.jgrid_hcp4_17 {background-color: #aa0000;}.jgrid_hcp4_17:before {border-bottom-color: #aa0000;}.jgrid_hcp4_17:after {border-top-color: #aa0000;}
+.jgrid_hcp4_17:hover {background-color: #9a0000;}.jgrid_hcp4_17:hover:before {border-bottom-color: #9a0000;}.jgrid_hcp4_17:hover:after {border-top-color: #9a0000;}
+
+.jgrid_hcp4_18 {background-color: #830f25;}.jgrid_hcp4_18:before {border-bottom-color: #830f25;}.jgrid_hcp4_18:after {border-top-color: #830f25;}
+.jgrid_hcp4_18:hover {background-color: #630f05;}.jgrid_hcp4_18:hover:before {border-bottom-color: #630f05;}.jgrid_hcp4_18:hover:after {border-top-color: #630f05;}
+
+.jgrid_hcp4_19 {background-color: #830f25;}.jgrid_hcp4_19:before {border-bottom-color: #830f25;}.jgrid_hcp4_19:after {border-top-color: #830f25;}
+.jgrid_hcp4_19:hover {background-color: #630f05;}.jgrid_hcp4_19:hover:before {border-bottom-color: #630f05;}.jgrid_hcp4_19:hover:after {border-top-color: #630f05;}
+
+.jgrid_hcp4_20 {background-color: #101010;}.jgrid_hcp4_20:before {border-bottom-color: #101010;}.jgrid_hcp4_20:after {border-top-color: #101010;}
+.jgrid_hcp4_20:hover {background-color: #333333;}.jgrid_hcp4_20:hover:before {border-bottom-color: #333333;}.jgrid_hcp4_20:hover:after {border-top-color: #333333;}
+
+.jgrid_hcp4_z {background-color: #fafafa;}.jgrid_hcp4_z:before {border-bottom-color: #fafafa;}.jgrid_hcp4_z:after {border-top-color: #fafafa;}
+.jgrid_hcp4_z:hover {background-color: #dadada;}.jgrid_hcp4_z:hover:before {border-bottom-color: #dadada;}.jgrid_hcp4_z:hover:after {border-top-color: #dadada;}
+
+
+/* CORES DE AZUL CLARO A AZUL ESCURO - Tons frios */
+.jgrid_hcp5_0 {background-color: #e6f5ff;}.jgrid_hcp5_0:before {border-bottom-color: #e6f5ff;}.jgrid_hcp5_0:after {border-top-color: #e6f5ff;}
+.jgrid_hcp5_0:hover {background-color: #99d6ff;}.jgrid_hcp5_0:hover:before {border-bottom-color: #99d6ff;}.jgrid_hcp5_0:hover:after {border-top-color: #99d6ff;}
+
+.jgrid_hcp5_1 {background-color: #ccebff;}.jgrid_hcp5_1:before {border-bottom-color: #ccebff;}.jgrid_hcp5_1:after {border-top-color: #ccebff;}
+.jgrid_hcp5_1:hover {background-color: #80ccff;}.jgrid_hcp5_1:hover:before {border-bottom-color: #80ccff;}.jgrid_hcp5_1:hover:after {border-top-color: #80ccff;}
+
+.jgrid_hcp5_2 {background-color: #b3e0ff;}.jgrid_hcp5_2:before {border-bottom-color: #b3e0ff;}.jgrid_hcp5_2:after {border-top-color: #b3e0ff;}
+.jgrid_hcp5_2:hover {background-color: #66c2ff;}.jgrid_hcp5_2:hover:before {border-bottom-color: #66c2ff;}.jgrid_hcp5_2:hover:after {border-top-color: #66c2ff;}
+
+.jgrid_hcp5_3 {background-color: #99d6ff;}.jgrid_hcp5_3:before {border-bottom-color: #99d6ff;}.jgrid_hcp5_3:after {border-top-color: #99d6ff;}
+.jgrid_hcp5_3:hover {background-color: #4db8ff;}.jgrid_hcp5_3:hover:before {border-bottom-color: #4db8ff;}.jgrid_hcp5_3:hover:after {border-top-color: #4db8ff;}
+
+.jgrid_hcp5_4 {background-color: #80ccff;}.jgrid_hcp5_4:before {border-bottom-color: #80ccff;}.jgrid_hcp5_4:after {border-top-color: #80ccff;}
+.jgrid_hcp5_4:hover {background-color: #33adff;}.jgrid_hcp5_4:hover:before {border-bottom-color: #33adff;}.jgrid_hcp5_4:hover:after {border-top-color: #33adff;}
+
+.jgrid_hcp5_5 {background-color: #66c2ff;}.jgrid_hcp5_5:before {border-bottom-color: #66c2ff;}.jgrid_hcp5_5:after {border-top-color: #66c2ff;}
+.jgrid_hcp5_5:hover {background-color: #1aa3ff;}.jgrid_hcp5_5:hover:before {border-bottom-color: #1aa3ff;}.jgrid_hcp5_5:hover:after {border-top-color: #1aa3ff;}
+
+.jgrid_hcp5_6 {background-color: #4db8ff;}.jgrid_hcp5_6:before {border-bottom-color: #4db8ff;}.jgrid_hcp5_6:after {border-top-color: #4db8ff;}
+.jgrid_hcp5_6:hover {background-color: #0099ff;}.jgrid_hcp5_6:hover:before {border-bottom-color: #0099ff;}.jgrid_hcp5_6:hover:after {border-top-color: #0099ff;}
+
+.jgrid_hcp5_7 {background-color: #33adff;}.jgrid_hcp5_7:before {border-bottom-color: #33adff;}.jgrid_hcp5_7:after {border-top-color: #33adff;}
+.jgrid_hcp5_7:hover {background-color: #008ae6;}.jgrid_hcp5_7:hover:before {border-bottom-color: #008ae6;}.jgrid_hcp5_7:hover:after {border-top-color: #008ae6;}
+
+.jgrid_hcp5_8 {background-color: #1aa3ff;}.jgrid_hcp5_8:before {border-bottom-color: #1aa3ff;}.jgrid_hcp5_8:after {border-top-color: #1aa3ff;}
+.jgrid_hcp5_8:hover {background-color: #007acc;}.jgrid_hcp5_8:hover:before {border-bottom-color: #007acc;}.jgrid_hcp5_8:hover:after {border-top-color: #007acc;}
+
+.jgrid_hcp5_9 {background-color: #0099ff;}.jgrid_hcp5_9:before {border-bottom-color: #0099ff;}.jgrid_hcp5_9:after {border-top-color: #0099ff;}
+.jgrid_hcp5_9:hover {background-color: #006bb3;}.jgrid_hcp5_9:hover:before {border-bottom-color: #006bb3;}.jgrid_hcp5_9:hover:after {border-top-color: #006bb3;}
+
+.jgrid_hcp5_10 {background-color: #008ae6;}.jgrid_hcp5_10:before {border-bottom-color: #008ae6;}.jgrid_hcp5_10:after {border-top-color: #008ae6;}
+.jgrid_hcp5_10:hover {background-color: #005c99;}.jgrid_hcp5_10:hover:before {border-bottom-color: #005c99;}.jgrid_hcp5_10:hover:after {border-top-color: #005c99;}
+
+.jgrid_hcp5_11 {background-color: #007acc;}.jgrid_hcp5_11:before {border-bottom-color: #007acc;}.jgrid_hcp5_11:after {border-top-color: #007acc;}
+.jgrid_hcp5_11:hover {background-color: #004d80;}.jgrid_hcp5_11:hover:before {border-bottom-color: #004d80;}.jgrid_hcp5_11:hover:after {border-top-color: #004d80;}
+
+.jgrid_hcp5_12 {background-color: #006bb3;}.jgrid_hcp5_12:before {border-bottom-color: #006bb3;}.jgrid_hcp5_12:after {border-top-color: #006bb3;}
+.jgrid_hcp5_12:hover {background-color: #003d66;}.jgrid_hcp5_12:hover:before {border-bottom-color: #003d66;}.jgrid_hcp5_12:hover:after {border-top-color: #003d66;}
+
+.jgrid_hcp5_13 {background-color: #005c99;}.jgrid_hcp5_13:before {border-bottom-color: #005c99;}.jgrid_hcp5_13:after {border-top-color: #005c99;}
+.jgrid_hcp5_13:hover {background-color: #002e4d;}.jgrid_hcp5_13:hover:before {border-bottom-color: #002e4d;}.jgrid_hcp5_13:hover:after {border-top-color: #002e4d;}
+
+.jgrid_hcp5_14 {background-color: #004d80;}.jgrid_hcp5_14:before {border-bottom-color: #004d80;}.jgrid_hcp5_14:after {border-top-color: #004d80;}
+.jgrid_hcp5_14:hover {background-color: #006bb3;}.jgrid_hcp5_14:hover:before {border-bottom-color: #006bb3;}.jgrid_hcp5_14:hover:after {border-top-color: #006bb3;}
+
+.jgrid_hcp5_15 {background-color: #003d66;}.jgrid_hcp5_15:before {border-bottom-color: #003d66;}.jgrid_hcp5_15:after {border-top-color: #003d66;}
+.jgrid_hcp5_15:hover {background-color: #005c99;}.jgrid_hcp5_15:hover:before {border-bottom-color: #005c99;}.jgrid_hcp5_15:hover:after {border-top-color: #005c99;}
+
+.jgrid_hcp5_16 {background-color: #002e4d;}.jgrid_hcp5_16:before {border-bottom-color: #002e4d;}.jgrid_hcp5_16:after {border-top-color: #002e4d;}
+.jgrid_hcp5_16:hover {background-color: #004d80;}.jgrid_hcp5_16:hover:before {border-bottom-color: #004d80;}.jgrid_hcp5_16:hover:after {border-top-color: #004d80;}
+
+.jgrid_hcp5_17 {background-color: #002e4d;}.jgrid_hcp5_17:before {border-bottom-color: #002e4d;}.jgrid_hcp5_17:after {border-top-color: #002e4d;}
+.jgrid_hcp5_17:hover {background-color: #003d66;}.jgrid_hcp5_17:hover:before {border-bottom-color: #003d66;}.jgrid_hcp5_17:hover:after {border-top-color: #003d66;}
+
+.jgrid_hcp5_18 {background-color: #001f33;}.jgrid_hcp5_18:before {border-bottom-color: #001f33;}.jgrid_hcp5_18:after {border-top-color: #001f33;}
+.jgrid_hcp5_18:hover {background-color: #002e4d;}.jgrid_hcp5_18:hover:before {border-bottom-color: #002e4d;}.jgrid_hcp5_18:hover:after {border-top-color: #002e4d;}
+
+.jgrid_hcp5_19 {background-color: #001f33;}.jgrid_hcp5_19:before {border-bottom-color: #001f33;}.jgrid_hcp5_19:after {border-top-color: #001f33;}
+.jgrid_hcp5_19:hover {background-color: #002e4d;}.jgrid_hcp5_19:hover:before {border-bottom-color: #002e4d;}.jgrid_hcp5_19:hover:after {border-top-color: #002e4d;}
+
+.jgrid_hcp5_20 {background-color: #101010;}.jgrid_hcp5_20:before {border-bottom-color: #101010;}.jgrid_hcp5_20:after {border-top-color: #101010;}
+.jgrid_hcp5_20:hover {background-color: #333333;}.jgrid_hcp5_20:hover:before {border-bottom-color: #333333;}.jgrid_hcp5_20:hover:after {border-top-color: #333333;}
+
+.jgrid_hcp5_z {background-color: #fafafa;}.jgrid_hcp5_z:before {border-bottom-color: #fafafa;}.jgrid_hcp5_z:after {border-top-color: #fafafa;}
+.jgrid_hcp5_z:hover {background-color: #dadada;}.jgrid_hcp5_z:hover:before {border-bottom-color: #dadada;}.jgrid_hcp5_z:hover:after {border-top-color: #dadada;}
+
+
+
+
+
+/* Cores de AZUL -> VERDE -> AMARELO -> VERMELHO - cores para mapa de rede */
+.jgrid_hcp6_0 {background-color: #54AAFE;}.jgrid_hcp6_0:before {border-bottom-color: #54AAFE;}.jgrid_hcp6_0:after {border-top-color: #54AAFE;}
+.jgrid_hcp6_0:hover {background-color: #359BC0;}.jgrid_hcp6_0:hover:before {border-bottom-color: #359BC0;}.jgrid_hcp6_0:hover:after {border-top-color: #359BC0;}
+
+.jgrid_hcp6_1 {background-color: #55ABE0;}.jgrid_hcp6_1:before {border-bottom-color: #55ABE0;}.jgrid_hcp6_1:after {border-top-color: #55ABE0;}
+.jgrid_hcp6_1:hover {background-color: #359BC0;}.jgrid_hcp6_1:hover:before {border-bottom-color: #359BC0;}.jgrid_hcp6_1:hover:after {border-top-color: #359BC0;}
+
+.jgrid_hcp6_2 {background-color: #55c0D7;}.jgrid_hcp6_2:before {border-bottom-color: #55c0D7;}.jgrid_hcp6_2:after {border-top-color: #55c0D7;}
+.jgrid_hcp6_2:hover {background-color: #55ABE0;}.jgrid_hcp6_2:hover:before {border-bottom-color: #55ABE0;}.jgrid_hcp6_2:hover:after {border-top-color: #55ABE0;}
+
+.jgrid_hcp6_3 {background-color: #55E0DE;}.jgrid_hcp6_3:before {border-bottom-color: #55E0DE;}.jgrid_hcp6_3:after {border-top-color: #55E0DE;}
+.jgrid_hcp6_3:hover {background-color: #35C0BE;}.jgrid_hcp6_3:hover:before {border-bottom-color: #35C0BE;}.jgrid_hcp6_3:hover:after {border-top-color: #35C0BE;}
+
+.jgrid_hcp6_4 {background-color: #8DD622;}.jgrid_hcp6_4:before {border-bottom-color: #8DD622;}.jgrid_hcp6_4:after {border-top-color: #8DD622;}
+.jgrid_hcp6_4:hover {background-color: #63A10A;}.jgrid_hcp6_4:hover:before {border-bottom-color: #63A10A;}.jgrid_hcp6_4:hover:after {border-top-color: #63A10A;}
+
+.jgrid_hcp6_5 {background-color: #8DC241;}.jgrid_hcp6_5:before {border-bottom-color: #8DC241;}.jgrid_hcp6_5:after {border-top-color: #8DC241;}
+.jgrid_hcp6_5:hover {background-color: #5C9B00;}.jgrid_hcp6_5:hover:before {border-bottom-color: #5C9B00;}.jgrid_hcp6_5:hover:after {border-top-color: #5C9B00;}
+
+.jgrid_hcp6_6 {background-color: #71A623;}.jgrid_hcp6_6:before {border-bottom-color: #71A623;}.jgrid_hcp6_6:after {border-top-color: #71A623;}
+.jgrid_hcp6_6:hover {background-color: #558A07;}.jgrid_hcp6_6:hover:before {border-bottom-color: #558A07;}.jgrid_hcp6_6:hover:after {border-top-color: #558A07;}
+
+.jgrid_hcp6_7 {background-color: #63A10A;}.jgrid_hcp6_7:before {border-bottom-color: #63A10A;}.jgrid_hcp6_7:after {border-top-color: #63A10A;}
+.jgrid_hcp6_7:hover {background-color: #558A07;}.jgrid_hcp6_7:hover:before {border-bottom-color: #558A07;}.jgrid_hcp6_7:hover:after {border-top-color: #558A07;}
+
+.jgrid_hcp6_8 {background-color: #ffd74e;}.jgrid_hcp6_8:before {border-bottom-color: #ffd74e;}.jgrid_hcp6_8:after {border-top-color: #ffd74e;}
+.jgrid_hcp6_8:hover {background-color: #dfa71e;}.jgrid_hcp6_8:hover:before {border-bottom-color: #dfa71e;}.jgrid_hcp6_8:hover:after {border-top-color: #dfa71e;}
+
+.jgrid_hcp6_9 {background-color: #fac139;}.jgrid_hcp6_9:before {border-bottom-color: #fac139;}.jgrid_hcp6_9:after {border-top-color: #fac139;}
+.jgrid_hcp6_9:hover {background-color: #dfa71e;}.jgrid_hcp6_9:hover:before {border-bottom-color: #dfa71e;}.jgrid_hcp6_9:hover:after {border-top-color: #dfa71e;}
+
+.jgrid_hcp6_10 {background-color: #FC8600;}.jgrid_hcp6_10:before {border-bottom-color: #FC8600;}.jgrid_hcp6_10:after {border-top-color: #FC8600;}
+.jgrid_hcp6_10:hover {background-color: #dC6600;}.jgrid_hcp6_10:hover:before {border-bottom-color: #dC6600;}.jgrid_hcp6_10:hover:after {border-top-color: #dC6600;}
+
+.jgrid_hcp6_11 {background-color: #ff6130;}.jgrid_hcp6_11:before {border-bottom-color: #ff6130;}.jgrid_hcp6_11:after {border-top-color: #ff6130;}
+.jgrid_hcp6_11:hover {background-color: #df4110;}.jgrid_hcp6_11:hover:before {border-bottom-color: #df4110;}.jgrid_hcp6_11:hover:after {border-top-color: #df4110;}
+
+.jgrid_hcp6_12 {background-color: #f12700;}.jgrid_hcp6_12:before {border-bottom-color: #f12700;}.jgrid_hcp6_12:after {border-top-color: #f12700;}
+.jgrid_hcp6_12:hover {background-color: #d10700;}.jgrid_hcp6_12:hover:before {border-bottom-color: #d10700;}.jgrid_hcp6_12:hover:after {border-top-color: #d10700;}
+
+.jgrid_hcp6_13 {background-color: #f12700;}.jgrid_hcp6_13:before {border-bottom-color: #f12700;}.jgrid_hcp6_13:after {border-top-color: #f12700;}
+.jgrid_hcp6_13:hover {background-color: #d10700;}.jgrid_hcp6_13:hover:before {border-bottom-color: #d10700;}.jgrid_hcp6_13:hover:after {border-top-color: #d10700;}
+
+.jgrid_hcp6_14 {background-color: #bb1920;}.jgrid_hcp6_14:before {border-bottom-color: #bb1920;}.jgrid_hcp6_14:after {border-top-color: #bb1920;}
+.jgrid_hcp6_14:hover {background-color: #9b0900;}.jgrid_hcp6_14:hover:before {border-bottom-color: #9b0900;}.jgrid_hcp6_14:hover:after {border-top-color: #9b0900;}
+
+.jgrid_hcp6_15 {background-color: #bb1920;}.jgrid_hcp6_15:before {border-bottom-color: #bb1920;}.jgrid_hcp6_15:after {border-top-color: #bb1920;}
+.jgrid_hcp6_15:hover {background-color: #9b0900;}.jgrid_hcp6_15:hover:before {border-bottom-color: #9b0900;}.jgrid_hcp6_15:hover:after {border-top-color: #9b0900;}
+
+.jgrid_hcp6_16 {background-color: #aa0000;}.jgrid_hcp6_16:before {border-bottom-color: #aa0000;}.jgrid_hcp6_16:after {border-top-color: #aa0000;}
+.jgrid_hcp6_16:hover {background-color: #9a0000;}.jgrid_hcp6_16:hover:before {border-bottom-color: #9a0000;}.jgrid_hcp6_16:hover:after {border-top-color: #9a0000;}
+
+.jgrid_hcp6_17 {background-color: #aa0000;}.jgrid_hcp6_17:before {border-bottom-color: #aa0000;}.jgrid_hcp6_17:after {border-top-color: #aa0000;}
+.jgrid_hcp6_17:hover {background-color: #9a0000;}.jgrid_hcp6_17:hover:before {border-bottom-color: #9a0000;}.jgrid_hcp6_17:hover:after {border-top-color: #9a0000;}
+
+.jgrid_hcp6_18 {background-color: #830f25;}.jgrid_hcp6_18:before {border-bottom-color: #830f25;}.jgrid_hcp6_18:after {border-top-color: #830f25;}
+.jgrid_hcp6_18:hover {background-color: #630f05;}.jgrid_hcp6_18:hover:before {border-bottom-color: #630f05;}.jgrid_hcp6_18:hover:after {border-top-color: #630f05;}
+
+.jgrid_hcp6_19 {background-color: #830f25;}.jgrid_hcp6_19:before {border-bottom-color: #830f25;}.jgrid_hcp6_19:after {border-top-color: #830f25;}
+.jgrid_hcp6_19:hover {background-color: #630f05;}.jgrid_hcp6_19:hover:before {border-bottom-color: #630f05;}.jgrid_hcp6_19:hover:after {border-top-color: #630f05;}
+
+.jgrid_hcp6_20 {background-color: #101010;}.jgrid_hcp6_20:before {border-bottom-color: #101010;}.jgrid_hcp6_20:after {border-top-color: #101010;}
+.jgrid_hcp6_20:hover {background-color: #333333;}.jgrid_hcp6_20:hover:before {border-bottom-color: #333333;}.jgrid_hcp6_20:hover:after {border-top-color: #333333;}
+
+.jgrid_hcp6_z {background-color: #f2f2f2;}.jgrid_hcp6_z:before {border-bottom-color: #f2f2f2;}.jgrid_hcp6_z:after {border-top-color: #f2f2f2;}
+.jgrid_hcp6_z:hover {background-color: #dadada;}.jgrid_hcp6_z:hover:before {border-bottom-color: #dadada;}.jgrid_hcp6_z:hover:after {border-top-color: #dadada;}
+
+
+/*
+
+	7c00ef
+
+
+#8c00ff - 1 roxo
+	0
+	1
+	2
+#2020ff - 2 azul
+	3
+	4
+	5
+#00c0ff - 3 celeste
+	6
+	7
+	8
+#00f000 - 4 verde
+	9
+	10
+	11
+#f0f000 - 5 amarelo
+	12
+	13
+	14
+#ffc000 - 6 laranja
+	15
+	16
+	17
+#ff0000 - 7 vermelho
+	18
+	19
+
+
+*/
+
+/* Cores de ROXO -> AZUL -> AZUL CLARO -> VERDE -> AMARELO -> LARANJA -> VERMELHO -> PRETO - cores para mapa de rede */
+.jgrid_hcp7_0 {background-color: #8c00ff;}.jgrid_hcp7_0:before {border-bottom-color: #8c00ff;}.jgrid_hcp7_0:after {border-top-color: #8c00ff;}
+.jgrid_hcp7_0:hover {background-color: #9c10ff;}.jgrid_hcp7_0:hover:before {border-bottom-color: #9c10ff;}.jgrid_hcp7_0:hover:after {border-top-color: #9c10ff;}
+
+.jgrid_hcp7_1 {background-color: #9c10ff;}.jgrid_hcp7_1:before {border-bottom-color: #9c10ff;}.jgrid_hcp7_1:after {border-top-color: #9c10ff;}
+.jgrid_hcp7_1:hover {background-color: #ac20ff;}.jgrid_hcp7_1:hover:before {border-bottom-color: #ac20ff;}.jgrid_hcp7_1:hover:after {border-top-color: #ac20ff;}
+
+.jgrid_hcp7_2 {background-color: #ac20ff;}.jgrid_hcp7_2:before {border-bottom-color: #ac20ff;}.jgrid_hcp7_2:after {border-top-color: #ac20ff;}
+.jgrid_hcp7_2:hover {background-color: #bc30ff;}.jgrid_hcp7_2:hover:before {border-bottom-color: #bc30ff;}.jgrid_hcp7_2:hover:after {border-top-color: #bc30ff;}
+
+
+
+.jgrid_hcp7_3 {background-color: #2020ff;}.jgrid_hcp7_3:before {border-bottom-color: #2020ff;}.jgrid_hcp7_3:after {border-top-color: #2020ff;}
+.jgrid_hcp7_3:hover {background-color: #4040ff;}.jgrid_hcp7_3:hover:before {border-bottom-color: #4040ff;}.jgrid_hcp7_3:hover:after {border-top-color: #4040ff;}
+
+.jgrid_hcp7_4 {background-color: #4040ff;}.jgrid_hcp7_4:before {border-bottom-color: #4040ff;}.jgrid_hcp7_4:after {border-top-color: #4040ff;}
+.jgrid_hcp7_4:hover {background-color: #6060ff;}.jgrid_hcp7_4:hover:before {border-bottom-color: #6060ff;}.jgrid_hcp7_4:hover:after {border-top-color: #6060ff;}
+
+.jgrid_hcp7_5 {background-color: #6060ff;}.jgrid_hcp7_5:before {border-bottom-color: #6060ff;}.jgrid_hcp7_5:after {border-top-color: #6060ff;}
+.jgrid_hcp7_5:hover {background-color: #7070ff;}.jgrid_hcp7_5:hover:before {border-bottom-color: #7070ff;}.jgrid_hcp7_5:hover:after {border-top-color: #7070ff;}
+
+
+
+.jgrid_hcp7_6 {background-color: #00c0ff;}.jgrid_hcp7_6:before {border-bottom-color: #00c0ff;}.jgrid_hcp7_6:after {border-top-color: #00c0ff;}
+.jgrid_hcp7_6:hover {background-color: #10d0ff;}.jgrid_hcp7_6:hover:before {border-bottom-color: #10d0ff;}.jgrid_hcp7_6:hover:after {border-top-color: #10d0ff;}
+
+.jgrid_hcp7_7 {background-color: #10d0ff;}.jgrid_hcp7_7:before {border-bottom-color: #10d0ff;}.jgrid_hcp7_7:after {border-top-color: #10d0ff;}
+.jgrid_hcp7_7:hover {background-color: #20e0ff;}.jgrid_hcp7_7:hover:before {border-bottom-color: #20e0ff;}.jgrid_hcp7_7:hover:after {border-top-color: #20e0ff;}
+
+.jgrid_hcp7_8 {background-color: #20e0ff;}.jgrid_hcp7_8:before {border-bottom-color: #20e0ff;}.jgrid_hcp7_8:after {border-top-color: #20e0ff;}
+.jgrid_hcp7_8:hover {background-color: #30f0ff;}.jgrid_hcp7_8:hover:before {border-bottom-color: #30f0ff;}.jgrid_hcp7_8:hover:after {border-top-color: #30f0ff;}
+
+
+.jgrid_hcp7_9 {background-color: #00d000;}.jgrid_hcp7_9:before {border-bottom-color: #00d000;}.jgrid_hcp7_9:after {border-top-color: #00d000;}
+.jgrid_hcp7_9:hover {background-color: #00f000;}.jgrid_hcp7_9:hover:before {border-bottom-color: #00f000;}.jgrid_hcp7_9:hover:after {border-top-color: #00f000;}
+
+.jgrid_hcp7_10 {background-color: #00e000;}.jgrid_hcp7_10:before {border-bottom-color: #00e000;}.jgrid_hcp7_10:after {border-top-color: #00e000;}
+.jgrid_hcp7_10:hover {background-color: #00f300;}.jgrid_hcp7_10:hover:before {border-bottom-color: #00f300;}.jgrid_hcp7_10:hover:after {border-top-color: #00f300;}
+
+.jgrid_hcp7_11 {background-color: #20f020;}.jgrid_hcp7_11:before {border-bottom-color: #20f020;}.jgrid_hcp7_11:after {border-top-color: #20f020;}
+.jgrid_hcp7_11:hover {background-color: #20ff20;}.jgrid_hcp7_11:hover:before {border-bottom-color: #20ff20;}.jgrid_hcp7_11:hover:after {border-top-color: #20ff20;}
+
+
+
+.jgrid_hcp7_12 {background-color: #f0f000;}.jgrid_hcp7_12:before {border-bottom-color: #f0f000;}.jgrid_hcp7_12:after {border-top-color: #f0f000;}
+.jgrid_hcp7_12:hover {background-color: #e0e010;}.jgrid_hcp7_12:hover:before {border-bottom-color: #e0e010;}.jgrid_hcp7_12:hover:after {border-top-color: #e0e010;}
+
+.jgrid_hcp7_13 {background-color: #e0e010;}.jgrid_hcp7_13:before {border-bottom-color: #e0e010;}.jgrid_hcp7_13:after {border-top-color: #e0e010;}
+.jgrid_hcp7_13:hover {background-color: #d0d020;}.jgrid_hcp7_13:hover:before {border-bottom-color: #d0d020;}.jgrid_hcp7_13:hover:after {border-top-color: #d0d020;}
+
+.jgrid_hcp7_14 {background-color: #d0d020;}.jgrid_hcp7_14:before {border-bottom-color: #d0d020;}.jgrid_hcp7_14:after {border-top-color: #d0d020;}
+.jgrid_hcp7_14:hover {background-color: #c0c030;}.jgrid_hcp7_14:hover:before {border-bottom-color: #c0c030;}.jgrid_hcp7_14:hover:after {border-top-color: #c0c030;}
+
+
+
+.jgrid_hcp7_15 {background-color: #ffc000;}.jgrid_hcp7_15:before {border-bottom-color: #ffc000;}.jgrid_hcp7_15:after {border-top-color: #ffc000;}
+.jgrid_hcp7_15:hover {background-color: #ffb010;}.jgrid_hcp7_15:hover:before {border-bottom-color: #ffb010;}.jgrid_hcp7_15:hover:after {border-top-color: #ffb010;}
+
+.jgrid_hcp7_16 {background-color: #ffb010;}.jgrid_hcp7_16:before {border-bottom-color: #ffb010;}.jgrid_hcp7_16:after {border-top-color: #ffb010;}
+.jgrid_hcp7_16:hover {background-color: #eea020;}.jgrid_hcp7_16:hover:before {border-bottom-color: #eea020;}.jgrid_hcp7_16:hover:after {border-top-color: #eea020;}
+
+.jgrid_hcp7_17 {background-color: #dd7700;}.jgrid_hcp7_17:before {border-bottom-color: #dd7700;}.jgrid_hcp7_17:after {border-top-color: #dd7700;}
+.jgrid_hcp7_17:hover {background-color: #dd9000;}.jgrid_hcp7_17:hover:before {border-bottom-color: #dd9000;}.jgrid_hcp7_17:hover:after {border-top-color: #dd9000;}
+
+
+
+.jgrid_hcp7_18 {background-color: #ff0000;}.jgrid_hcp7_18:before {border-bottom-color: #ff0000;}.jgrid_hcp7_18:after {border-top-color: #ff0000;}
+.jgrid_hcp7_18:hover {background-color: #630f05;}.jgrid_hcp7_18:hover:before {border-bottom-color: #630f05;}.jgrid_hcp7_18:hover:after {border-top-color: #630f05;}
+
+.jgrid_hcp7_19 {background-color: #ff0000;}.jgrid_hcp7_19:before {border-bottom-color: #ff0000;}.jgrid_hcp7_19:after {border-top-color: #ff0000;}
+.jgrid_hcp7_19:hover {background-color: #630f05;}.jgrid_hcp7_19:hover:before {border-bottom-color: #630f05;}.jgrid_hcp7_19:hover:after {border-top-color: #630f05;}
+
+
+
+
+.jgrid_hcp7_20 {background-color: #101010;}.jgrid_hcp7_20:before {border-bottom-color: #101010;}.jgrid_hcp7_20:after {border-top-color: #101010;}
+.jgrid_hcp7_20:hover {background-color: #333333;}.jgrid_hcp7_20:hover:before {border-bottom-color: #333333;}.jgrid_hcp7_20:hover:after {border-top-color: #333333;}
+
+.jgrid_hcp7_z {background-color: #f2f2f2;}.jgrid_hcp7_z:before {border-bottom-color: #f2f2f2;}.jgrid_hcp7_z:after {border-top-color: #f2f2f2;}
+.jgrid_hcp7_z:hover {background-color: #dadada;}.jgrid_hcp7_z:hover:before {border-bottom-color: #dadada;}.jgrid_hcp7_z:hover:after {border-top-color: #dadada;}
+
+
+
+/*
+
+Paleta 8
+
+
+<div class="unemployment-key">
+<div style="background-color:#ce472e"></div>
+<div style="background-color:#f05336"></div>
+<div style="background-color:#faa224"></div>
+<div style="background-color:#ffd73e"></div>
+<div style="background-color:#efe3be"></div>
+<div style="background-color:#c6e3bb"></div>
+<div style="background-color:#a3d393"></div>
+<div style="background-color:#64bc52"></div>
+<div style="background-color:#0099dc"></div>
+</div>
+
+
+azul:
+
+0,1
+0099dc
+
+2,3
+64bc52
+
+4,5
+a3d393
+
+6,7
+c6e3bb
+
+8,9
+efe3be
+
+10,11
+ffd73e
+
+12,13
+faa224
+
+14,15
+f05336
+
+16,17
+ce472e
+
+18,19
+ac250c
+
+vermelho:
+
+PAREI AQUI
+
+*/
+
+/* Cores de AZUL -> VERDE -> PALHA -> LARANJA -> VERMELHO -> PRETO */
+.jgrid_hcp8_0 {background-color: #0099dc;}.jgrid_hcp8_0:before {border-bottom-color: #0099dc;}.jgrid_hcp8_0:after {border-top-color: #0099dc;}
+.jgrid_hcp8_0:hover {background-color: #0088cb;}.jgrid_hcp8_0:hover:before {border-bottom-color: #0088cb;}.jgrid_hcp8_0:hover:after {border-top-color: #0088cb;}
+
+.jgrid_hcp8_1 {background-color: #0099dc;}.jgrid_hcp8_1:before {border-bottom-color: #0099dc;}.jgrid_hcp8_1:after {border-top-color: #0099dc;}
+.jgrid_hcp8_1:hover {background-color: #0088cb;}.jgrid_hcp8_1:hover:before {border-bottom-color: #0088cb;}.jgrid_hcp8_1:hover:after {border-top-color: #0088cb;}
+
+
+
+.jgrid_hcp8_2 {background-color: #64bc52;}.jgrid_hcp8_2:before {border-bottom-color: #64bc52;}.jgrid_hcp8_2:after {border-top-color: #64bc52;}
+.jgrid_hcp8_2:hover {background-color: #53ab41;}.jgrid_hcp8_2:hover:before {border-bottom-color: #53ab41;}.jgrid_hcp8_2:hover:after {border-top-color: #53ab41;}
+
+.jgrid_hcp8_3 {background-color: #64bc52;}.jgrid_hcp8_3:before {border-bottom-color: #64bc52;}.jgrid_hcp8_3:after {border-top-color: #64bc52;}
+.jgrid_hcp8_3:hover {background-color: #53ab41;}.jgrid_hcp8_3:hover:before {border-bottom-color: #53ab41;}.jgrid_hcp8_3:hover:after {border-top-color: #53ab41;}
+
+
+
+.jgrid_hcp8_4 {background-color: #a3d393;}.jgrid_hcp8_4:before {border-bottom-color: #a3d393;}.jgrid_hcp8_4:after {border-top-color: #a3d393;}
+.jgrid_hcp8_4:hover {background-color: #92c282;}.jgrid_hcp8_4:hover:before {border-bottom-color: #92c282;}.jgrid_hcp8_4:hover:after {border-top-color: #92c282;}
+
+.jgrid_hcp8_5 {background-color: #a3d393;}.jgrid_hcp8_5:before {border-bottom-color: #a3d393;}.jgrid_hcp8_5:after {border-top-color: #a3d393;}
+.jgrid_hcp8_5:hover {background-color: #92c282;}.jgrid_hcp8_5:hover:before {border-bottom-color: #92c282;}.jgrid_hcp8_5:hover:after {border-top-color: #92c282;}
+
+
+
+.jgrid_hcp8_6 {background-color: #c6e3bb;}.jgrid_hcp8_6:before {border-bottom-color: #c6e3bb;}.jgrid_hcp8_6:after {border-top-color: #c6e3bb;}
+.jgrid_hcp8_6:hover {background-color: #b5d2aa;}.jgrid_hcp8_6:hover:before {border-bottom-color: #b5d2aa;}.jgrid_hcp8_6:hover:after {border-top-color: #b5d2aa;}
+
+.jgrid_hcp8_7 {background-color: #c6e3bb;}.jgrid_hcp8_7:before {border-bottom-color: #c6e3bb;}.jgrid_hcp8_7:after {border-top-color: #c6e3bb;}
+.jgrid_hcp8_7:hover {background-color: #b5d2aa;}.jgrid_hcp8_7:hover:before {border-bottom-color: #b5d2aa;}.jgrid_hcp8_7:hover:after {border-top-color: #b5d2aa;}
+
+
+
+.jgrid_hcp8_8 {background-color: #efe3be;}.jgrid_hcp8_8:before {border-bottom-color: #efe3be;}.jgrid_hcp8_8:after {border-top-color: #efe3be;}
+.jgrid_hcp8_8:hover {background-color: #ded2ad;}.jgrid_hcp8_8:hover:before {border-bottom-color: #ded2ad;}.jgrid_hcp8_8:hover:after {border-top-color: #ded2ad;}
+
+.jgrid_hcp8_9 {background-color: #efe3be;}.jgrid_hcp8_9:before {border-bottom-color: #efe3be;}.jgrid_hcp8_9:after {border-top-color: #efe3be;}
+.jgrid_hcp8_9:hover {background-color: #ded2ad;}.jgrid_hcp8_9:hover:before {border-bottom-color: #ded2ad;}.jgrid_hcp8_9:hover:after {border-top-color: #ded2ad;}
+
+
+
+.jgrid_hcp8_10 {background-color: #ffd73e;}.jgrid_hcp8_10:before {border-bottom-color: #ffd73e;}.jgrid_hcp8_10:after {border-top-color: #ffd73e;}
+.jgrid_hcp8_10:hover {background-color: #eec62d;}.jgrid_hcp8_10:hover:before {border-bottom-color: #eec62d;}.jgrid_hcp8_10:hover:after {border-top-color: #eec62d;}
+
+.jgrid_hcp8_11 {background-color: #ffd73e;}.jgrid_hcp8_11:before {border-bottom-color: #ffd73e;}.jgrid_hcp8_11:after {border-top-color: #ffd73e;}
+.jgrid_hcp8_11:hover {background-color: #eec62d;}.jgrid_hcp8_11:hover:before {border-bottom-color: #eec62d;}.jgrid_hcp8_11:hover:after {border-top-color: #eec62d;}
+
+
+
+.jgrid_hcp8_12 {background-color: #faa224;}.jgrid_hcp8_12:before {border-bottom-color: #faa224;}.jgrid_hcp8_12:after {border-top-color: #faa224;}
+.jgrid_hcp8_12:hover {background-color: #e99113;}.jgrid_hcp8_12:hover:before {border-bottom-color: #e99113;}.jgrid_hcp8_12:hover:after {border-top-color: #e99113;}
+
+.jgrid_hcp8_13 {background-color: #faa224;}.jgrid_hcp8_13:before {border-bottom-color: #faa224;}.jgrid_hcp8_13:after {border-top-color: #faa224;}
+.jgrid_hcp8_13:hover {background-color: #e99113;}.jgrid_hcp8_13:hover:before {border-bottom-color: #e99113;}.jgrid_hcp8_13:hover:after {border-top-color: #e99113;}
+
+
+
+.jgrid_hcp8_14 {background-color: #f05336;}.jgrid_hcp8_14:before {border-bottom-color: #f05336;}.jgrid_hcp8_14:after {border-top-color: #f05336;}
+.jgrid_hcp8_14:hover {background-color: #e04225;}.jgrid_hcp8_14:hover:before {border-bottom-color: #e04225;}.jgrid_hcp8_14:hover:after {border-top-color: #e04225;}
+
+.jgrid_hcp8_15 {background-color: #f05336;}.jgrid_hcp8_15:before {border-bottom-color: #f05336;}.jgrid_hcp8_15:after {border-top-color: #f05336;}
+.jgrid_hcp8_15:hover {background-color: #e04225;}.jgrid_hcp8_15:hover:before {border-bottom-color: #e04225;}.jgrid_hcp8_15:hover:after {border-top-color: #e04225;}
+
+
+
+.jgrid_hcp8_16 {background-color: #ce472e;}.jgrid_hcp8_16:before {border-bottom-color: #ce472e;}.jgrid_hcp8_16:after {border-top-color: #ce472e;}
+.jgrid_hcp8_16:hover {background-color: #bd361d;}.jgrid_hcp8_16:hover:before {border-bottom-color: #bd361d;}.jgrid_hcp8_16:hover:after {border-top-color: #bd361d;}
+
+.jgrid_hcp8_17 {background-color: #ce472e;}.jgrid_hcp8_17:before {border-bottom-color: #ce472e;}.jgrid_hcp8_17:after {border-top-color: #ce472e;}
+.jgrid_hcp8_17:hover {background-color: #bd361d;}.jgrid_hcp8_17:hover:before {border-bottom-color: #bd361d;}.jgrid_hcp8_17:hover:after {border-top-color: #bd361d;}
+
+
+
+.jgrid_hcp8_18 {background-color: #ac250c;}.jgrid_hcp8_18:before {border-bottom-color: #ac250c;}.jgrid_hcp8_18:after {border-top-color: #ac250c;}
+.jgrid_hcp8_18:hover {background-color: #9b140d;}.jgrid_hcp8_18:hover:before {border-bottom-color: #9b140d;}.jgrid_hcp8_18:hover:after {border-top-color: #9b140d;}
+
+.jgrid_hcp8_19 {background-color: #ac250c;}.jgrid_hcp8_19:before {border-bottom-color: #ac250c;}.jgrid_hcp8_19:after {border-top-color: #ac250c;}
+.jgrid_hcp8_19:hover {background-color: #9b140d;}.jgrid_hcp8_19:hover:before {border-bottom-color: #9b140d;}.jgrid_hcp8_19:hover:after {border-top-color: #9b140d;}
+
+
+
+
+.jgrid_hcp8_20 {background-color: #101010;}.jgrid_hcp8_20:before {border-bottom-color: #101010;}.jgrid_hcp8_20:after {border-top-color: #101010;}
+.jgrid_hcp8_20:hover {background-color: #333333;}.jgrid_hcp8_20:hover:before {border-bottom-color: #333333;}.jgrid_hcp8_20:hover:after {border-top-color: #333333;}
+
+.jgrid_hcp8_z {background-color: #f2f2f2;}.jgrid_hcp8_z:before {border-bottom-color: #f2f2f2;}.jgrid_hcp8_z:after {border-top-color: #f2f2f2;}
+.jgrid_hcp8_z:hover {background-color: #dadada;}.jgrid_hcp8_z:hover:before {border-bottom-color: #dadada;}.jgrid_hcp8_z:hover:after {border-top-color: #dadada;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,212 @@
+/*
+	udialog estilo "minui" (claro e escuro via tokens --mui-*, ver core/css/25-minui.css)
+
+	style:'minui'        herda o tema de um ancestral .minui_light/.minui_dark (sem ele: claro)
+	style:'minui-light'  tema claro fixo
+	style:'minui-dark'   tema escuro fixo
+
+	Mesmo painel das janelas wide xwhite/xblack: cantos de 16px, anel de 1px,
+	sombra suave e nenhuma imagem. O tipo do dialogo aparece so na cor do icone.
+*/
+
+/* cores por tipo: --udlg-* acompanha o tema do mesmo jeito que --mui-* */
+:root,
+.minui_light {
+	--udlg-info: #2563eb;
+	--udlg-info-soft: rgba(37, 99, 235, 0.10);
+	--udlg-confirm: #15803d;
+	--udlg-confirm-soft: rgba(21, 128, 61, 0.10);
+	--udlg-alert: #b45309;
+	--udlg-alert-soft: rgba(217, 119, 6, 0.13);
+	--udlg-error: #dc2626;
+	--udlg-error-soft: rgba(220, 38, 38, 0.10);
+	--udlg-modal: 0.45;
+}
+.minui_dark {
+	--udlg-info: #60a5fa;
+	--udlg-info-soft: rgba(96, 165, 250, 0.15);
+	--udlg-confirm: #4ade80;
+	--udlg-confirm-soft: rgba(74, 222, 128, 0.14);
+	--udlg-alert: #fbbf24;
+	--udlg-alert-soft: rgba(251, 191, 36, 0.14);
+	--udlg-error: #f87171;
+	--udlg-error-soft: rgba(248, 113, 113, 0.15);
+	--udlg-modal: 0.65;
+}
+
+/* pelicula: neutra em todos os tipos; mais fechada e avermelhada no fatal */
+.udialog_minui #udialog_modal {
+	background-color: #09090b;
+	opacity: var(--udlg-modal);
+	filter: none;
+}
+.udialog_minui #udialog_modal.udialog_modal_fatal {
+	background-color: #450a0a;
+	opacity: 0.88;
+}
+
+/* painel */
+.udialog_minui .udialog_box {
+	--udlg-color: var(--mui-body);
+	--udlg-soft: var(--mui-chip);
+	position: fixed;
+	left: 50%;
+	top: 50%;
+	z-index: 7111001;
+	display: block;
+	box-sizing: border-box;
+	min-width: 300px;
+	height: auto;
+	padding: 20px;
+	border: none;
+	border-radius: 16px;
+	background: var(--mui-panel);
+	box-shadow: 0 0 0 1px var(--mui-ring), 0 16px 48px var(--mui-shadow);
+	color: var(--mui-body);
+	font-family: var(--mui-font);
+	text-align: left;
+	cursor: default;
+	-webkit-font-smoothing: antialiased;
+}
+.udialog_minui .udialog_info { --udlg-color: var(--udlg-info); --udlg-soft: var(--udlg-info-soft); }
+.udialog_minui .udialog_confirm { --udlg-color: var(--udlg-confirm); --udlg-soft: var(--udlg-confirm-soft); }
+.udialog_minui .udialog_alert { --udlg-color: var(--udlg-alert); --udlg-soft: var(--udlg-alert-soft); }
+.udialog_minui .udialog_error { --udlg-color: var(--udlg-error); --udlg-soft: var(--udlg-error-soft); }
+.udialog_minui .udialog_fatal { --udlg-color: #ffffff; --udlg-soft: #dc2626; }
+
+.udialog_minui #udialog_frame {
+	position: relative;
+	margin: 0;
+	padding: 0;
+}
+
+/* icone a esquerda, textos a direita */
+.udialog_minui #udialog_inside {
+	position: relative;
+	box-sizing: border-box;
+	min-height: 40px;
+	padding: 0 0 0 54px;
+}
+.udialog_minui #udialog_inside.noicon {
+	min-height: 0;
+	padding: 0;
+}
+.udialog_minui #udialog_icon {
+	position: absolute;
+	left: 0;
+	top: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	background: var(--udlg-soft);
+	color: var(--udlg-color);
+}
+.udialog_minui #udialog_icon .udialog_icon_img {
+	display: block;
+	width: 20px;
+	height: 20px;
+	background-repeat: no-repeat;
+	background-position: 50% 50%;
+	background-size: contain;
+}
+
+.udialog_minui #udialog_title {
+	margin: 0;
+	padding: 2px 0 0 0;
+	color: var(--mui-text);
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 20px;
+	text-align: left;
+	text-shadow: none;
+	overflow-wrap: break-word;
+}
+.udialog_minui #udialog_text {
+	margin: 4px 0 0 0;
+	padding: 0;
+	color: var(--mui-body);
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 19px;
+	overflow-wrap: break-word;
+}
+.udialog_minui #udialog_title:empty,
+.udialog_minui #udialog_text:empty {
+	display: none;
+}
+
+/* conteudo dinamico: poco igual ao das janelas swhite/sblack */
+.udialog_minui #udialog_content {
+	position: relative;
+	margin: 12px 0 0 0;
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: var(--mui-well);
+	box-shadow: inset 0 0 0 1px var(--mui-well-line);
+	color: var(--mui-body);
+	font-size: 12px;
+	line-height: 18px;
+	overflow-wrap: break-word;
+}
+
+/* botoes: extras a esquerda, menu a direita; sem botoes nao ocupa espaco */
+.udialog_minui #udialog_separator {
+	display: none;
+}
+.udialog_minui #udialog_controls {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+.udialog_minui #udialog_controls div.ubuttons {
+	margin-top: 20px;
+}
+.udialog_minui #udialog_controls div.ubuttons_minui {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.udialog_minui #udialog_controls_menu div.ubuttons_minui {
+	justify-content: flex-end;
+}
+.udialog_minui #udialog_controls div.ubuttons_minui button.ubutton_unit {
+	height: 30px;
+	padding: 0 14px;
+	border-radius: 15px;
+	font-size: 12px;
+}
+.udialog_minui #udialog_controls div.ubuttons_minui span.ubutton_icon {
+	width: 14px;
+	height: 14px;
+	background-size: 14px 14px;
+	color: currentColor;
+}
+.udialog_minui #udialog_controls div.ubuttons_minui button.ubutton_unit:focus-visible {
+	box-shadow: 0 0 0 2px var(--mui-panel), 0 0 0 4px var(--mui-well-focus);
+}
+
+/* botao principal preenchido; vermelho no erro fatal */
+.udialog_minui #udialog_controls div.ubuttons_minui button.ubutton_default {
+	background: var(--mui-send);
+	color: var(--mui-send-arrow);
+	box-shadow: none;
+}
+.udialog_minui #udialog_controls div.ubuttons_minui button.ubutton_default:hover {
+	background: var(--mui-send-hover);
+	color: var(--mui-send-arrow);
+}
+.udialog_minui .udialog_fatal #udialog_controls div.ubuttons_minui button.ubutton_default {
+	background: #dc2626;
+	color: #ffffff;
+}
+.udialog_minui .udialog_fatal #udialog_controls div.ubuttons_minui button.ubutton_default:hover {
+	background: #b91c1c;
+}
+.udialog_minui #udialog_controls div.ubuttons_minui button.ubutton_default:focus-visible {
+	box-shadow: 0 0 0 2px var(--mui-panel), 0 0 0 4px var(--mui-well-focus);
+}

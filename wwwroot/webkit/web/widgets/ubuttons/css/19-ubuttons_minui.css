@@ -1,0 +1,167 @@
+/*
+	ubuttons estilo "minui" (claro e escuro via tokens --mui-*)
+
+	Variantes disponiveis via propriedade variant (na barra ou no botao):
+		- padrao / pill : chip em pilula com icone + label (ex: "0 subagents")
+		- ghost         : botao minimalista sem borda (ex: "+" para anexos)
+		- circle        : botao circular sutil (24x24)
+		- send          : botao circular de envio (24x24, preenchido, desativado suave)
+
+	Dentro de uma janela wide (swhite/sblack/xwhite/xblack), style:'minui'
+	herda a paleta automaticamente. Fora de wide, use 'minui-light' ou 'minui-dark'.
+*/
+
+div.ubuttons_minui {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	line-height: normal;
+	font-family: var(--mui-font);
+	-webkit-font-smoothing: antialiased;
+}
+
+/* base comum do botao */
+div.ubuttons_minui button.ubutton_unit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	height: 22px;
+	margin: 0;
+	padding: 0 10px 0 8px;
+	border: none;
+	border-radius: 11px;
+	background: var(--mui-chip);
+	box-shadow: inset 0 0 0 1px var(--mui-chip-line);
+	color: var(--mui-body);
+	font-family: inherit;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+	cursor: pointer;
+	outline: none;
+	transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+div.ubuttons_minui button.ubutton_unit:hover {
+	background: var(--mui-chip-hover);
+	color: var(--mui-text);
+}
+div.ubuttons_minui button.ubutton_unit:active {
+	transform: scale(0.96);
+}
+
+/* estrutura interna */
+div.ubuttons_minui span.ubutton_extra,
+div.ubuttons_minui span.ubutton_button_inside {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+div.ubuttons_minui span.ubutton_icon {
+	display: inline-block;
+	flex: 0 0 auto;
+	width: 11px;
+	height: 11px;
+	color: var(--mui-grid);
+	background-repeat: no-repeat;
+	background-position: 50% 50%;
+	background-size: 11px 11px;
+}
+div.ubuttons_minui span.ubutton_label {
+	color: inherit;
+	white-space: nowrap;
+}
+div.ubuttons_minui span.ubutton_label:empty {
+	display: none;
+}
+
+/* desativado (sobrescreve grayscale global do 01-ubuttons_init.css) */
+div.ubuttons_minui button.ubutton_unit.ubutton_disabled {
+	-webkit-filter: none;
+	-moz-filter: none;
+	-ms-filter: none;
+	-o-filter: none;
+	filter: none;
+	opacity: 0.48;
+	cursor: default;
+}
+div.ubuttons_minui button.ubutton_unit.ubutton_disabled:hover {
+	background: var(--mui-chip);
+	color: var(--mui-body);
+}
+div.ubuttons_minui button.ubutton_unit.ubutton_disabled:active {
+	transform: none;
+}
+
+/* variante pill: margem alinhada ao layout stack da wide MinUI */
+div.wide_minui div.wide_layout_stack > div > div.ubuttons_minui button.ubutton_var_pill {
+	margin-left: 2px;
+}
+
+/* variante ghost: botao minimalista sem moldura (ex: "+" de anexos) */
+div.ubuttons_minui button.ubutton_unit.ubutton_var_ghost {
+	height: 22px;
+	min-width: 22px;
+	padding: 0 4px;
+	border-radius: 6px;
+	background: transparent;
+	box-shadow: none;
+	color: var(--mui-muted);
+}
+div.ubuttons_minui button.ubutton_unit.ubutton_var_ghost span.ubutton_icon {
+	width: 14px;
+	height: 14px;
+	color: currentColor;
+}
+div.ubuttons_minui button.ubutton_unit.ubutton_var_ghost:hover {
+	background: var(--mui-action);
+	color: var(--mui-text);
+}
+
+/* variante circle: botao circular sutil 24x24 */
+div.ubuttons_minui button.ubutton_unit.ubutton_var_circle {
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border-radius: 50%;
+}
+div.ubuttons_minui button.ubutton_unit.ubutton_var_circle span.ubutton_icon {
+	width: 13px;
+	height: 13px;
+	color: currentColor;
+}
+
+/* variante send: botao circular de envio 24x24 (ativo vs desativado) */
+div.ubuttons_minui button.ubutton_unit.ubutton_var_send {
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border-radius: 50%;
+	background: var(--mui-send);
+	box-shadow: none;
+	color: var(--mui-send-arrow);
+}
+div.ubuttons_minui button.ubutton_unit.ubutton_var_send span.ubutton_icon {
+	width: 14px;
+	height: 14px;
+	color: var(--mui-send-arrow);
+}
+div.ubuttons_minui button.ubutton_unit.ubutton_var_send:hover {
+	background: var(--mui-send-hover);
+	color: var(--mui-send-arrow);
+}
+div.ubuttons_minui button.ubutton_unit.ubutton_var_send.ubutton_disabled,
+div.ubuttons_minui button.ubutton_unit.ubutton_var_send.ubutton_disabled:hover {
+	opacity: 1;
+	background: var(--mui-send-off);
+	color: var(--mui-send-arrow);
+	cursor: default;
+}

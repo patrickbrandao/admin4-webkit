@@ -1,0 +1,510 @@
+
+/* campo tipo select */
+
+/* config geral selectbox */
+.uform_selectbox {
+	display: block;
+	height: auto;
+	min-height: 16px;
+	margin: 0px;
+	padding: 0px;
+	cursor: pointer;
+
+	user-select: none;
+	-moz-user-select: none;
+	-webkit-user-select:none;
+}
+.uform_select_menu {
+	z-index: 100000;
+}
+.uform_select_empty {
+	padding: 4px;
+	cursor: default;
+
+}
+
+/* imagens compartilhadas entre estilos */
+.uform_selectbox.uform_selectbox_me, .uform_selectbox.uform_selectbox_web {
+	background-image: url(../ui/uform_select_bg1.png);
+}
+
+.uform_selectbox.uform_selectbox_me div.uform_selectbox_arrow,
+.uform_selectbox.uform_selectbox_web div.uform_selectbox_arrow,
+.uform_selectbox.uform_selectbox_xmim div.uform_selectbox_arrow {
+		background-image: url(../ui/uform_select_arrow1.png);
+}
+
+.uform_selectbox.uform_selectbox_me:hover div.uform_selectbox_arrow,
+.uform_selectbox.uform_selectbox_web:hover div.uform_selectbox_arrow,
+.uform_selectbox.uform_selectbox_xmim:hover div.uform_selectbox_arrow {
+	background-image: url(../ui/uform_select_arrow2.png);
+}
+
+.uform_selectbox.uform_selectbox_me:active div.uform_selectbox_arrow,
+.uform_selectbox.uform_selectbox_web:active div.uform_selectbox_arrow,
+.uform_selectbox.uform_selectbox_xmim:active div.uform_selectbox_arrow {
+	background-image: url(../ui/uform_select_arrow3.png);
+}
+
+
+
+
+/* Estilo ME */
+	.uform_selectbox.uform_selectbox_me {
+		border: 1px solid #a3a3a3;
+		background-repeat:repeat-x;
+		height: 24px;
+		margin: 2px 4px;
+		/*overflow: hidden;*/
+		position: relative;
+	}
+	.uform_selectbox.uform_selectbox_me:hover {
+		border: 1px solid #7EADD9;
+	}
+	
+	.uform_selectbox.uform_selectbox_me div.uform_selectbox_icon {
+		position: absolute;
+		display: block;
+		top: 0px;
+		left: 0px;
+		width: 20px;
+		height: 20px;
+		background-repeat: no-repeat;
+		background-position: 4px 4px;
+	}
+	.uform_selectbox.uform_selectbox_me div.uform_selectbox_label {
+		position: absolute;
+		display: block;
+		top: 0px;
+		left: 0px;
+		right: 20px;
+		height: 22px;
+		line-height: 25px;
+		font-size: 13px;
+		white-space: nowrap;
+		overflow: hidden;
+		padding: 0px 0px 0px 6px;
+		color: black;
+	}
+	.uform_selectbox.uform_selectbox_me:hover div.uform_selectbox_label {
+		color: #007;
+	}
+	.uform_selectbox.uform_selectbox_me:active div.uform_selectbox_label {
+		color: #070;
+	}
+	
+	/* tip para abertura de menu */
+	.uform_selectbox.uform_selectbox_me div.uform_selectbox_arrow {
+		position: absolute;
+		display: block;
+		top: 0px;
+		right: 0px;
+		height: 22px;
+		width: 16px;
+		background-repeat: no-repeat;
+		background-position: 1px 10px;
+	}
+	.uform_selectbox.uform_selectbox_me:hover div.uform_selectbox_arrow {
+	}
+	.uform_selectbox.uform_selectbox_me:active div.uform_selectbox_arrow {
+	}
+
+
+	/* box principal do menu */
+	.uform_selectbox_me.uform_select_menu {
+		display: block;
+		width: auto;
+		height: auto;
+		border: 1px solid #A8A8A8;
+
+		user-select: none;
+		-moz-user-select: none;
+		-webkit-user-select:none;
+
+	}
+	.uform_selectbox_me.uform_select_menu .uform_select_inside {
+		border: 1px solid #FFF;
+		background-color: #F4F4F4;
+		display: block;
+		width: auto;
+		height: auto;
+		padding: 1px;
+		overflow:auto;
+		max-height:220px;
+	}
+	 /* opcao do menu */
+	.uform_selectbox_me.uform_select_menu .uform_select_option {
+		clear: both;
+		height: 22px;
+		line-height: 22px;
+		margin: 1px 0px 0px 0px;
+		white-space: nowrap;
+		padding: 0px 4px;
+		border: 1px solid transparent;
+		cursor: pointer;
+		width: auto;
+	}
+	/* mouse sobre opcao nao selecionada */
+	.uform_selectbox_me.uform_select_menu .uform_select_option:hover, .uform_selectbox_me.uform_select_menu .uform_select_option_hotselected {
+		border: 1px solid #B5D6FB;
+		background-color: #EFF7FE;
+
+		-webkit-border-radius: 4px;
+		-moz-border-radius: 4px;
+		border-radius: 4px;
+	
+	}
+	/* click sobre opcao nao selecionada */
+	.uform_selectbox_me.uform_select_menu .uform_select_option:active {
+		border: 1px solid #444;
+		color: #FFF;
+		background-color: #333;
+		background-image: none;
+	}
+
+	/* opcao selecionada */
+	.uform_selectbox_me.uform_select_menu .uform_select_selected, .uform_selectbox_me.uform_select_menu .uform_select_selected:hover {
+		color: #900;
+		border: 1px solid #FBA5C6;
+		background-color: #F7DFEE;
+
+		-webkit-border-radius: 4px;
+		-moz-border-radius: 4px;
+		border-radius: 4px;
+
+	}
+	/* mouse sobre opcao selecionada */
+	.uform_selectbox_me.uform_select_menu .uform_select_selected:hover {background-color: #F0D0E0;}
+
+	/* icone da opcao */
+	.uform_selectbox_me.uform_select_menu .uform_select_option_icon {
+		background-repeat: no-repeat;
+		background-position: 0px 3px;
+	}
+	/* label da opcao */
+	.uform_selectbox_me.uform_select_menu .uform_select_option_label {
+		display: block;
+		color: black;
+		padding: 1px 20px 0px 0px;
+	}
+	.uform_selectbox_me.uform_select_menu .uform_select_option:active .uform_select_option_label {color: white;}
+
+	/* cortar efeitos em modo read-only */
+	.uform_selectbox_me.uform_selectbox_readonly div.uform_selectbox_arrow, .uform_selectbox_me.uform_selectbox_readonly:hover div.uform_selectbox_arrow, .uform_selectbox_me.uform_selectbox_readonly:active div.uform_selectbox_arrow {background-image: none}
+	.uform_selectbox.uform_selectbox_me.uform_selectbox_readonly:hover {
+		border: 1px solid #a3a3a3;
+	}
+	
+
+
+
+
+/* Estilo WEB */
+	.uform_selectbox.uform_selectbox_web {
+		border: 1px solid #a3a3a3;
+		background-repeat:repeat-x;
+		height: 27px;
+		margin: 2px 4px;
+		overflow: hidden;
+		position: relative;
+		border-radius: 5px;
+		-webkit-border-radius: 5px;
+		-moz-border-radius: 5px;
+	}
+	.uform_selectbox.uform_selectbox_web:hover {
+		border: 1px solid #7EADD9;
+	}
+	
+	.uform_selectbox.uform_selectbox_web div.uform_selectbox_icon {
+		position: absolute;
+		display: block;
+		top: 0px;
+		left: 0px;
+		width: 24px;
+		height: 24px;
+		background-repeat: no-repeat;
+		background-position: 4px 4px;
+	}
+	.uform_selectbox.uform_selectbox_web div.uform_selectbox_label {
+		position: absolute;
+		display: block;
+		top: 0px;
+		left: 0px;
+		right: 20px;
+
+		height: 24px;
+		line-height: 25px;
+		display: inline-block;
+		font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+		font-size: 20px;
+		white-space: nowrap;
+		overflow: hidden;
+		padding: 0px 0px 0px 6px;
+		color: black;
+	}
+	.uform_selectbox.uform_selectbox_web:hover div.uform_selectbox_label {
+		color: #007;
+	}
+	.uform_selectbox.uform_selectbox_web:active div.uform_selectbox_label {
+		color: #070;
+	}
+	
+	/* tip para abertura de menu */
+	.uform_selectbox.uform_selectbox_web div.uform_selectbox_arrow {
+		position: absolute;
+		display: block;
+		top: 0px;
+		right: 0px;
+		height: 22px;
+		width: 16px;
+		background-repeat: no-repeat;
+		background-position: 1px 10px;
+	}
+	.uform_selectbox.uform_selectbox_web:hover div.uform_selectbox_arrow {
+	}
+	.uform_selectbox.uform_selectbox_web:active div.uform_selectbox_arrow {
+	}
+
+
+	/* box principal do menu */
+	.uform_selectbox_web.uform_select_menu {
+		display: block;
+		width: auto;
+		height: auto;
+		border: 1px solid #A8A8A8;
+
+		user-select: none;
+		-moz-user-select: none;
+		-webkit-user-select:none;
+
+	}
+	.uform_selectbox_web.uform_select_menu .uform_select_inside {
+		border: 1px solid #FFF;
+		background-color: #F4F4F4;
+		display: block;
+		width: auto;
+		height: auto;
+		padding: 1px;
+		overflow:auto;
+		max-height:220px;
+	}
+	 /* opcao do menu */
+	.uform_selectbox_web.uform_select_menu .uform_select_option {
+		clear: both;
+		height: 26px;
+
+		line-height: 22px;
+		margin: 1px 0px 0px 0px;
+		white-space: nowrap;
+		padding: 0px 4px;
+		border: 1px solid transparent;
+		cursor: pointer;
+		width: auto;
+	}
+	.uform_selectbox_web.uform_select_menu .uform_select_option:hover, .uform_selectbox_web.uform_select_menu .uform_select_option_hotselected {
+		border: 1px solid #B5D6FB;
+		background-color: #EFF7FE;
+
+		-webkit-border-radius: 4px;
+		-moz-border-radius: 4px;
+		border-radius: 4px;
+	
+	}
+	.uform_selectbox_web.uform_select_menu .uform_select_option:active {
+		border: 1px solid #444;
+		color: #FFF;
+		background-color: #333;
+		background-image: none;
+	}
+
+	/* opcao selecionada */
+	.uform_selectbox_web.uform_select_menu .uform_select_selected, .uform_selectbox_web.uform_select_menu .uform_select_selected:hover {
+		color: #900;
+		border: 1px solid #FBA5C6;
+		background-color: #F7DFEE;
+
+		-webkit-border-radius: 4px;
+		-moz-border-radius: 4px;
+		border-radius: 4px;
+
+	}
+
+	/* icone da opcao */
+	.uform_selectbox_web.uform_select_menu .uform_select_option_icon {
+		background-repeat: no-repeat;
+		background-position: 0px 5px;
+		height: 24px;
+	}
+	/* label da opcao */
+	.uform_selectbox_web.uform_select_menu .uform_select_option_label {
+		display: block;
+		padding: 1px 20px 0px 0px;
+		color: black;
+
+		height: 24px;
+		line-height: 24px;
+		font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+		font-size: 20px;
+
+	}
+	.uform_selectbox_web.uform_select_menu .uform_select_option:active .uform_select_option_label {color: white;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Estilo XMIM */
+	.uform_selectbox.uform_selectbox_xmim {
+		border: 1px solid #a3a3a3;
+		background-color: transparent;
+		height: 24px;
+		margin: 4px 4px;
+		overflow: hidden;
+		position: relative;
+	}
+	.uform_selectbox.uform_selectbox_xmim:hover {
+		border: 1px solid #7EADD9;
+	}
+	
+	.uform_selectbox.uform_selectbox_xmim div.uform_selectbox_icon {
+		position: absolute;
+		display: block;
+		top: 0px;
+		left: 0px;
+		width: 20px;
+		height: 20px;
+		background-repeat: no-repeat;
+		background-position: 4px 4px;
+	}
+	.uform_selectbox.uform_selectbox_xmim div.uform_selectbox_label {
+		position: absolute;
+		display: block;
+		top: 0px;
+		left: 0px;
+		right: 20px;
+		height: 22px;
+		line-height: 22px;
+		font-size: 13px;
+		white-space: nowrap;
+		overflow: hidden;
+		padding: 0px 0px 0px 6px;
+		color: #fff;
+	}
+	.uform_selectbox.uform_selectbox_xmim:hover div.uform_selectbox_label {
+		color: #EEF;
+	}
+	.uform_selectbox.uform_selectbox_xmim:active div.uform_selectbox_label {
+		color: #EFE;
+	}
+	
+	/* tip para abertura de menu */
+	.uform_selectbox.uform_selectbox_xmim div.uform_selectbox_arrow {
+		position: absolute;
+		display: block;
+		top: 0px;
+		right: 0px;
+		height: 22px;
+		width: 16px;
+		background-repeat: no-repeat;
+		background-position: 1px 10px;
+	}
+	.uform_selectbox.uform_selectbox_xmim:hover div.uform_selectbox_arrow {
+	}
+	.uform_selectbox.uform_selectbox_xmim:active div.uform_selectbox_arrow {
+	}
+
+
+	/* box principal do menu */
+	.uform_selectbox_xmim.uform_select_menu {
+		display: block;
+		width: auto;
+		height: auto;
+		border: 1px solid #A8A8A8;
+
+		user-select: none;
+		-moz-user-select: none;
+		-webkit-user-select:none;
+
+	}
+	.uform_selectbox_xmim.uform_select_menu .uform_select_inside {
+		background-color: #000;
+		display: block;
+		width: auto;
+		height: auto;
+		padding: 1px;
+		overflow:auto;
+		max-height:220px;
+	}
+	 /* opcao do menu */
+	.uform_selectbox_xmim.uform_select_menu .uform_select_option {
+		clear: both;
+		height: 22px;
+		line-height: 22px;
+		margin: 1px 0px 0px 0px;
+		white-space: nowrap;
+		padding: 0px 4px;
+		border: 1px solid transparent;
+		cursor: pointer;
+		width: auto;
+	}
+	.uform_selectbox_xmim.uform_select_menu .uform_select_option:hover, .uform_selectbox_xmim.uform_select_menu .uform_select_option_hotselected {
+		border: 1px solid #7EFFAD;
+		background-color: transparent;
+	}
+	.uform_selectbox_xmim.uform_select_menu .uform_select_option:active {
+		border: 1px solid #7EADFF;
+	}
+
+	/* opcao selecionada */
+	.uform_selectbox_xmim.uform_select_menu .uform_select_selected, .uform_selectbox_xmim.uform_select_menu .uform_select_selected:hover {
+		color: #000;
+		border: 1px solid #7EADFF;
+	}
+
+	/* icone da opcao */
+	.uform_selectbox_xmim.uform_select_menu .uform_select_option_icon {
+		background-repeat: no-repeat;
+		background-position: 0px 3px;
+	}
+	/* label da opcao */
+	.uform_selectbox_xmim.uform_select_menu .uform_select_option_label {
+		color: #fff;
+		display: block;
+		padding: 1px 20px 0px 0px;
+	}
+
+
+

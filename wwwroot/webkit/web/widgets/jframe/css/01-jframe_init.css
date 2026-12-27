@@ -1,0 +1,43 @@
+
+/* tag mestre */
+.jframe {
+	display: block;
+	position: relative;
+	min-width: 100px;
+	min-height: 100px;
+}
+
+/* div que envolve todas as frames */
+.jframe .jframe_inside {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	display: block;
+	overflow: hidden;
+}
+
+/* retirar moldes do iframe */
+.jframe iframe { margin: 0px; padding: 0px; border: none; width: 100%; height: 100%; }
+
+/* partes */
+.jframe .jframe_left, .jframe .jframe_right, .jframe .jframe_top, .jframe .jframe_bottom, .jframe .jframe_separator_vertical, .jframe .jframe_horizontal {
+	position: absolute;
+	display:block;
+	vertical-align: top;
+	overflow: auto;
+}
+/* separadores */
+.jframe .jframe_separator_vertical, .jframe .jframe_separator_horizontal {
+	position: absolute;
+}
+
+/* loading */
+.jframe div.jframe_loader {
+	display:block;
+	width: 100%;
+	min-height: 100px;
+	height: 100%;
+	border: none;
+	background-position: 49% 49%;
+	background-repeat:no-repeat;
+}

@@ -1,0 +1,31 @@
+
+
+/* estilo win7 */
+.jpage_win7 .jpage_pages div.jpage_btn {
+	margin: 0 3px 0 0;
+	padding: 2px 3px;
+
+	-moz-border-radius: 4px;
+	-webkit-border-radius: 4px;
+	border-radius: 4px;
+
+	border: 1px solid #ddd;
+	background-color: #fff;
+	color: #57a000;
+	text-decoration: none;
+	font-size: 11px;
+	font-family: Helvetica, Verdana, Geneva, sans-serif;
+	cursor:pointer;
+
+	width: 20px;
+	text-align: center;
+	float: left;
+}
+
+.jpage_win7 .jpage_pages div.jpage_btn:hover,
+.jpage_win7 .jpage_pages div.jpage_btn:active,
+.jpage_win7 .jpage_pages div.jpage_btn.jpage_selected {
+	background: #469400 url('../ui/bg-button-green.gif') top left repeat-x;
+	border-color: #459300;
+	color: #fff;
+}

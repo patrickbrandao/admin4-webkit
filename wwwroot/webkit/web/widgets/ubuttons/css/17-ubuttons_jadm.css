@@ -1,0 +1,201 @@
+
+/* ubutton estilo joomla administrator */
+div.ubuttons_jadm {
+	overflow: hidden;
+	display: block;
+	vertical-align:middle;
+}
+
+/* texto */
+div.ubuttons_jadm h2.ubuttons_title {
+	margin: 0px 8px 0px 2px;
+	display: inline-block;
+	font-size: 12px;
+	font-weight:normal;
+	color: #000000;
+	text-shadow: 0px 1px 0px rgba(255, 255, 255, 0.7);
+	height: 27px;
+	line-height: 27px;
+
+}
+
+/* unidade do botao */
+div.ubuttons_jadm button.ubutton_unit {
+	display: inline-block;
+	border: none;
+	font-weight: normal;
+	color: black;
+	position: relative;
+
+	/* preencher lado direito */
+	background-color: transparent;
+	background-position: 100% 0px;
+	background-repeat: no-repeat;
+
+	height: 27px;
+	line-height: 27px;
+
+	margin: 0px 6px 0px 0px;
+	padding: 0px 8px 0px 0px;
+
+	border-radius: 3px;
+}
+
+/* textos do titulo e do botao */
+div.ubuttons_jadm h2.ubuttons_title, div.ubuttons_jadm button.ubutton_unit {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	white-space: nowrap;
+}
+
+div.ubuttons_jadm span.ubutton_button_inside {
+	display: inline-block;
+	width: auto;
+	padding: 0px;
+	margin: 0px;
+	border: none;
+	height: 23px;
+
+	background-color: transparent;
+	background-position: 100% 0px;
+	background-repeat: repeat-x;
+}
+div.ubuttons_jadm span.ubutton_extra {
+	padding: 0px 0px 0px 0px;
+	margin: 0px;
+	border: none;
+
+	background-position: 0px 0px;
+	background-repeat: no-repeat;
+	height: 25px;
+	display: block;
+}
+
+
+/*
+  Novo modelo de imagens divididas
+  ------------------------------------------------------ */
+  /* NORMAL */
+  	/* unit - left */
+	div.ubuttons_jadm button.ubutton_unit {
+			/*background-image: url(../ui/win7_normal_right.png);*/
+			display: inline-block;
+			/* margin: 0 0 8px 5px;*/
+			text-align: center;
+			vertical-align: middle;
+			cursor: pointer;
+			background-color: #f3f3f3;
+			color: #333;
+			border: 1px solid #b3b3b3;
+			box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+	}
+	div.ubuttons_jadm button.ubutton_unit.ubutton_focus,
+	div.ubuttons_jadm button.ubutton_unit:hover, div.ubuttons_jadm button.ubutton_unit:focus {
+			/*background-image: url(../ui/win7_over_right.png);*/
+	}
+	div.ubuttons_jadm button.ubutton_unit:active, div.ubuttons_jadm button.ubutton_unit.ubutton_active {
+			/*background-image: url(../ui/win7_active_right.png);*/
+	}
+
+	/* extra - right */
+	div.ubuttons_jadm button.ubutton_unit span.ubutton_extra {
+			/* background-image: url(../ui/win7_normal_left.png); */
+			line-height: 24px;
+			/* margin-right: 4px; */
+			/* padding: 0 10px; */
+			font-size: 12px;
+	}
+	div.ubuttons_jadm button.ubutton_unit.ubutton_focus span.ubutton_extra,
+	div.ubuttons_jadm button.ubutton_unit:hover span.ubutton_extra, div.ubuttons_jadm button.ubutton_unit:focus span.ubutton_extra{
+			/*background-image: url(../ui/win7_over_left.png);*/
+	}
+	div.ubuttons_jadm button.ubutton_unit.ubutton_active span.ubutton_extra,
+	div.ubuttons_jadm button.ubutton_unit:active span.ubutton_extra {
+			/*background-image: url(../ui/win7_active_left.png);*/
+	}
+
+
+	/* inside - center */
+	div.ubuttons_jadm button.ubutton_unit span.ubutton_button_inside {
+			/* background-image: url(../ui/win7_normal_center.png); */
+	}
+	div.ubuttons_jadm button.ubutton_unit.ubutton_focus span.ubutton_button_inside,
+	div.ubuttons_jadm button.ubutton_unit:hover span.ubutton_button_inside, div.ubuttons_jadm button.ubutton_unit:focus span.ubutton_button_inside {
+			/*background-image: url(../ui/win7_over_center.png);*/
+
+	}
+	
+	div.ubuttons_jadm button.ubutton_unit.ubutton_active span.ubutton_button_inside,
+	div.ubuttons_jadm button.ubutton_unit:active span.ubutton_button_inside {
+			/*background-image: url(../ui/win7_active_center.png);*/
+	}
+
+
+  /* DISABLED ********************************************************* */
+	div.ubuttons_jadm button.ubutton_unit.ubutton_disabled {
+			/*background-image: url(../ui/win7_disabled_right.png);*/
+	}
+	div.ubuttons_jadm button.ubutton_unit.ubutton_disabled span.ubutton_button_inside {
+			/*background-image: url(../ui/win7_disabled_center.png);*/
+	}
+	div.ubuttons_jadm button.ubutton_unit.ubutton_disabled span.ubutton_extra {
+			/*background-image: url(../ui/win7_disabled_left.png);*/
+	}
+
+
+
+/* ------------------------------------------------------ */
+
+
+
+
+
+
+div.ubuttons_jadm button.ubutton_unit.ubutton_disabled span.ubutton_label { color: #777; }
+div.ubuttons_jadm button.ubutton_unit.ubutton_disabled span.ubutton_icon {
+	opacity:0.4;
+	-moz-opacity: 0.4;
+	filter: alpha(opacity=40);
+}
+
+div.ubuttons_jadm button.ubutton_unit:hover {
+	text-decoration: none;
+	background-color: #ffffff;
+}
+div.ubuttons_jadm span.ubutton_label:active, div.ubuttons_jadm button.ubutton_unit:active {
+	background-color: #f6f6f6;
+}
+
+
+/* icone via CSS */
+div.ubuttons_jadm span.ubutton_icon {
+	float: left;
+	height: 21px;
+	line-height: 21px;
+	width: 24px;
+	display: inline-block;
+	background-repeat: no-repeat;
+	background-position: 50% 50%;
+
+	background-color: #e6e6e6;
+	border-radius: 3px 0 0 3px;
+	border-right: 1px solid #b3b3b3;
+	margin: 0px 0px 0px 0px;
+	padding: 2px 6px 2px 6px;
+}
+
+/* label do botao */
+div.ubuttons_jadm span.ubutton_label {
+	float: left;
+	white-space: nowrap;
+	color: #000000;
+	margin: 0px;
+	padding: 0px 0px 0px 8px;
+	text-shadow: 0px 1px 0px rgba(255, 255, 255, 0.7);
+}
+
+
+
+
+
+

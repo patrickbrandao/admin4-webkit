@@ -1,0 +1,29 @@
+/*
+
+	padrao de construcao de graficos SVG
+
+
+*/
+
+
+.glib_chart {
+	border: none;
+	background: #F03;
+	display: block;
+}
+
+.glib_frame {
+	position: relative;
+	text-align: left;
+	line-height: normal;
+	display: inline-block;
+	zoom: 1;
+	font-weight: normal;
+	font-variant: normal;
+	font-style: normal;
+	text-decoration: none;
+	padding: 0px;
+	margin: 0px;
+	border: none;
+}
+

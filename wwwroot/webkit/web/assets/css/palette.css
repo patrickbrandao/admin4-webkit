@@ -1,0 +1,16 @@
+
+
+.palette {
+	margin-left:  4px;
+	border: 1px solid #aaa;
+	display: inline-block;
+	margin-bottom: 4px;
+}
+
+.palette_sample {
+	display: inline-block;
+	float:  left;
+	width:  22px;
+	height:  22px;
+}
+

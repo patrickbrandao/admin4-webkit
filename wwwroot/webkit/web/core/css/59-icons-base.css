@@ -1,0 +1,55 @@
+/* base dos icones: classes estruturais (nao sao icones), extraidas de 60-smallicons.css
+   e 62-bigicons.css, que agora ficam em web/legacy/css/ fora do sdk.css */
+
+/* caixas */
+.smbox-01,.smbox-02,.smbox-03,.smbox-04,.smbox-05,.smbox-06,.smbox-07,.smbox-08,.smbox-09,.smbox-10,
+.smsqr-01,.smsqr-02,.smsqr-03,.smsqr-04,.smsqr-05,.smsqr-06,.smsqr-07,.smsqr-08,.smsqr-09,.smsqr-10 {
+	float: left;
+	line-height: 17px;
+	height: 17px;
+
+	margin: 1px 1px 1px 1px;
+	padding: 0px 4px 1px 23px;
+
+	color: #333;
+
+	background-position: 3px 1px;
+	background-repeat: no-repeat;
+
+	white-space: nowrap;
+}
+.smbox-01,.smbox-02,.smbox-03,.smbox-04,.smbox-05,.smbox-06,.smbox-07,.smbox-08,.smbox-09,.smbox-10 {
+	border-radius: 7px;	
+}
+.smsqr-01,.smbox-01{background-color: #eee;border: 1px solid #aaa;} /* cinza */
+.smsqr-02,.smbox-02{background-color: #eef;border: 1px solid #aad;} /* lilas claro */
+.smsqr-03,.smbox-03{background-color: #efe;border: 1px solid #ada;} /* verde claro */
+.smsqr-04,.smbox-04{background-color: #eff;border: 1px solid #add;} /* azul claro */
+.smsqr-05,.smbox-05{background-color: #fee;border: 1px solid #daa;} /* vermelho claro */
+.smsqr-06,.smbox-06{background-color: #fef;border: 1px solid #dad;} /* rosa claro */
+.smsqr-07,.smbox-07{background-color: #ffe;border: 1px solid #dda;} /* amarelo claro */
+.smsqr-08,.smbox-08{background-color: #fff;border: 1px solid #ddd;} /* branco */
+.smsqr-09,.smbox-09{background-color: #ffc;border: 1px solid #dd9;} /* amarelo */
+.smsqr-10,.smbox-10{background-color: #fcc;border: 1px solid #d99;} /* vermelho */
+
+.smsqr-11,.smbox-11{background-color: #ccc;border: 1px solid #888;} /* cinza */
+.smsqr-12,.smbox-12{background-color: #ccd;border: 1px solid #88b;} /* lilas claro */
+.smsqr-13,.smbox-13{background-color: #cdc;border: 1px solid #8b8;} /* verde claro */
+.smsqr-14,.smbox-14{background-color: #cdd;border: 1px solid #8bb;} /* azul claro */
+.smsqr-15,.smbox-15{background-color: #dcc;border: 1px solid #b88;} /* vermelho claro */
+.smsqr-16,.smbox-16{background-color: #dcd;border: 1px solid #b8b;} /* rosa claro */
+.smsqr-17,.smbox-17{background-color: #ddc;border: 1px solid #bb8;} /* amarelo claro */
+.smsqr-18,.smbox-18{background-color: #ddd;border: 1px solid #bbb;} /* branco */
+.smsqr-19,.smbox-19{background-color: #df7;border: 1px solid #bb7;} /* amarelo */
+.smsqr-20,.smbox-20{background-color: #d77;border: 1px solid #b77;} /* vermelho */
+
+/* configurador */
+.sm-icon {background-repeat: no-repeat; background-size: 16px 16px; }
+.sm-only-icon {background-repeat: no-repeat; background-size: 16px 16px; min-height: 18px; height: 18px; min-width: 18px; width: 18px; display: block;}
+.sm-jtable-sel {background-repeat: no-repeat; background-size: 16px 16px; min-height: 18px; height: 20px; min-width: 22px; width: 22px; display: block;background-position: 5px 1px;}
+.sm-label-with-icon {background-repeat: no-repeat; background-size: 16px 16px; padding-left: 20px; min-height: 18px; display: block; }
+
+
+/* bigicons 64x64 */
+.bi-icon {background-repeat: no-repeat; }
+.bigicon {height: 64px; width: 64px; min-height: 64px; min-width: 64px;}

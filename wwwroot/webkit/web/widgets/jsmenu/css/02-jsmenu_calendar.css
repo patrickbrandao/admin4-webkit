@@ -1,0 +1,244 @@
+
+
+/* box principal */
+div.jsmenu_calendar.jsmenu_iphone {
+	border: 1px solid black;
+	width: auto;
+	height: auto;
+	display:block;
+	background-color: #D4D4D8;
+
+	user-select: none;
+	-moz-user-select: none;
+	-webkit-user-select:none;
+	cursor: default;
+}
+
+/* barra de titulos */
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_toolbar {
+	position: relative;
+	height: 43px;
+	top: 0px;
+	left: 0px;
+	width: auto;
+	display: block;
+	background-image: url(../ui/jsmenu_calendar_iphone_bar.png);
+	background-repeat: repeat-x;
+	clear: both;
+}
+
+/* barra com titulos de semanas */
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_weeklabels {
+	position: absolute;
+	height: 12px;
+	width: auto;
+	top: 32px;
+	left: 0px;
+}
+/* label individual de semana */
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_weeklabels div {
+
+	font-size: 9px;
+	line-height: 10px;
+	font-style: normal;
+	font-variant: normal;
+	font-weight: normal;
+	color: #222;
+	text-shadow: 1px 1px 0 #ddd;
+
+	width: 43px;
+	margin-left: 3px;
+	float: left;
+	text-align:center;
+}
+
+
+/* mes a ano corrente */
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_currentmonth, div.jsmenu_calendar.jsmenu_iphone .jsmenu_currentyear {
+	color: #222;
+	text-shadow: 1px 1px 0 #fff;
+/*
+	font-size: 22px;
+	line-height: 22px;
+*/
+	font-size: 18px;
+	line-height: 20px;
+	font-family: Arial, Helvetica, sans-serif;
+	position: absolute;
+	top: 3px;
+	text-align: center;
+}
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_currentmonth {
+	width: 100px;
+	left: 24px;
+	height: 24px;
+}
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_currentyear {left: 180px;}
+
+/* botoes para avancar e voltar mes e ano*/
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_previusmonth, div.jsmenu_calendar.jsmenu_iphone .jsmenu_nextmonth, div.jsmenu_calendar.jsmenu_iphone .jsmenu_previusyear, div.jsmenu_calendar.jsmenu_iphone .jsmenu_nextyear {
+	background-repeat: no-repeat;
+	background-position: 6px 6px;
+	background-color: transparent;
+	position: absolute;
+	width: 24px;
+	height: 26px;
+	display: block;
+	top: 0px;
+}
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_previusmonth, div.jsmenu_calendar.jsmenu_iphone .jsmenu_previusyear {
+	background-image: url(../ui/jsmenu_calendar_iphone_left.png);
+}
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_previusmonth {
+	left: 0px;
+}
+
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_nextmonth, div.jsmenu_calendar.jsmenu_iphone .jsmenu_nextyear {
+	background-image: url(../ui/jsmenu_calendar_iphone_right.png);
+}
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_nextmonth {
+	left: 125px;
+}
+
+
+
+
+/* botao apara avancar/voltar ano */
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_previusyear {
+	left: 155px;
+}
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_nextyear {
+	left: 222px;
+}
+
+
+/* destaque de botao de proximo/anterior de meses e anos */
+
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_nextmonth:hover,
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_previusmonth:hover,
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_previusyear:hover,
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_nextyear:hover {background-position: 6px 5px;}
+
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_nextmonth:active,
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_previusmonth:active,
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_previusyear:active,
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_nextyear:active {background-position: 6px 6px;}
+
+
+/* div com tabela de dias */
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_monthcontent {
+	display: block;
+}
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_monthcontent table {
+	border-width: 1px;
+	border-spacing: 2px;
+	border-style: outset;
+	border-color: #A0A4AD;
+	border-collapse: collapse;
+}
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_monthcontent table td {
+	border-width: 1px;
+	border-style: solid;
+	border-color: #A0A4AD;
+
+	text-align:center;
+	vertical-align:central;
+}
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_monthcontent span {
+	width: 45px;
+	height: 36px;
+	display: block;
+	font-family:Arial, Helvetica, sans-serif;
+	color: black;
+	text-shadow: 1px 1px 0 #eee;
+	font-size: 23px;
+	padding: 8px 0px 0px 0px;
+}
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_monthcontent span:hover {
+	color: #ffffff;
+	background-image: url(../ui/jsmenu_calendar_iphone_actday.png);
+	background-repeat: no-repeat;
+	text-shadow: 1px 1px 0 #444;
+}
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_monthcontent span:active, div.jsmenu_calendar.jsmenu_iphone span.jsmenu_calendar_selected {
+	color: #ffffff;
+	text-shadow: 1px 1px 0 #444;
+	background-image: url(../ui/jsmenu_calendar_iphone_selday.png);
+	background-repeat: no-repeat;
+}
+
+
+/* dia de outro mes */
+div.jsmenu_calendar.jsmenu_iphone span.jsmenu_calendar_othermonth {color: #888;}
+div.jsmenu_calendar.jsmenu_iphone span.jsmenu_calendar_othermonth:hover {color: #ddd;}
+
+/* dia atual */
+div.jsmenu_calendar.jsmenu_iphone span.jsmenu_calendar_today {
+	color: #ffffff;
+	text-shadow: 1px 1px 0 #444;
+	background-image: url(../ui/jsmenu_calendar_iphone_overday.png);
+	background-repeat: no-repeat;
+}
+div.jsmenu_calendar.jsmenu_iphone span.jsmenu_calendar_today:hover {}
+
+/* dia selecionado */
+div.jsmenu_calendar.jsmenu_iphone span.jsmenu_calendar_selected {}
+div.jsmenu_calendar.jsmenu_iphone span.jsmenu_calendar_selected:hover {}
+
+/* botao de fechar */
+
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_close {
+	position: absolute;
+	top: 2px;
+	right: 2px;
+	height: 20px;
+	width: 20px;
+	background-repeat: no-repeat;
+	background-position: 2px 4px;
+	cursor: pointer;
+}
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_close:hover {
+	background-image: url(../ui/jsmenu_calendar_iphone_closeover.png);
+}
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_close, div.jsmenu_calendar.jsmenu_iphone .jsmenu_close:active {
+	background-image: url(../ui/jsmenu_calendar_iphone_close.png);
+}
+
+/* dia de feriado */
+div.jsmenu_calendar.jsmenu_iphone span.jsmenu_calendar_holiday {
+	color: #ffffff;
+	text-shadow: 1px 1px 0 #444;
+	background-image: url(../ui/jsmenu_calendar_iphone_holiday.png);
+	background-repeat: no-repeat;
+}
+div.jsmenu_calendar.jsmenu_iphone span.jsmenu_calendar_holiday:hover {}
+
+/* dia desativado */
+div.jsmenu_calendar.jsmenu_iphone span.jsmenu_calendar_disabled, div.jsmenu_calendar.jsmenu_iphone span.jsmenu_calendar_disabled:hover, div.jsmenu_calendar.jsmenu_iphone span.jsmenu_calendar_disabled:active {
+	color: #aaa;
+	background-color: #D4D4D8;
+	text-shadow: 1px 1px 0 #fff;
+	background-image: none;
+}
+
+
+
+
+/* botao hoje */
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_today {
+	position: absolute;
+	display:block;
+	line-height: 10px;
+	font-size: 9px;
+	background-color:#666;
+	color: #fff;
+	border-radius: 2px;
+	top: 6px;
+	left: 250px;
+	padding: 4px 4px 4px 4px;
+	cursor: pointer;
+}
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_today:hover {background-color: #444;color: #fff;}
+div.jsmenu_calendar.jsmenu_iphone .jsmenu_today:active {background-color: #0A0;color: #fff;}
+
+

@@ -1,0 +1,37 @@
+
+div.jgauge_xmim {
+	position: relative;
+	display: block; 
+}
+
+div.jgauge_xmim .jgauge_avg {
+	position: absolute;
+}
+div.jgauge_xmim .jgauge_fill {
+	position: absolute;
+	opacity: 0.8;
+}
+
+/* media */
+	div.jgauge_xmim.jgauge_vgauge .jgauge_avg {
+		bottom: 1px;
+		left: 1px;
+		width: 4px;	
+	}
+	div.jgauge_xmim.jgauge_hgauge .jgauge_avg {
+		top: 1px;
+		left: 1px;
+		height: 4px;	
+	}
+
+/* conteudo */
+	div.jgauge_xmim.jgauge_vgauge .jgauge_fill {
+		bottom: 1px;
+		left: 6px;
+		right: 1px;
+	}
+	div.jgauge_xmim.jgauge_hgauge .jgauge_fill {
+		bottom: 1px;
+		left: 1px;
+		top: 6px;
+	}

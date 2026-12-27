@@ -1,0 +1,36 @@
+
+/* opcoes globais do div que contera a arvore */
+div.jstree, div.jstree_inside {
+	margin: 0px;
+	padding: 0px;
+}
+div.jstree a {
+	border-collapse: separate;
+}
+div.jstree_inside {
+	padding: 4px 2px 4px 8px;
+	overflow:hidden;
+}
+
+/* tabela do loading */
+.jstree_table_loader {
+	border: 1px solid #A6945A;
+	background-color:#EEEEEE;
+	padding:0;
+	margin:0;
+}
+
+/* gif de loading */
+.jstree_icon_loader {
+	background-image: url(../ui/jstree_loader.gif);
+	height: 16px;
+	width: 16px;
+	background-repeat: no-repeat;
+}
+
+/* icone e texto no nó */
+span.jstree_icon, span.jstree_label {
+	vertical-align:middle;
+}
+span.jstree_icon { background-repeat: no-repeat; }
+

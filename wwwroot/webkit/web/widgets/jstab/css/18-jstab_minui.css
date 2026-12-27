@@ -1,0 +1,212 @@
+/*
+	jstab estilo "minui" (claro e escuro via tokens --mui-*, ver core/css/25-minui.css)
+
+	Combina com as janelas wide da familia MinUI (xwhite/xblack e swhite/sblack):
+
+		minui        : dentro da janela, herda a paleta clara/escura dela e fica
+		               direto no fundo do painel; fora de janela, painel claro
+		minui-light  : painel proprio no tema claro
+		minui-dark   : painel proprio no tema escuro
+
+	Conteudo num "poco" de 14px de raio. A aba selecionada tem o mesmo fundo do poco
+	(--jstab-fill) e avanca 1px sobre ele, cobrindo a linha de contorno: aba e conteudo
+	formam uma peca so. As demais encostam nessa linha, visiveis so com o mouse sobre elas.
+	Nenhuma imagem: tudo em CSS.
+*/
+
+/* div que envolve tudo: painel proprio (fora de janela) */
+.jstab_minui {
+	--jstab-fill: var(--mui-well);
+	position: relative;
+	box-sizing: border-box;
+	margin: 0px;
+	padding: 0px;
+	border-radius: 16px;
+	background: var(--mui-panel);
+	box-shadow: inset 0 0 0 1px var(--mui-ring);
+	color: var(--mui-body);
+	font-family: var(--mui-font);
+	-webkit-font-smoothing: antialiased;
+}
+/* dentro da janela MinUI o painel e' o da propria janela */
+div.wide_minui .jstab_minui:not(.minui_light):not(.minui_dark) {
+	border-radius: 0px;
+	background: transparent;
+	box-shadow: none;
+}
+
+/* div que envolve as abas: uma linha so, rola na horizontal se nao couber
+   - termina 1px abaixo do topo do poco (top + height = topo do poco + 1)
+   - laterais recuadas pelo raio do poco, para a aba encostar na parte reta da borda */
+.jstab_minui div.jstab_nav {
+	position: absolute;
+	top: 6px;
+	left: 24px;
+	right: 24px;
+	height: 35px;
+	z-index: 1;
+	display: flex;
+	align-items: flex-end;
+	gap: 2px;
+	margin: 0px;
+	padding: 0px;
+	box-sizing: border-box;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scrollbar-width: none;
+	cursor: default;
+	user-select: none;
+	-webkit-user-select: none;
+}
+.jstab_minui div.jstab_nav::-webkit-scrollbar { display: none; }
+/* na janela o cabecalho de 36px ja da o respiro do topo */
+div.wide_minui .jstab_minui:not(.minui_light):not(.minui_dark) div.jstab_nav { top: 0px; height: 33px; left: 14px; right: 14px; }
+
+/* aba individual */
+.jstab_minui .jstab_tab {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 6px;
+	box-sizing: border-box;
+	height: 24px;
+	margin: 0px 0px 5px 0px;
+	padding: 0px 8px;
+	border: 1px solid transparent;
+	border-radius: 7px;
+	background: transparent;
+	color: var(--mui-muted);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 22px;
+	white-space: nowrap;
+	cursor: default;
+	transition: background-color 0.14s ease, color 0.14s ease;
+}
+/* aba normal, e especial com o mouse sobre ela: vai ate a linha de contorno do poco,
+   sem cobri-la, para o fundo do mouse over ficar conectado ao conteudo */
+.jstab_minui .jstab_tab.jstab_normal, .jstab_minui .jstab_tab.jstab_special_normal:hover {
+	height: 28px;
+	margin-bottom: 1px;
+	padding-bottom: 5px;
+	border-bottom: none;
+	border-radius: 9px 9px 0px 0px;
+}
+.jstab_minui .jstab_tab.jstab_normal:hover {
+	background: var(--mui-action);
+	color: var(--mui-text);
+}
+.jstab_minui .jstab_tab.jstab_normal:active { background: var(--mui-action-strong); }
+
+/* aba especial: chama a atencao do usuario */
+.jstab_minui .jstab_tab.jstab_special_normal {
+	border-color: var(--mui-well-focus);
+	color: var(--mui-text);
+}
+.jstab_minui .jstab_tab.jstab_special_normal:hover { background: var(--mui-action); }
+
+/* aba ativada: fundida ao poco (sem borda inferior, mesmo fundo do conteudo) */
+.jstab_minui .jstab_tab.jstab_active, .jstab_minui .jstab_tab.jstab_special_active {
+	height: 29px;
+	margin-bottom: 0px;
+	padding-bottom: 6px;
+	border-color: var(--mui-well-line);
+	border-bottom: none;
+	border-radius: 9px 9px 0px 0px;
+	background: var(--jstab-fill);
+	color: var(--mui-text);
+	transition: none;
+}
+/* especial ativada: tambem fundida, com um traco reto de destaque na base */
+.jstab_minui .jstab_tab.jstab_special_active { box-shadow: inset 0 -2px 0 0 var(--mui-send); }
+
+/* icone e label dentro da aba */
+.jstab_minui .jstab_tab span.jstab_icon {
+	display: block;
+	flex: 0 0 auto;
+	width: 16px;
+	height: 16px;
+	background-repeat: no-repeat;
+	background-position: center center;
+}
+/* icone vetorial em mascara: assume a cor do texto da aba */
+.jstab_minui .jstab_tab span.jstab_icon.ic-mask { width: 14px; height: 14px; }
+.jstab_minui .jstab_tab span.jstab_label { color: inherit; }
+
+/* botao de fechar: glifo em CSS no lugar das imagens */
+.jstab_minui .jstab_tab .jstab_close {
+	position: relative;
+	float: none;
+	flex: 0 0 auto;
+	right: auto;
+	width: 16px;
+	height: 16px;
+	margin: 0px -4px 0px 0px;
+	border-radius: 5px;
+	background: transparent none;
+	color: inherit;
+	opacity: 0.6;
+}
+.jstab_minui .jstab_tab .jstab_close:hover {
+	background: rgba(239, 68, 68, 0.14);
+	color: #ef4444;
+	opacity: 1;
+}
+.jstab_minui .jstab_tab .jstab_close:active { transform: scale(0.92); }
+.jstab_minui .jstab_tab .jstab_close::before, .jstab_minui .jstab_tab .jstab_close::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 9px;
+	height: 1.5px;
+	margin: -0.75px 0 0 -4.5px;
+	border-radius: 1px;
+	background: currentColor;
+	transform: rotate(45deg);
+}
+.jstab_minui .jstab_tab .jstab_close::after { transform: rotate(-45deg); }
+
+/* poco onde ficam os conteudos */
+.jstab_minui .jstab_inside {
+	position: absolute;
+	top: 40px;
+	bottom: 10px;
+	left: 10px;
+	right: 10px;
+	box-sizing: border-box;
+	overflow: hidden;
+	border-radius: 14px;
+	background: var(--jstab-fill);
+	box-shadow: inset 0 0 0 1px var(--mui-well-line);
+	color: var(--mui-body);
+}
+div.wide_minui .jstab_minui:not(.minui_light):not(.minui_dark) .jstab_inside { top: 32px; bottom: 0px; left: 0px; right: 0px; }
+
+/* swhite/sblack ja tem poco proprio: abas com margem e conteudo na cor do painel */
+div.wide_style_swhite .jstab_minui:not(.minui_light):not(.minui_dark),
+div.wide_style_sblack .jstab_minui:not(.minui_light):not(.minui_dark) { --jstab-fill: var(--mui-panel); }
+div.wide_style_swhite .jstab_minui:not(.minui_light):not(.minui_dark) div.jstab_nav,
+div.wide_style_sblack .jstab_minui:not(.minui_light):not(.minui_dark) div.jstab_nav { top: 6px; height: 35px; left: 16px; right: 16px; }
+div.wide_style_swhite .jstab_minui:not(.minui_light):not(.minui_dark) .jstab_inside,
+div.wide_style_sblack .jstab_minui:not(.minui_light):not(.minui_dark) .jstab_inside {
+	top: 40px;
+	bottom: 8px;
+	left: 8px;
+	right: 8px;
+	border-radius: 8px;
+}
+
+/* conteudo selecionado */
+.jstab_minui .jstab_container_normal {
+	position: absolute;
+	top: 10px;
+	bottom: 10px;
+	left: 12px;
+	right: 12px;
+	border: none;
+	background-color: transparent;
+	color: var(--mui-body);
+	font-size: 12px;
+	line-height: 1.5;
+}
