@@ -295,6 +295,43 @@ php -S localhost:8000 -t wwwroot/webkit</pre>
 			</div>
 		</section>
 
+<?php
+		// so no container docker/webkit-bundle, que publica o SDK compilado
+		$downloads = samples_downloads(server('DOCUMENT_ROOT'));
+		if(count($downloads)){
+			$columns = array('js_min' => '.min.js', 'js' => '.js', 'css_min' => '.min.css', 'css' => '.css');
+?>
+		<section class="about" id="downloads">
+			<div>
+				<h2>Baixar</h2>
+				<p>O pacote traz a pasta <code>web/</code> completa: SDK compilado, versão minificada, ícones, imagens, fontes e licenças.</p>
+				<p class="hero-links"><a class="hero-main" href="/download/sdk.zip" download><span data-icon="lu:download"></span>sdk.zip (<?php echo samples_size($downloads['zip']); ?>)</a><a href="/download/sdk.zip.sha256" download>SHA-256</a></p>
+				<p>Os arquivos avulsos servem para usar só a base e alguns componentes: carregue o <code>sdk-core</code> antes de cada <code>widget</code>. Ícones e fontes continuam vindo de <code>/web/assets/</code>.</p>
+			</div>
+			<div class="about-files">
+				<table>
+					<thead><tr><th>Arquivo</th><th>JS minificado</th><th>JS</th><th>CSS minificado</th><th>CSS</th></tr></thead>
+					<tbody>
+<?php
+			foreach($downloads['files'] as $name => $sizes){
+				echo '<tr><th>'.esc($name).'</th>';
+				foreach($columns as $key => $suffix){
+					echo '<td>';
+					if(isset($sizes[$key])){
+						$file = $name.$suffix;
+						echo '<a href="/web/'.substr($key, 0, strcspn($key, '_')).'/'.esc($file).'" title="'.esc($file).'" download>'.samples_size($sizes[$key]).'</a>';
+					}
+					echo '</td>';
+				}
+				echo "</tr>\n";
+			}
+?>
+					</tbody>
+				</table>
+			</div>
+		</section>
+<?php } ?>
+
 		<div id="componentes"></div>
 <?php
 		foreach(samples_group_labels() as $gid => $glabel){

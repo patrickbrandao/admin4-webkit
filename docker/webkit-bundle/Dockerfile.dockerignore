@@ -1,0 +1,22 @@
+# Contexto do build: so entra o que a imagem precisa. O .env, o .git e o tmp/
+# ficam de fora por construcao.
+*
+!LICENSE
+!CREDITS.md
+!make.sh
+!core/webkit
+!wwwroot/webkit
+!docker/webkit-bundle/rootfs
+
+**/.DS_Store
+wwwroot/webkit/old-index.php
+
+# Assets sem permissao de redistribuicao: manter igual ao .gitignore
+# (specs/003-assets-de-terceiros.md). O Dockerfile aborta se algum passar.
+wwwroot/webkit/web/assets/sounds
+wwwroot/webkit/web/assets/emoji
+wwwroot/webkit/web/assets/neticons/cisco-*
+wwwroot/webkit/web/assets/neticons/flat-cisco-*
+wwwroot/webkit/web/assets/neticons/x3d-*
+wwwroot/webkit/web/assets/smallicons/flat-cisco-*
+wwwroot/webkit/web/assets/smallicons/bank-[0-9]*

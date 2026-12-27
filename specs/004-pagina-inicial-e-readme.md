@@ -8,6 +8,7 @@ um, mude o outro.**
 | O que é e para que serve | topo e "O que é" | abertura |
 | Exemplo mínimo com `wide()` | bloco com o botão Executar | primeiro bloco de código |
 | Como ver e como usar | "Como começar" | "Ver a demonstração" e "Usar no seu projeto" |
+| Baixar | seção "Baixar", só no container ([005](005-container-webkit-bundle.md)) | tabela de pacotes da release |
 | Componentes | cartões gerados pelo catálogo | tabela escrita à mão |
 | Licença e créditos | última seção | última seção |
 

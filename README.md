@@ -33,7 +33,14 @@ cd admin4-webkit
 php -S localhost:8000 -t wwwroot/webkit
 ```
 
-Abra <http://localhost:8000>. O ambiente completo, com nginx e PHP-FPM, está em
+Abra <http://localhost:8000>. Com Docker, a mesma página vem pronta, com o SDK compilado e minificado
+e os arquivos para baixar, em <http://localhost:8090>:
+
+```bash
+docker run -d --name admin4-webkit-bundle -p 8090:80 tmsoftbrasil/admin4-webkit-bundle
+```
+
+O ambiente completo de desenvolvimento, com nginx e PHP-FPM, está em
 [DEV-ENV.md](DEV-ENV.md).
 
 ## Componentes
@@ -78,6 +85,7 @@ Cada pacote tem um `.sha256` ao lado. Para compilar você mesmo, rode o `./make.
 | `wwwroot/webkit/web/assets/` | ícones, imagens, fontes e licenças de terceiros |
 | `wwwroot/webkit/web/samples/` | exemplos da demonstração |
 | `core/webkit/`, `share/webkit/` | ferramentas de build e instalação no Admin4 |
+| `docker/webkit-bundle/` | [container](docker/webkit-bundle/README.md) com a demonstração e os downloads |
 | `specs/` | especificações, a partir de [specs/INDEX.md](specs/INDEX.md) |
 
 As convenções de código estão em [AGENTS.md](AGENTS.md). Toda alteração é publicada na `main` e vira

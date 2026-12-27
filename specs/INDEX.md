@@ -17,6 +17,7 @@ termina com a release no ar. Detalhes e exceções em [001](001-publicacao-e-rel
 | [002](002-licenca-e-creditos.md) | Licença e créditos | acrescentar código, desenho ou fonte de terceiros |
 | [003](003-assets-de-terceiros.md) | Assets de terceiros e fontes | incluir ou remover ícones, imagens, sons e fontes |
 | [004](004-pagina-inicial-e-readme.md) | Página inicial e README | mudar a apresentação do projeto ou a lista de componentes |
+| [005](005-container-webkit-bundle.md) | Container webkit-bundle | mexer em `docker/` ou publicar a imagem no Docker Hub |
 
 ## Como acrescentar uma especificação
 

@@ -1,0 +1,123 @@
+#========================================================================
+#
+# Container admin4-webkit-bundle = Alpine + nginx + php-fpm + webkit
+#
+# Pagina web do admin4-webkit: demonstracao com todos os exemplos, SDK
+# compilado e minificado, pacote zip e arquivos avulsos para download.
+#
+# - Contexto..: raiz do projeto admin4-webkit (use o ./build.sh)
+# - Porta.....: 80 (HTTP)
+# - Volumes...: nenhum, o container nao guarda dados
+# - runfs em..: /run e /tmp
+# - Logs em...: stdout e stderr
+#
+#========================================================================
+
+
+#------------------------------------------------------ stage: compiler
+
+    # O resultado nao depende de arquitetura: compila sempre na nativa
+    FROM        --platform=$BUILDPLATFORM alpine:3.25 AS compiler
+    ARG         SDK_VERSION=""
+
+    # coreutils, findutils e tar: o make.sh usa opcoes que o busybox nao tem
+    RUN         apk add --no-cache \
+                    coreutils findutils tar gzip zstd zip \
+                    php85 php85-mbstring esbuild && \
+                ln -sf /usr/bin/php85 /usr/local/bin/php
+
+    WORKDIR     /allprojects/admin4-webkit
+    COPY        . .
+
+    # Compilar com o mesmo make.sh das releases
+    RUN         SDK_VERSION="$SDK_VERSION" sh ./make.sh
+
+    # Minificar. Sem --format/--bundle o esbuild preserva os nomes globais,
+    # que sao a API publica do SDK. O aviso de autoria volta pelo --banner.
+    RUN         ( \
+                    cd /run/sdk-web/web || exit 31; \
+                    NOTE="/*! admin4-webkit $SDK_VERSION | MIT | Patrick Brandao, TMSoft | terceiros: CREDITS.md */"; \
+                    for src in js/*.js css/*.css; do \
+                        ext="${src##*.}"; \
+                        [ "$src" = "css/sdk-icons-legacy.css" ] && continue; \
+                        esbuild "$src" --minify --charset=utf8 --log-level=error \
+                            --legal-comments=none \
+                            --target=chrome80,firefox78,safari13.1 \
+                            "--banner:$ext=$NOTE" \
+                            --outfile="${src%.*}.min.$ext" || exit 32; \
+                    done; \
+                )
+
+    # Montar a arvore da imagem final: /admin/core/webkit e /admin/wwwroot/webkit
+    RUN         ( \
+                    SRC=/allprojects/admin4-webkit; \
+                    WWW=/bundle/admin/wwwroot/webkit; \
+                    mkdir -p "$WWW/download" /bundle/admin/core/webkit || exit 41; \
+                    \
+                    echo "# Pacote zip e checksum"; \
+                    cd /run/sdk-web || exit 42; \
+                    zip -q -9 -r "$WWW/download/sdk.zip" web || exit 43; \
+                    cd "$WWW/download" && sha256sum sdk.zip > sdk.zip.sha256 || exit 44; \
+                    \
+                    echo "# SDK compilado, pagina e exemplos"; \
+                    cp -a /run/sdk-web/web "$WWW/web" || exit 45; \
+                    cp -a $SRC/wwwroot/webkit/web/samples "$WWW/web/samples" || exit 46; \
+                    cp $SRC/wwwroot/webkit/index.php "$WWW/index.php" || exit 47; \
+                    for lib in http phpb ujson sdk utils; do \
+                        cp $SRC/core/webkit/$lib.php /bundle/admin/core/webkit/ || exit 48; \
+                    done; \
+                    \
+                    echo "# Configuracao dos servicos"; \
+                    cp -a $SRC/docker/webkit-bundle/rootfs/. /bundle/ || exit 49; \
+                    \
+                    echo "# Permissoes"; \
+                    chown -R root:root /bundle; \
+                    find /bundle -type d -exec chmod 0755 {} +; \
+                    find /bundle -type f -exec chmod 0644 {} +; \
+                    chmod 0755 /bundle/opt/docker-boot.sh; \
+                )
+
+    # A imagem e' publica: abortar se entrou algo retido por licenca
+    # (specs/003-assets-de-terceiros.md) ou arquivo privado do projeto
+    RUN         ( \
+                    find /bundle | grep -E 'assets/(sounds|emoji)(/|$)|cisco-|/x3d-|/bank-[0-9]|/\.(env|git|DS_Store)' && { \
+                        echo "Fatal, arquivo que nao pode ser distribuido"; \
+                        exit 51; \
+                    }; \
+                    true; \
+                )
+
+
+#------------------------------------------------------ imagem final
+
+    FROM        alpine:3.25
+    ARG         SDK_VERSION=""
+
+    ENV         TZ=America/Sao_Paulo \
+                TRUSTED_PROXIES=""
+
+    # php-mbstring e' usado pelos exemplos (busca sem diferenciar acentuadas)
+    RUN         apk add --no-cache nginx php85-fpm php85-mbstring && \
+                ln -sf /usr/sbin/php-fpm85 /usr/sbin/php-fpm && \
+                rm -rf /etc/nginx/http.d /var/www/localhost
+
+    COPY        --from=compiler /bundle/ /
+
+    # Labels
+    LABEL       org.opencontainers.image.title="admin4-webkit-bundle"
+    LABEL       org.opencontainers.image.description="admin4-webkit: demonstracao, SDK compilado e downloads"
+    LABEL       org.opencontainers.image.authors="Patrick Brandao"
+    LABEL       org.opencontainers.image.url="https://github.com/patrickbrandao/admin4-webkit"
+    LABEL       org.opencontainers.image.source="https://github.com/patrickbrandao/admin4-webkit"
+    LABEL       org.opencontainers.image.version="$SDK_VERSION"
+    LABEL       org.opencontainers.image.vendor="TMSoft"
+    LABEL       org.opencontainers.image.licenses="MIT"
+
+    EXPOSE      80/tcp
+    STOPSIGNAL  SIGTERM
+
+    # /healthz passa pelo nginx e chega ao php-fpm
+    HEALTHCHECK --interval=30s --timeout=5s --start-period=5s \
+                CMD wget -q -O /dev/null http://127.0.0.1/healthz || exit 1
+
+    ENTRYPOINT  ["/opt/docker-boot.sh"]

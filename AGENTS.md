@@ -26,6 +26,7 @@ O produto final é o pacote `admin4-webkit.zst`, que instala os arquivos em
 | `share/webkit/` | `/admin/share/webkit/`     | Scripts de infra: `install.sh`, `docker-*.sh`, `vital-*.dat`, `webinc.dat` |
 | `wwwroot/`      | `/admin/wwwroot/`          | Conteúdo publicado via HTTP                                      |
 | `dev/`          | (não vai para produção)    | Configuração do ambiente local de desenvolvimento                |
+| `docker/`       | (não vai para produção)    | Imagem pública `webkit-bundle`: demo, SDK minificado e downloads (`specs/005-container-webkit-bundle.md`) |
 | `specs/`        | (não vai para produção)    | Especificações, a partir de `specs/INDEX.md`                      |
 
 Atenção ao "duplo destino": o **código-fonte** do SDK mora em `wwwroot/webkit/web/`, mas o

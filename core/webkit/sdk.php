@@ -23,6 +23,19 @@
 		$js = array();
 		$all_js = array();  // todos os JS
 
+		// SDK ja compilado e minificado (container docker/webkit-bundle): nao ha fontes
+		// em core/ e widgets/, a pagina usa os mesmos arquivos oferecidos para download
+		if(is_file($ROOTDIR.'/js/sdk.min.js') && is_file($ROOTDIR.'/css/sdk.min.css')){
+			$SDK['legacy_css'] = array('css/sdk-icons-legacy.css');
+			$SDK['css'] = array('css/sdk.min.css');
+			$SDK['js'] = array('js/sdk.min.js');
+			$SDK['widgets_list'] = array();
+			$SDK['widgets_data'] = array();
+			$SDK['all_css'] = array('css/sdk.min.css', 'css/sdk-icons-legacy.css');
+			$SDK['all_js']  = $SDK['js'];
+			return;
+		}
+
 		// Carregar CORE
 		// - CSS
 		$list = _dir_files($ROOTDIR.'/core/css', '.css');

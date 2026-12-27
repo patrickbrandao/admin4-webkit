@@ -1,0 +1,71 @@
+#!/bin/sh
+
+# Subir a imagem local em http://localhost:8090 e conferir todas as paginas
+#
+#   ./test.sh             testa e deixa o container rodando
+#   PORT=9000 ./test.sh   outra porta
+
+    NAME="admin4-webkit-bundle-test";
+    IMAGE="${IMAGE:-admin4-webkit-bundle:latest}";
+    PORT="${PORT:-8090}";
+    URL="http://127.0.0.1:$PORT";
+    ERRORS=0;
+    _fail(){ echo "FALHA: $1"; ERRORS=$(($ERRORS+1)); };
+    _code(){ curl -s -o /dev/null -w '%{http_code}' "$URL$1"; };
+
+    cd "$(dirname "$0")" || exit 9;
+
+# Mesmas restricoes do run.sh
+    docker rm -f $NAME >/dev/null 2>&1;
+    docker run -d --name=$NAME -h $NAME.intranet.br \
+        --memory=256m --memory-swap=256m \
+        --read-only \
+        --tmpfs /run:rw,noexec,nosuid,size=16m \
+        --tmpfs /tmp:rw,noexec,nosuid,size=64m \
+        -p 127.0.0.1:$PORT:80/tcp \
+        $IMAGE || exit 11;
+
+    for i in 1 2 3 4 5 6 7 8 9 10; do [ "$(_code /healthz)" = "200" ] && break; sleep 1; done;
+    [ "$(_code /healthz)" = "200" ] || { docker logs $NAME; echo "FALHA: /healthz nao respondeu"; exit 12; };
+
+# Arquivos para download
+    for f in /download/sdk.zip /download/sdk.zip.sha256 /web/LICENSE /web/CREDITS.md \
+             /web/js/sdk.js /web/js/sdk.min.js /web/js/sdk-core.min.js /web/js/widget-wide.min.js \
+             /web/css/sdk.css /web/css/sdk.min.css /web/css/sdk-icons-legacy.css; do
+        [ "$(_code $f)" = "200" ] || _fail "$f";
+    done;
+    [ "$(_code /web/nao-existe.js)" = "404" ] || _fail "arquivo ausente deveria dar 404";
+
+# Todas as paginas, 8 por vez: a inicial, os indices, os exemplos, o codigo de cada
+# um e os dados remotos que eles usam
+    list_pages(){
+        cd ../../wwwroot/webkit/web/samples || exit 1;
+        echo "/";
+        echo "/?embed=1&page=home";
+        for d in [a-z]*/; do
+            w="${d%/}";
+            echo "/?embed=1&page=$w";
+            for f in "$w"/[0-9][0-9]-*.php; do
+                [ -f "$f" ] || continue;
+                echo "/?embed=1&page=$w&ex=$(basename "$f" .php)";
+                echo "/?part=code&page=$w&ex=$(basename "$f" .php)";
+            done;
+        done;
+        for f in */json-*.php */jrpc-*.php; do echo "/web/samples/$f"; done;
+    };
+    RESULT="$( ( list_pages ) | xargs -P 8 -I '{}' curl -s -o /dev/null -w '%{http_code} %{url_effective}\n' "$URL{}")";
+    echo "# $(echo "$RESULT" | wc -l | tr -d ' ') paginas conferidas";
+    BAD="$(echo "$RESULT" | grep -v '^200 ')";
+    [ "x$BAD" = "x" ] || _fail "paginas com erro:
+$BAD";
+
+# Avisos e erros do PHP e do nginx saem no log do container
+    docker logs $NAME 2>&1 | grep -iE 'PHP (warning|notice|fatal|deprecated|parse)|\[(error|crit|alert|emerg)\]' | sort | uniq -c;
+    docker logs $NAME 2>&1 | grep -qE 'PHP (Warning|Fatal|Parse|Deprecated)' && _fail "avisos do PHP no log";
+
+    echo;
+    [ "$ERRORS" = "0" ] || { echo "# $ERRORS falha(s)"; exit 1; };
+    echo "# Tudo certo. Abra http://localhost:$PORT";
+    echo "# Para remover: ./destroy.sh";
+
+exit 0;

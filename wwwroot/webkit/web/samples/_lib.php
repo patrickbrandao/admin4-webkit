@@ -121,6 +121,36 @@
 		return $ret;
 	}
 
+	// arquivos do SDK compilado que esta instalacao oferece para baixar. So existem no
+	// container docker/webkit-bundle; no desenvolvimento devolve um array vazio.
+	//   zip: pacote completo; files: nome => tamanhos de cada versao (js, js_min, css, css_min)
+	function samples_downloads($docroot){
+		$zip = $docroot.'/download/sdk.zip';
+		if(!is_file($zip)) return array();
+		$ret = array('zip' => filesize($zip), 'files' => array());
+		foreach(array('js', 'css') as $ext){
+			foreach((array)glob($docroot.'/web/'.$ext.'/*.'.$ext) as $f){
+				$name = basename($f, '.'.$ext);
+				$key = $ext;
+				if(substr($name, -4)=='.min'){ $name = substr($name, 0, -4); $key .= '_min'; }
+				$ret['files'][$name][$key] = filesize($f);
+			}
+		}
+		// o SDK completo primeiro, depois as partes
+		uksort($ret['files'], function($a, $b){
+			$pa = strpos($a, 'widget-')===0 ? 1 : 0;
+			$pb = strpos($b, 'widget-')===0 ? 1 : 0;
+			return $pa!=$pb ? $pa - $pb : strcmp($a, $b);
+		});
+		return $ret;
+	}
+
+	// tamanho de arquivo para leitura
+	function samples_size($bytes){
+		if($bytes >= 1048576) return number_format($bytes/1048576, 1, ',', '.').' MB';
+		return max(1, round($bytes/1024)).' KB';
+	}
+
 	// URL de um componente ou exemplo
 	// (o old-index.php define SAMPLES_INDEX antes de incluir este arquivo)
 	if(!defined('SAMPLES_INDEX')) define('SAMPLES_INDEX', '/');
