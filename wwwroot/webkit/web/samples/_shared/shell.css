@@ -244,6 +244,14 @@ html, body.sdk-body {
 	line-height: 19px;
 }
 
+/* faixa do codigo alterado pelo visitante */
+.sdk-run { flex: none; display: flex; align-items: center; gap: 6px; min-height: 36px; box-sizing: border-box; padding: 4px 12px 4px 20px; border-bottom: 1px solid #c9dbf5; background: var(--sdk-accent-soft); color: #174a8b; font-size: 13px; line-height: 18px; }
+.sdk-run span { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.sdk-run button { flex: none; height: 28px; margin: 0; padding: 0 10px; border: 0; border-radius: 6px; background: none; color: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.sdk-run button:hover { background: rgba(26, 95, 180, 0.12); }
+.sdk-run.is-error { border-bottom-color: #f5c6c0; background: #fdecea; color: #912018; }
+.sdk-run.is-error button:hover { background: rgba(180, 35, 24, 0.1); }
+
 /* carregando: linha fina sob o cabecalho */
 .sdk-head::after { content: ""; position: absolute; bottom: -1px; left: 0; width: 30%; height: 2px; background: var(--sdk-accent); opacity: 0; }
 .is-loading .sdk-head::after { opacity: 1; animation: sdk_loading 1s ease-in-out infinite; animation-delay: 0.2s; animation-fill-mode: backwards; }
@@ -256,14 +264,51 @@ html, body.sdk-body {
 .sdk-frame { display: block; width: 100%; height: 100%; border: 0; }
 /* o painel de codigo cobre o iframe: o exemplo continua vivo, com o mesmo tamanho */
 .sdk-code { position: absolute; inset: 0; overflow: auto; padding: 16px 20px 32px 20px; box-sizing: border-box; background: var(--sdk-page); }
-.sdk-code .code-file { margin: 0 0 12px 0; color: var(--sdk-muted); font: 12px/18px var(--sdk-mono); }
+.sdk-code .code-file { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; margin: 0 0 12px 0; color: var(--sdk-muted); font: 12px/18px var(--sdk-mono); }
+.sdk-code .code-help { font-family: var(--sdk-font); }
+.sdk-code .code-help kbd { padding: 0 4px; border: 1px solid #d0d5dd; border-radius: 4px; background: #fff; font: 11px/15px var(--sdk-font); }
 .sdk-code .code-section { margin: 0 0 16px 0; border-radius: 10px; overflow: hidden; background: #161b26; }
-.sdk-code .code-head { display: flex; align-items: center; justify-content: space-between; height: 38px; padding: 0 8px 0 16px; border-bottom: 1px solid #272f3f; }
+.sdk-code .code-section:focus-within { box-shadow: 0 0 0 2px var(--sdk-accent); }
+.sdk-code .code-head { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 8px 0 16px; border-bottom: 1px solid #272f3f; }
 .sdk-code .code-head h2 { margin: 0; color: #cbd5e1; font: 600 13px/20px var(--sdk-font); }
-.sdk-code .code-copy { height: 26px; margin: 0; padding: 0 10px; border: 0; border-radius: 6px; background: none; color: #a3b0c5; font-size: 12px; cursor: pointer; }
-.sdk-code .code-copy:hover { background: #272f3f; color: #fff; }
-.sdk-code pre[class*=language-], .sdk-code pre { margin: 0; padding: 14px 16px 18px 16px; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: auto; }
-.sdk-code pre code[class*=language-] { font: 12.5px/1.6 var(--sdk-mono); text-shadow: none; }
+.sdk-code .code-tools { display: flex; align-items: center; gap: 4px; }
+.sdk-code .code-button { display: flex; align-items: center; gap: 6px; height: 28px; margin: 0; padding: 0 10px; border: 0; border-radius: 6px; background: none; color: #a3b0c5; font-size: 12px; cursor: pointer; }
+.sdk-code .code-button .sdk-icon { width: 14px; height: 14px; }
+.sdk-code .code-button:hover { background: #272f3f; color: #fff; }
+.sdk-code .code-run { margin-left: 4px; background: var(--sdk-accent); color: #fff; font-weight: 600; }
+.sdk-code .code-run:hover { background: #2a72cc; }
+.sdk-shell .code-button:focus-visible { outline-color: #8ab4f0; }
+
+/* editor: o <pre> pintado da o tamanho e o <textarea> transparente cobre a mesma area.
+   Os dois precisam da mesma fonte, recuo e largura de tabulacao para o cursor casar com o texto */
+.sdk-code .code-editor { display: flex; overflow: auto; color-scheme: dark; }
+.sdk-code .code-lines { position: sticky; left: 0; z-index: 1; flex: none; box-sizing: border-box; min-width: 44px; padding: 14px 10px 18px 12px; background: #161b26; color: #66728a; font: 12.5px/20px var(--sdk-mono); text-align: right; user-select: none; -webkit-user-select: none; }
+.sdk-code .code-lines span { display: block; }
+.sdk-code .code-lines .is-error { margin: 0 -6px; padding: 0 6px; border-radius: 4px; background: #b42318; color: #fff; }
+.sdk-code .code-area { display: grid; flex: 1 0 auto; }
+.sdk-code .code-area pre, .sdk-code .code-area textarea {
+	grid-area: 1 / 1;
+	box-sizing: border-box;
+	min-width: 100%;
+	margin: 0;
+	padding: 14px 24px 18px 6px;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	font: 12.5px/20px var(--sdk-mono);
+	letter-spacing: normal;
+	text-align: left;
+	white-space: pre;
+	-moz-tab-size: 4;
+	tab-size: 4;
+}
+.sdk-code .code-area pre { overflow: visible; color: #f8f8f2; pointer-events: none; }
+.sdk-code .code-area pre code { padding: 0; background: none; font: inherit; line-height: inherit; text-shadow: none; white-space: inherit; }
+.sdk-code .code-area pre .token { font-weight: inherit; font-style: inherit; }
+.sdk-code .code-area textarea { display: block; width: 100%; height: 100%; overflow: hidden; outline: none; resize: none; color: transparent; caret-color: #fff; }
+.sdk-code .code-area textarea::selection { background: rgba(110, 160, 235, 0.35); color: transparent; }
+.sdk-code .code-area textarea::placeholder { color: #66728a; opacity: 1; }
 .sdk-code .code-wait { color: var(--sdk-muted); font-size: 13px; }
 
 
@@ -302,7 +347,11 @@ body.sdk-resizing .sdk-frame, body.sdk-dragging .sdk-frame { pointer-events: non
 	body.sdk-menu-open .sdk-backdrop { display: block; position: fixed; z-index: 2147483500; inset: 0; background: rgba(16, 24, 40, 0.45); }
 }
 @media (max-width: 560px) {
-	#sdk_alone, #sdk_prev, #sdk_next, .sdk-tabs .sdk-icon { display: none; }
+	#sdk_alone, #sdk_prev, #sdk_next, .sdk-tabs .sdk-icon, .sdk-code .code-help { display: none; }
+	/* so o icone: o title continua dizendo o que o botao faz */
+	.sdk-code .code-reset .code-label { display: none; }
+	.sdk-run { flex-wrap: wrap; justify-content: flex-end; }
+	.sdk-run span { flex-basis: 100%; padding-top: 4px; }
 	.sdk-description { display: -webkit-box; padding-bottom: 0; border-bottom: 0; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 }
 @media (prefers-reduced-motion: reduce) {

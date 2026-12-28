@@ -198,6 +198,42 @@
 			.'<pre><code class="language-'.$lang.'">'.$code.'</code></pre></section>';
 	}
 
+	// saida de um exemplo como o navegador a recebe, com o PHP dele ja executado
+	function samples_render($filepath){
+		ob_start();
+		require($filepath);
+		return ob_get_clean();
+	}
+
+	// trecho entre dois marcadores ('' se algum faltar)
+	function samples_cut($text, $mark_start, $mark_end){
+		$start = strpos($text, $mark_start);
+		if($start===false) return '';
+		$start += strlen($mark_start);
+		$end = strpos($text, $mark_end, $start);
+		return $end===false ? '' : substr($text, $start, $end - $start);
+	}
+
+	// editor de codigo da guia Codigo. $part identifica o trecho para o shell.js (js ou html),
+	// que pinta o <pre> com Prism sob o texto transparente do <textarea>
+	function samples_code_editor($part, $title, $lang, $code){
+		$button = function($class, $icon, $label, $attrs=''){
+			return '<button type="button" class="code-button '.$class.'"'.$attrs.'><span class="sdk-icon" data-icon="'.$icon.'"></span><span class="code-label">'.$label.'</span></button>';
+		};
+		return '<section class="code-section" data-part="'.$part.'" data-lang="'.$lang.'">'
+			.'<header class="code-head"><h2>'.$title.'</h2><div class="code-tools">'
+			.$button('code-reset', 'undo-2', 'Restaurar', ' title="Desfazer as alterações deste editor" hidden')
+			.$button('code-copy', 'copy', 'Copiar')
+			.$button('code-run', 'play', 'Rodar', ' title="Rodar o exemplo com o código dos editores (Ctrl+Enter)"')
+			.'</div></header>'
+			.'<div class="code-editor"><div class="code-lines" aria-hidden="true"></div><div class="code-area">'
+			.'<pre aria-hidden="true"><code class="language-'.$lang.'"></code></pre>'
+			.'<textarea wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Código '.$title.'"'
+			.' placeholder="Este exemplo não usa '.$title.' próprio.">'
+			.htmlspecialchars(samples_code_trim($code), ENT_QUOTES, 'UTF-8').'</textarea>'
+			.'</div></div></section>';
+	}
+
 	// remover linhas vazias das pontas e a indentacao comum a todas as linhas
 	function samples_code_trim($code){
 		$lines = explode("\n", str_replace("\r", '', $code));

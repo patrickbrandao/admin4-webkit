@@ -5,7 +5,9 @@
 	//   /?page=<componente>&ex=<exemplo>     moldura: menu, cabecalho com as guias e iframe
 	//   ...&view=code                        moldura com a guia Codigo aberta
 	//   ...&embed=1                          conteudo do iframe: so o exemplo, sem cabecalho
-	//   ...&part=code                        blocos de codigo do exemplo (guia Codigo)
+	//   ...&embed=1&run=1                    idem, com o codigo que o visitante alterou na guia Codigo.
+	//                                        Ele nunca passa pelo servidor: page.js pede a moldura
+	//   ...&part=code                        editores com o codigo do exemplo (guia Codigo)
 	//
 	// A moldura fica em _shared/shell.{css,js}; as paginas do iframe em _shared/page.{css,js}.
 
@@ -31,6 +33,7 @@
 	$page  = request_eregi('page', '[^a-z0-9]');
 	$ex    = request_eregi('ex', '[^a-z0-9_-]');
 	$embed = (request_eregi('embed', '[^0-9]') === '1');
+	$run   = (request_eregi('run', '[^0-9]') === '1');
 	$part  = request_eregi('part', '[^a-z]');
 	$view  = request_eregi('view', '[^a-z]');
 	if($page=='') $page = 'home';
@@ -111,9 +114,13 @@
 	// =========================================================================
 	if($part=='code'){
 		if($mode!='example') exit;
-		echo '<p class="code-file">web/samples/'.esc($page.'/'.$ex).'.php</p>';
-		echo samples_code_block('JavaScript', 'javascript', cut_code($example['file'], '//@script-start', '//@script-end'));
-		echo samples_code_block('HTML', 'html', cut_code($example['file'], '<!-- //@html-start -->', '<!-- //@html-end -->'));
+		// o PHP de alguns exemplos gera parte do codigo: o editor recebe o resultado, que e' o
+		// que o navegador consegue rodar
+		$output = samples_render($example['file']);
+		echo '<p class="code-file"><span>web/samples/'.esc($page.'/'.$ex).'.php</span>';
+		echo '<span class="code-help"><kbd>Ctrl</kbd> <kbd>Enter</kbd> roda. <kbd>Esc</kbd> e <kbd>Tab</kbd> saem do editor.</span></p>';
+		echo samples_code_editor('js', 'JavaScript', 'javascript', samples_cut($output, '//@script-start', '//@script-end'));
+		echo samples_code_editor('html', 'HTML', 'html', samples_cut($output, '<!-- //@html-start -->', '<!-- //@html-end -->'));
 		exit;
 	}
 
@@ -187,6 +194,11 @@
 				</div>
 			</header>
 			<p class="sdk-description" id="sdk_description"<?php if(!$example) echo ' hidden'; ?>><?php if($example) echo esc($example['description']); ?></p>
+			<div class="sdk-run" id="sdk_run" role="status" hidden>
+				<span id="sdk_run_text"></span>
+				<button type="button" id="sdk_run_edit">Editar</button>
+				<button type="button" id="sdk_run_reset">Voltar ao original</button>
+			</div>
 			<div class="sdk-stage">
 				<iframe id="sdk_frame" name="sdk_frame" class="sdk-frame" title="Exemplo"></iframe>
 				<div class="sdk-code" id="sdk_code" role="tabpanel" aria-labelledby="sdk_tab_code" hidden></div>
@@ -223,7 +235,8 @@
 		echo '<div class="demo-stage demo-'.($example['layout']=='full' ? 'full' : 'page').'"';
 		if($example['stage']) echo ' style="min-height: '.$example['stage'].'px;"';
 		echo '>', "\n";
-		require($example['file']);
+		if($run) echo '<script>page_run_write('.script_json(samples_render($example['file'])).');</script>';
+		else require($example['file']);
 		echo "\n</div>\n";
 	}
 
@@ -252,7 +265,7 @@
 		<section class="hero">
 			<div>
 				<h1>Interfaces web completas em JavaScript e CSS puros</h1>
-				<p>Um SDK livre com janelas, tabelas, árvores, gráficos, menus e formulários prontos para sistemas administrativos. São <?php echo $components; ?> componentes e <?php echo $total; ?> exemplos funcionando, cada um com o código ao lado.</p>
+				<p>Um SDK livre com janelas, tabelas, árvores, gráficos, menus e formulários prontos para sistemas administrativos. São <?php echo $components; ?> componentes e <?php echo $total; ?> exemplos funcionando, cada um com o código aberto para você alterar e rodar.</p>
 				<p class="hero-links"><a class="hero-main" href="<?php echo SAMPLES_REPOSITORY; ?>" target="_blank" rel="noopener"><span data-icon="lu:code"></span>Código no GitHub</a><a href="#componentes">Ver os componentes</a></p>
 			</div>
 			<div class="hero-code">

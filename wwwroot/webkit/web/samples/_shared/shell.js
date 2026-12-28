@@ -18,6 +18,7 @@
 		sdk_search_init();
 		sdk_resizer_init();
 		sdk_header_init();
+		sdk_code_init();
 		sdk_debug_init();
 		sdk_refresh();
 		sdk_frame_load();
@@ -87,8 +88,11 @@
 	// Carregar no iframe a pagina de sdk_current
 	function sdk_frame_load(){
 		sdk_loading(true);
+		sdk_run_clear_error();
+		var _params = ['embed=1'];
+		if(sdk_run_code(sdk_current.page, sdk_current.ex)) _params.push('run=1');
 		// replace: a navegacao do iframe nao cria uma segunda entrada no historico
-		sdk_dom('sdk_frame').contentWindow.location.replace(sdk_url(sdk_current.page, sdk_current.ex, ['embed=1']));
+		sdk_dom('sdk_frame').contentWindow.location.replace(sdk_url(sdk_current.page, sdk_current.ex, _params));
 	}
 
 	// Pagina do iframe pronta (page.js), antes de o exemplo iniciar
@@ -133,11 +137,6 @@
 			sdk_view(_view);
 			sdk_dom('sdk_tab_' + _view).focus();
 		};
-
-		sdk_dom('sdk_code').addEventListener('click', function(_ev){
-			var _button = _ev.target.closest('.code-copy');
-			if(_button) sdk_copy(_button.closest('.code-section').querySelector('code').textContent, _button);
-		});
 	}
 
 	function sdk_header_refresh(){
@@ -193,6 +192,7 @@
 		_panel.hidden = !_is_code;
 		sdk_dom('sdk_frame').inert = _is_code;
 		if(_is_code) sdk_code_load(_panel);
+		sdk_run_refresh();
 		if(_update_url!==false) window.history.replaceState(sdk_current, '', sdk_current_url());
 	}
 
@@ -216,7 +216,8 @@
 			// outra pagina foi aberta enquanto esta carregava
 			if(_panel.getAttribute('data-key')!=_key) return;
 			_panel.innerHTML = _html;
-			Prism.highlightAllUnder(_panel);
+			sdk_icons(_panel);
+			sdk_code_start(_key);
 		}).catch(function(){
 			if(_panel.getAttribute('data-key')!=_key) return;
 			_panel.removeAttribute('data-key');
@@ -226,9 +227,10 @@
 
 	// Copiar texto e confirmar no proprio botao
 	function sdk_copy(_text, _button){
+		var _label = _button.querySelector('.code-label') || _button;
 		var _done = function(_ok){
-			_button.textContent = (_ok ? 'Copiado' : 'Falhou');
-			window.setTimeout(function(){ _button.textContent = 'Copiar'; }, 1500);
+			_label.textContent = (_ok ? 'Copiado' : 'Falhou');
+			window.setTimeout(function(){ _label.textContent = 'Copiar'; }, 1500);
 		};
 		// navigator.clipboard so existe em https ou localhost
 		if(navigator.clipboard){
@@ -248,6 +250,227 @@
 		try{ _ok = document.execCommand('copy'); }catch(_e){}
 		document.body.removeChild(_area);
 		return _ok;
+	}
+
+
+// ------------------------------------------------------------------ editor de codigo e botao Rodar
+//
+// Cada editor e' um <textarea> transparente sobre um <pre> pintado pelo Prism (ver
+// samples_code_editor() em _lib.php). O codigo original fica em textarea.defaultValue.
+// As alteracoes vivem so na memoria desta pagina: nao vao para o servidor nem para a URL,
+// de onde um link de terceiro poderia rodar codigo no navegador de outra pessoa
+
+	var _sdk_code_edits = {};	// 'pagina/exemplo' => {js, html}: textos alterados nos editores
+	var _sdk_code_runs = {};	// 'pagina/exemplo' => {js, html}: textos que o exemplo esta rodando
+	var _sdk_run_failure = false;	// primeiro erro do codigo em execucao: {message, line}
+
+	function sdk_code_key(){
+		return sdk_current.page + '/' + sdk_current.ex;
+	}
+
+	function sdk_code_init(){
+		var _panel = sdk_dom('sdk_code');
+		_panel.addEventListener('click', function(_ev){
+			var _button = _ev.target.closest('.code-button');
+			if(!_button) return;
+			var _area = _button.closest('.code-section').querySelector('textarea');
+			if(_button.classList.contains('code-copy')) sdk_copy(_area.value, _button);
+			if(_button.classList.contains('code-run')) sdk_code_run();
+			if(_button.classList.contains('code-reset')){
+				_area.select();
+				sdk_code_insert(_area, _area.defaultValue);
+				_area.setSelectionRange(0, 0);
+			}
+		});
+		_panel.addEventListener('input', function(_ev){
+			sdk_code_paint(_ev.target.closest('.code-section'));
+			sdk_code_save();
+		});
+		_panel.addEventListener('keydown', function(_ev){
+			if(_ev.target.tagName=='TEXTAREA') sdk_code_keydown(_ev, _ev.target);
+		});
+		sdk_dom('sdk_run_edit').onclick = function(){
+			var _line = (_sdk_run_failure ? _sdk_run_failure.line : 0);
+			sdk_view('code');
+			if(_line) sdk_code_goto(_line);
+		};
+		sdk_dom('sdk_run_reset').onclick = function(){
+			var _key = sdk_code_key();
+			delete _sdk_code_edits[_key];
+			delete _sdk_code_runs[_key];
+			if(_panel.getAttribute('data-key')==_key) sdk_code_start(_key);
+			sdk_debug_clear();
+			sdk_frame_load();
+		};
+	}
+
+	function sdk_code_sections(){
+		return Array.from(sdk_dom('sdk_code').querySelectorAll('.code-section'));
+	}
+
+	// Preencher os editores recem carregados: alteracoes ja feitas neste exemplo ou o original
+	function sdk_code_start(_key){
+		var _edit = _sdk_code_edits[_key];
+		sdk_code_sections().forEach(function(_section){
+			var _area = _section.querySelector('textarea');
+			_area.value = (_edit ? _edit[_section.getAttribute('data-part')] : _area.defaultValue);
+			sdk_code_paint(_section);
+		});
+	}
+
+	// Pintar o texto, numerar as linhas e mostrar Restaurar quando ha o que desfazer
+	function sdk_code_paint(_section){
+		var _area = _section.querySelector('textarea');
+		var _lang = _section.getAttribute('data-lang');
+		var _lines = _section.querySelector('.code-lines');
+		var _count = _area.value.split('\n').length;
+		// a quebra no fim reserva a altura da ultima linha quando ela esta vazia
+		_section.querySelector('code').innerHTML = Prism.highlight(_area.value, Prism.languages[_lang], _lang) + '\n';
+		if(_lines.childNodes.length!=_count){
+			_lines.textContent = '';
+			for(var _i=1; _i<=_count; _i++) _lines.appendChild(document.createElement('span')).textContent = _i;
+		}
+		sdk_code_mark(0, _section);
+		_section.querySelector('.code-reset').hidden = (_area.value==_area.defaultValue);
+	}
+
+	// Textos dos editores ({js, html}), ou false se estao iguais ao original
+	function sdk_code_values(){
+		var _values = {};
+		var _is_changed = false;
+		sdk_code_sections().forEach(function(_section){
+			var _area = _section.querySelector('textarea');
+			_values[_section.getAttribute('data-part')] = _area.value;
+			if(_area.value!=_area.defaultValue) _is_changed = true;
+		});
+		return (_is_changed ? _values : false);
+	}
+
+	function sdk_code_save(){
+		var _values = sdk_code_values();
+		if(_values) _sdk_code_edits[sdk_code_key()] = _values;
+		else delete _sdk_code_edits[sdk_code_key()];
+	}
+
+	// Rodar o exemplo com o texto dos editores e mostrar o resultado
+	function sdk_code_run(){
+		var _values = sdk_code_values();
+		if(_values) _sdk_code_runs[sdk_code_key()] = _values;
+		else delete _sdk_code_runs[sdk_code_key()];
+		sdk_debug_clear();
+		sdk_view('demo');
+		sdk_frame_load();
+		// o painel do editor some: o foco iria para o inicio da pagina
+		sdk_dom('sdk_tab_demo').focus();
+	}
+
+	function sdk_code_keydown(_ev, _area){
+		if(_ev.key=='Enter' && (_ev.ctrlKey || _ev.metaKey)){
+			_ev.preventDefault();
+			sdk_code_run();
+			return;
+		}
+		if(_ev.isComposing || _ev.ctrlKey || _ev.metaKey || _ev.altKey) return;
+
+		// Tab recua o texto; depois de Esc, volta a trocar o foco (quem usa so o teclado precisa sair)
+		if(_ev.key=='Escape'){ _area.setAttribute('data-leave', '1'); return; }
+		if(_ev.key=='Shift') return;
+		var _is_leaving = _area.hasAttribute('data-leave');
+		_area.removeAttribute('data-leave');
+		if(_ev.key=='Tab' && !_is_leaving){
+			_ev.preventDefault();
+			sdk_code_indent(_area, _ev.shiftKey);
+		}
+		// linha nova com o recuo da atual
+		if(_ev.key=='Enter'){
+			var _start = _area.value.lastIndexOf('\n', _area.selectionStart - 1) + 1;
+			var _spaces = /^[\t ]*/.exec(_area.value.slice(_start, _area.selectionStart))[0];
+			if(!_spaces) return;
+			_ev.preventDefault();
+			sdk_code_insert(_area, '\n' + _spaces);
+		}
+	}
+
+	// Recuar as linhas selecionadas ou, com _is_back, diminuir o recuo delas
+	function sdk_code_indent(_area, _is_back){
+		var _start = _area.selectionStart;
+		var _end = _area.selectionEnd;
+		var _text = _area.value;
+		if(!_is_back && _text.slice(_start, _end).indexOf('\n') < 0){
+			sdk_code_insert(_area, '\t');
+			return;
+		}
+		var _first = _text.lastIndexOf('\n', _start - 1) + 1;
+		// selecao que termina no comeco de uma linha nao inclui essa linha
+		var _last = (_end > _start && _text.charAt(_end - 1)=='\n' ? _end - 1 : _end);
+		_last = _text.indexOf('\n', _last);
+		if(_last < 0) _last = _text.length;
+		var _old = _text.slice(_first, _last);
+		var _new = (_is_back ? _old.replace(/^(\t| {1,4})/gm, '') : _old.replace(/^(?=.)/gm, '\t'));
+		if(_new==_old) return;
+		_area.setSelectionRange(_first, _last);
+		sdk_code_insert(_area, _new);
+		if(_start==_end) _area.setSelectionRange(Math.max(_first, _start - 1), Math.max(_first, _start - 1));
+		else _area.setSelectionRange(_first, _first + _new.length);
+	}
+
+	// Trocar a selecao por um texto. execCommand mantem o desfazer do navegador
+	function sdk_code_insert(_area, _text){
+		_area.focus();
+		var _ok = false;
+		try{ _ok = (_text=='' ? document.execCommand('delete') : document.execCommand('insertText', false, _text)); }catch(_e){}
+		if(_ok) return;
+		_area.setRangeText(_text, _area.selectionStart, _area.selectionEnd, 'end');
+		_area.dispatchEvent(new Event('input', {bubbles: true}));
+	}
+
+	// Destacar o numero de uma linha (0 = nenhuma)
+	function sdk_code_mark(_line, _section){
+		var _old = _section.querySelector('.code-lines .is-error');
+		if(_old) _old.classList.remove('is-error');
+		var _row = _section.querySelector('.code-lines').childNodes[_line - 1];
+		if(_row) _row.classList.add('is-error');
+		return _row;
+	}
+
+	// Levar o cursor a uma linha do JavaScript
+	function sdk_code_goto(_line){
+		var _section = sdk_dom('sdk_code').querySelector('.code-section[data-part="js"]');
+		if(!_section) return;
+		var _area = _section.querySelector('textarea');
+		var _position = _area.value.split('\n').slice(0, _line - 1).join('\n').length + (_line > 1 ? 1 : 0);
+		_area.focus({preventScroll: true});
+		_area.setSelectionRange(_position, _position);
+		var _row = sdk_code_mark(_line, _section);
+		if(_row) _row.scrollIntoView({block: 'center'});
+	}
+
+	// Codigo alterado que o exemplo deve rodar, pedido por page.js, ou false
+	function sdk_run_code(_page, _ex){
+		return _sdk_code_runs[_page + '/' + _ex] || false;
+	}
+
+	// Erro do codigo alterado, vindo de page.js. Fica o primeiro: os outros costumam ser consequencia
+	function sdk_run_error(_page, _ex, _message, _line){
+		if(_sdk_run_failure || _page + '/' + _ex!=sdk_code_key()) return;
+		_sdk_run_failure = {message: _message, line: _line};
+		sdk_run_refresh();
+	}
+
+	function sdk_run_clear_error(){
+		_sdk_run_failure = false;
+		sdk_run_refresh();
+	}
+
+	// Faixa sobre o exemplo: avisa que o codigo foi alterado ou qual foi o erro
+	function sdk_run_refresh(){
+		var _bar = sdk_dom('sdk_run');
+		_bar.hidden = !sdk_run_code(sdk_current.page, sdk_current.ex);
+		_bar.classList.toggle('is-error', !!_sdk_run_failure);
+		sdk_dom('sdk_run_edit').hidden = (sdk_current.view=='code' && !(_sdk_run_failure && _sdk_run_failure.line));
+		sdk_dom('sdk_run_edit').textContent = (_sdk_run_failure && _sdk_run_failure.line ? 'Ver a linha' : 'Editar');
+		sdk_dom('sdk_run_text').textContent = (!_sdk_run_failure ? 'Rodando o código alterado por você.'
+			: 'Erro' + (_sdk_run_failure.line ? ' na linha ' + _sdk_run_failure.line + ' do JavaScript' : '') + ': ' + _sdk_run_failure.message);
 	}
 
 

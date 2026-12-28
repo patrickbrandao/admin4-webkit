@@ -24,8 +24,8 @@ wide('ola', {
 
 ## Ver a demonstração
 
-A demonstração traz os componentes com exemplos funcionando e o código de cada um, além de telas
-completas em "Interfaces prontas". Só é preciso ter o PHP:
+A demonstração traz os componentes com exemplos funcionando e o código de cada um, que você pode
+alterar e rodar ali mesmo, além de telas completas em "Interfaces prontas". Só é preciso ter o PHP:
 
 ```bash
 git clone https://github.com/patrickbrandao/admin4-webkit.git

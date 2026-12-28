@@ -208,10 +208,15 @@ Para um widget novo, a página de exemplo é parte do entregável (veja abaixo).
    entre `//@script-start` / `//@script-end`; o HTML entre
    `<!-- //@html-start -->` / `<!-- //@html-end -->`. Cada exemplo precisa funcionar
    sozinho: todo id que o JS usa deve estar no HTML do mesmo arquivo. O `index.php` extrai
-   esses trechos (via `cut_code()`) e os exibe com Prism na guia "Código"; a demonstração
+   esses trechos e os abre em editores na guia "Código"; a demonstração
    fica na guia "Exemplo" (as guias são geradas pelo `index.php`, nada a fazer no exemplo).
    URL: `/?page=<w>&ex=<NN-slug>` (`&view=code` abre na guia Código); `/?page=<w>` mostra o
    índice do componente. Título e descrição são públicos: escreva com acentuação.
+   **Editor e botão Rodar:** o visitante altera o JavaScript e o HTML e roda o resultado no iframe
+   (`&embed=1&run=1`). O texto alterado fica só na memória da página (`shell.js`) e é colocado no
+   exemplo pelo `page.js`; nunca vai para o servidor nem para a URL. Para isso funcionar, os quatro
+   marcadores precisam existir, e o que estiver fora deles (`var` global, ajuste do fundo) roda
+   mas não aparece no editor. PHP dentro dos trechos é executado antes: o editor mostra o resultado.
    Para arrumar o HTML use as classes `demo-*` de `_shared/page.css` (`demo-card`, `demo-grid`,
    `demo-stack`, `demo-flow`, `demo-label`, `demo-note`, `demo-output`, `demo-button`...); elas
    são só da demo e não existem no SDK.
