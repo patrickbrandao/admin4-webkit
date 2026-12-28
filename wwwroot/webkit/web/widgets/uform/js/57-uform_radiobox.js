@@ -53,7 +53,10 @@
 		// adicionar novas propriedades as anteriores
 		for(var _idx in _obj) _new_obj[_idx] = _obj[_idx];
 
-		var _radio = uform_radio_properties(sid, _new_obj);
+		// opcao pedida pela chave: o valor atual nao pode prevalecer sobre ela
+		if('undefined'!=typeof(_obj.selected) && 'undefined'==typeof(_obj.value)) _new_obj.value = false;
+
+		var _radio = uform_radio_properties(_sid, _new_obj);
 		var _nid = _radio.nid;
 
 		// limpar caso atual esteja em uso
@@ -226,8 +229,11 @@
 		}
 		
 		// salvar valor em input do usuario
-		if(uform_radio_list[_nid].setid && stdlib.getdom(uform_radio_list[_nid].setid))
-			stdlib.setvalue(uform_radio_list[_nid].setid, _new_value);
+		// - tambem na selecao inicial e ao repetir a opcao atual, quando nada foi alterado
+		if(uform_radio_list[_nid].setid && stdlib.getdom(uform_radio_list[_nid].setid)){
+			var _set_item = uform_radio_list[_nid].menu[_sel_it];
+			stdlib.setvalue(uform_radio_list[_nid].setid, 'object'==typeof(_set_item) ? _set_item.value : '');
+		}
 		//-
 		
 	}
@@ -357,12 +363,14 @@
 		var _idx_value = false;		// idx do valor inicial
 		var _idx_first = false;		// idx do valor do primeiro menu - para autoselect
 		var _idx_default = false;		// idx do valor padrao, preenchido quando encontrado
+		var _idx_selected = false;		// idx informado em selected, preenchido quando existe no menu
 
 		// valor pincipal
 		var _main_value = _radcomp.value;
 		var _main_default_value = _radcomp.defaultvalue;
-		//  indice selecionado principal
+		// chave selecionada, comparada como texto (chave de objeto): 1 e '1' sao a mesma opcao
 		var _main_selected = _radcomp.selected;
+		if('number'==typeof(_main_selected)) _main_selected = _main_selected.toString();
 
 		for(var _midx in _radcomp.menu){
 			var _mitem = _radcomp.menu[_midx];
@@ -384,9 +392,8 @@
 				_idx_value = _midx;
 			}
 
-			// verificar se o valor selecionado e' igual o valor, selecao imperativa pelo valor
-			// - if(!_idx_value && _radcomp.selected && stdlib.test(_radcomp.selected, _idx_value)) _idx_value = _midx;
-			if(!_idx_value && stdlib.test(_radcomp.selected, _idx_value)) _idx_value = _midx;
+			// verificar se a chave do item e' a informada em selected
+			if(_main_selected===_midx) _idx_selected = _midx;
 			
 			// stdlib.logit('MENU: _midx='+_midx+' / menu:_value='+_value+' ['+typeof(_value)+'] obj:_value='+_radcomp.value+' ['+typeof(_radcomp.value)+']');
 
@@ -397,10 +404,12 @@
 		 _radcomp.menu = _menu;
 		_radcomp.count = stdlib.objcount(_radcomp.menu);
 
-		// determinar valor inicial
+		// determinar valor inicial, da menor para a maior prioridade:
+		// primeiro item (autoselect), defaultvalue, selected, value
 		var _ini_idx = _idx_value;
 		if(_idx_first && _radcomp.autoselect) _ini_idx = _idx_first;
 		if(_idx_default) _ini_idx = _idx_default;
+		if(_idx_selected) _ini_idx = _idx_selected;
 		if(_idx_value) _ini_idx = _idx_value;
 		//stdlib.logit("Final selected=["+_ini_idx+"]");
 		_radcomp.selected = _ini_idx;

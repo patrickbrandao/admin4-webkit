@@ -183,7 +183,7 @@
 				case 'input': _ret = uform_input(_fd.id, _fd); break;
 				case 'select': _ret = uform_select(_fd.id, _fd); break;
 				case 'rating': _ret = uform_rating(_fd.id, _fd); break;
-				case 'radio': _fd.selected = _fd.value; _ret = uform_radio(_fd.id, _fd); break;
+				case 'radio': _ret = uform_radio(_fd.id, _fd); break;
 				case 'check': _ret = uform_check(_fd.id, _fd); break;
 				case 'checklist': _ret = uform_checklist(_fd.id, _fd); break;
 				case 'slider': _ret = jslider(_fd.id, _fd); break;
