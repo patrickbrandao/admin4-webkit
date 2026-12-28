@@ -337,7 +337,7 @@
 
 		// estilo
 		switch(_radcomp.style){
-			case 'me': case 'vista': case 'xp': case 'toolbar': break;
+			case 'me': case 'web': case 'vista': case 'xp': case 'toolbar': break;
 			default: _radcomp.style = 'me';	
 		}
 

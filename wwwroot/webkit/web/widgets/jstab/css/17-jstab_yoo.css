@@ -139,6 +139,10 @@
 }
 
 
+/* guia somente com icone (show_tab_icons: 2) */
+.jstab_yoo span.jstab_label.jstab_label_icon { padding: 0px 6px; }
+
+
 /* detalhes de conteudo selecionado */
 .jstab_yoo .jstab_container_normal {
 	top: 4px;

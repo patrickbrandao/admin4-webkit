@@ -425,7 +425,7 @@
 		}
 
 _html += '<div onselectstart="return false;" class="ubuttons '+ubuttons_style_class(_style)+'">';
-	_html += '<button class="ubutton_unit ubutton_default'+(_style=='metal'&&_label==''?' ubutton_metal_circle':'')+(ubuttons_is_cult(_style)&&_label==''?' ubutton_icononly':'')+'" onclick="'+(_action==''?'':_action+';')+'return false;">';
+	_html += '<button class="ubutton_unit ubutton_default'+(_style=='nuva'?' ubutton_first ubutton_last':'')+(_style=='metal'&&_label==''?' ubutton_metal_circle':'')+(ubuttons_is_cult(_style)&&_label==''?' ubutton_icononly':'')+'" onclick="'+(_action==''?'':_action+';')+'return false;">';
 		if(_style=='metal') _html += ubuttons_metal_layers();
 		_html += '<span class="ubutton_extra">';
 			_html += '<span class="ubutton_button_inside">';

@@ -208,7 +208,7 @@
 			readonly: false,				// se readonly true, checkbox nao reagira a clique
 			disabled: false,				// se disabled true, checkbox nao reagira e aparecera inativo
 	
-			// estilo - me,web,xp,vista
+			// estilo - me,web,xp,vista,toolbar
 			style: 'me',
 			icon: '',
 			icon_prefix: 'sm',	// familia padrao do icone (sm, lu, bi...)
@@ -245,7 +245,7 @@
 
 		// estilo
 		switch(_chk.style){
-			case 'me': case 'vista': case 'xp':
+			case 'me': case 'web': case 'vista': case 'xp': case 'toolbar':
 				break;
 			default:
 				_chk.style = 'me';	

@@ -63,6 +63,14 @@ function jgauge_properties(_sid, _options){
 		for(var _kx in _options)
 			_gau[_kx]=(_options[_kx]);
 
+	// cores: completar as que o usuario nao informou, sem alterar o objeto dele
+	var _colors = {border: '#F33', fill: '#F00', empty: 'transparent', label: '#888'};
+	if('object'==typeof(_gau.color))
+		for(var _kc in _gau.color)
+			if('string'==typeof(_gau.color[_kc]) && _gau.color[_kc]!='') _colors[_kc] = _gau.color[_kc];
+	// label aceita hexadecimal sem '#', unica forma que funcionava antes
+	if(/^([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(_colors.label)) _colors.label = '#'+_colors.label;
+	_gau.color = _colors;
 
 	// criticas
 	if('string'!=typeof(_gau.domid) || _gau.domid=='') _gau.domid = _sid;

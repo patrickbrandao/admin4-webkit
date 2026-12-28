@@ -61,6 +61,9 @@
 				_html+= jlang_detect(jstab_list[_nid].tabs[_idx].label);
 				_html+= '</span>';
 				
+			}else if(jstab_list[_nid].style=='yoo'){
+				// yoo: o destaque da guia fica no label, somente icones usa um label sem texto
+				_html+='<span class="jstab_label jstab_label_icon">'+_icon_html+'</span>';
 			}
 
 			// close

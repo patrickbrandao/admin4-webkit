@@ -1,6 +1,6 @@
 <?php
 	// @title: Estilo yoo
-	// @description: Guias no estilo yoo (painel YOOtheme): só com texto ou com ícones, guia fechável e guia especial.
+	// @description: Guias no estilo yoo (painel YOOtheme): com ícones, guia fechável e guia especial; só com texto; e só com ícones.
 ?>
 <script language="javascript">
 
@@ -24,6 +24,9 @@
 	// 2. so' texto, com a segunda guia selecionada
 	jstab('tab_text', { style: 'yoo', height: 120, show_tab_icons: 0, selected: 'rede', tabs: _tabs() });
 
+	// 3. so' icones
+	jstab('tab_icons', { style: 'yoo', height: 120, show_tab_icons: 2, tabs: _tabs() });
+
 //@script-end
 
 	}
@@ -42,6 +45,10 @@
 	<div class="demo-card">
 		<p class="demo-label">Só texto (show_tab_icons: 0)</p>
 		<div id="tab_text"></div>
+	</div>
+	<div class="demo-card">
+		<p class="demo-label">Só ícones (show_tab_icons: 2)</p>
+		<div id="tab_icons"></div>
 	</div>
 </div>
 

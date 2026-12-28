@@ -324,6 +324,8 @@
 		else
 			_css += ' uform_normal';
 		
+		// campo vazio: permite ao estilo nao acusar erro antes do preenchimento
+		if(_value==='') _css += ' uform_blank';
 		//-
 		if(uform_input_list[_nid].focus) _css += ' uform_focus';
 

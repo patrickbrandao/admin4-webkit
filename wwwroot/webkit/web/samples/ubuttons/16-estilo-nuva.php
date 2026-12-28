@@ -1,6 +1,6 @@
 <?php
 	// @title: Estilo nuva
-	// @description: Botões no estilo nuva (texto com ícone médio): os quatro status, sem ícone e com título e alinhamento à direita.
+	// @description: Botões no estilo nuva (texto com ícone médio): os quatro status, sem ícone, com título e alinhamento à direita e botão estático.
 ?>
 <script language="javascript">
 
@@ -47,6 +47,9 @@
 		onclick: _click
 	});
 
+	// 4. HTML de um botao avulso
+	stdlib.set_html('ub_static', ubuttons_static('nuva', 'Avulso', 'refresh', "stdlib.set_html('ub_log', 'clique: botao estatico')"));
+
 //@script-end
 
 	}
@@ -69,6 +72,10 @@
 	<div class="demo-card demo-scroll">
 		<p class="demo-label">Título e alinhamento à direita</p>
 		<div id="ub_title"></div>
+	</div>
+	<div class="demo-card demo-scroll">
+		<p class="demo-label">Botão estático (ubuttons_static)</p>
+		<div id="ub_static"></div>
 	</div>
 </div>
 <div class="demo-output" id="ub_log">Clique em um botão.</div>

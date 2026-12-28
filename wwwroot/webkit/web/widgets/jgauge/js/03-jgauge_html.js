@@ -57,7 +57,7 @@ function jgauge_html_default(_nid){
 	if(jgauge_list[_nid].show_value){
 		_html+= '<div id="';
 		_html+= jgauge_list[_nid]._label_id;
-		_html+= '" style="text-align: center; height: 10px; top: 0px; left: 0px; color: #';
+		_html+= '" style="text-align: center; height: 10px; top: 0px; left: 0px; color: ';
 		_html+= _cl;
 		_html+= ';font-size: 9px;font-family:Verdana, Geneva, sans-serif;"></div>';
 

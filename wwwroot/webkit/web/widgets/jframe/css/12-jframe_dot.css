@@ -1,12 +1,12 @@
 
 /* tag mestre */
 .jframe_dot {
-	background-color: #F00;
+	background-color: #FFF;
 }
 
 /* celula onde ficarao os console */
 .jframe_dot .jframe_inside {
-	background-color: #0f0;
+	background-color: #FFF;
 }
 
 /* parte esquerda */

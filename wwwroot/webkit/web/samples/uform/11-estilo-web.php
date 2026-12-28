@@ -1,6 +1,6 @@
 <?php
 	// @title: Estilo web
-	// @description: Campos do uform que aceitam o estilo web: campos de texto e seletor.
+	// @description: Campos do uform que aceitam o estilo web: campos de texto, seletor, caixas de marcar e opções exclusivas.
 	// @stage: 560
 ?>
 <script language="javascript">
@@ -38,6 +38,30 @@
 		onchange: function(_nid, _item, _obj){ _log('perfil', _obj.value); }
 	});
 
+	// caixa de marcar: comum, com icone e somente leitura
+	uform_check('uf_check', { style: 'web', label: 'Conta habilitada', value: 1, onchange: function(_nid, _status){ _log('conta', _status); } });
+	uform_check('uf_check_icon', { style: 'web', label: 'Exigir TLS', icon: 'lock', onchange: function(_nid, _status){ _log('tls', _status); } });
+	uform_check('uf_check_off', { style: 'web', label: 'Política fixa', value: 1, readonly: true });
+
+	// varias caixas num objeto so'
+	uform_checklist('uf_list', {
+		style: 'web',
+		menu: { ler: { label: 'Ler' }, gravar: { label: 'Gravar' }, remover: { label: 'Remover' } },
+		value: { ler: 1, gravar: 1, remover: 0 }
+	});
+
+	// opcoes exclusivas, na horizontal e na vertical
+	uform_radio('uf_radio_h', {
+		style: 'web', layout: 'horizontal', selected: 'auto',
+		menu: { auto: { label: 'Automático', value: 'auto' }, manual: { label: 'Manual', value: 'manual' }, off: { label: 'Desligado', value: 'off' } },
+		onchange: function(_nid, _item){ _log('modo', _item); }
+	});
+	uform_radio('uf_radio_v', {
+		style: 'web', layout: 'vertical', selected: 'ptbr',
+		menu: { ptbr: { label: 'Português', icon: 'flag-green', value: 'ptbr' }, enus: { label: 'English', icon: 'flag-blue', value: 'enus' } },
+		onchange: function(_nid, _item){ _log('idioma', _item); }
+	});
+
 //@script-end
 
 	}
@@ -62,6 +86,18 @@
 		<div id="uf_text"></div>
 		<span>Seletor</span>
 		<div id="uf_select"></div>
+		<span>Caixa de marcar</span>
+		<div id="uf_check"></div>
+		<span>Com ícone</span>
+		<div id="uf_check_icon"></div>
+		<span>Somente leitura</span>
+		<div id="uf_check_off"></div>
+		<span>Lista de caixas</span>
+		<div id="uf_list"></div>
+		<span>Opções na horizontal</span>
+		<div id="uf_radio_h"></div>
+		<span>Opções na vertical</span>
+		<div id="uf_radio_v"></div>
 	</div>
 	<div class="demo-output" id="uf_log">Altere um campo.</div>
 </div>

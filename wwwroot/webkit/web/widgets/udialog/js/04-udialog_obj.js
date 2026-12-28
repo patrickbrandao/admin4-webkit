@@ -11,6 +11,8 @@
 		switch(_style){
 			case 'minui-light': return 'udialog_minui minui_light';
 			case 'minui-dark': return 'udialog_minui minui_dark';
+			// glass: mesma estrutura do me, com a caixa translucida
+			case 'glass': return 'udialog_me udialog_glass';
 			default: return 'udialog_'+_style;
 		}
 	}
@@ -125,7 +127,10 @@
 		/* gerar id */
 		_udlg.nid = stdlib.str2number(_sid);
 
-		// estilo
+		// estilo desconhecido nao tem CSS, usar o padrao
+		if(_udlg.style!='glass' && !udialog_is_minui(_udlg.style)) _udlg.style = 'me';
+
+		// estilo dos botoes
 		if(_udlg.ubtn_style==''){
 			switch(_udlg.style){
 				case 'glass':
@@ -137,7 +142,6 @@
 					_udlg.ubtn_style = _udlg.style;
 					break;
 				default:
-					_udlg.style = 'me';
 					_udlg.ubtn_style = 'simple';
 					break;
 			}

@@ -166,7 +166,7 @@
 
 		// estilo
 		switch(obj.style){
-			case 'me': case 'vista': case 'xp':
+			case 'me': case 'web': case 'vista': case 'xp': case 'toolbar':
 				break;
 			default:
 				obj.style = 'me';	

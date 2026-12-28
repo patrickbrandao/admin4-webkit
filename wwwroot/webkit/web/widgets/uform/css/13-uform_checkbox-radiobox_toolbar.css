@@ -90,49 +90,28 @@
 		float: left;
 	}
 
-/* CHECKBOX */
+/* CHECKBOX: botao liga/desliga, a barra inferior indica o marcado como no radio */
 	.uform_checkbox.uform_check_toolbar {
-		padding: 4px 0px;
-		height: 14px;
+		display: inline-block;
+		height: auto;
 		line-height: 14px;
+		padding: 5px 6px;
+		border: 1px solid #d5d5d5;
+		border-bottom: 2px solid #d5d5d5;
+		border-radius: 3px;
+		background-color: #fbfbfc;
+		background-image: linear-gradient(to bottom, #fff, #f6f6f6);
 	}
 	.uform_checkbox.uform_check_toolbar div.uform_control {
 		display: none;
 	}
-	.uform_checkbox.uform_check_toolbar div.uform_label {}
+
 	/* marcado */
-	.uform_checkbox.uform_check_toolbar.uform_check_checked div.uform_control {
-
-	}
-	/* marcado over */
-	.uform_checkbox.uform_check_toolbar.uform_check_checked:hover div.uform_control {
-
-	}
-	/* marcado clicado */
-	.uform_checkbox.uform_check_toolbar.uform_check_checked:active div.uform_control {
-
+	.uform_checkbox.uform_check_toolbar.uform_check_checked {
+		border-bottom-color: #39f;
 	}
 
-	/* desmarcado */
-	.uform_checkbox.uform_check_toolbar.uform_check_unchecked div.uform_control {
-
+	/* DESATIVADO */
+	.uform_checkbox.uform_check_toolbar.uform_check_disabled {
+		opacity: 0.5;
 	}
-	/* desmarcado over */
-	.uform_checkbox.uform_check_toolbar.uform_check_unchecked:hover div.uform_control {
-
-	}
-	/* desmarcado clicad */
-	.uform_checkbox.uform_check_toolbar.uform_check_unchecked:active div.uform_control {
-
-	}
-
-	/* DESATIVADO marcado */
-	.uform_checkbox.uform_check_toolbar.uform_check_checked.uform_check_disabled div.uform_control {
-
-	}
-	/* DESATIVADO desmarcado */
-	.uform_checkbox.uform_check_toolbar.uform_check_unchecked.uform_check_disabled div.uform_control {
-
-	}
-
-

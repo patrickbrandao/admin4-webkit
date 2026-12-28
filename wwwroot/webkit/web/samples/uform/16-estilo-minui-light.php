@@ -18,8 +18,8 @@
 		oninput: function(_nid, _value){ _log('e-mail', stdlib.htmlentities(_value)); }
 	});
 
-	// campo de endereco IPv4 e campo somente leitura
-	uform_input('uf_ip', { style: 'minui-light', type: 'ipv4', width: 240, value: '192.0.2.10' });
+	// campo com erro de validacao e campo somente leitura
+	uform_input('uf_ip', { style: 'minui-light', type: 'ipv4', width: 240, value: '192.0.2.300' });
 	uform_input('uf_off', { style: 'minui-light', width: 240, value: 'Somente leitura', readonly: true });
 
 	// data com calendario e texto longo
@@ -57,7 +57,7 @@
 	<div class="demo-form">
 		<span>E-mail</span>
 		<div id="uf_mail"></div>
-		<span>IPv4</span>
+		<span>IPv4 inválido</span>
 		<div id="uf_ip"></div>
 		<span>Somente leitura</span>
 		<div id="uf_off"></div>

@@ -135,6 +135,24 @@
 .uform_inputbox.uform_input_minui .uform_erricon {
 	display: none;
 }
+/*
+	Valor recusado pela validacao: contorno vermelho e icone dentro do proprio campo, que
+	acompanha a largura dele (o .uform_erricon ficaria na borda da linha). Campo vazio nao
+	e' marcado: o formulario nao deve abrir todo em vermelho.
+*/
+.uform_inputbox.uform_input_minui.uform_error:not(.uform_blank) INPUT {
+	padding-right: 32px;
+	background-image: url(../ui/uform_cancel.png);
+	background-repeat: no-repeat;
+	background-position: right 8px center;
+	box-shadow: inset 0 0 0 1px #e5484d;
+}
+.uform_inputbox.uform_input_minui.uform_error:not(.uform_blank) TEXTAREA {
+	padding-right: 32px;
+	background-image: url(../ui/uform_cancel.png);
+	background-repeat: no-repeat;
+	background-position: right 8px top 8px;
+}
 
 /* ================================================================ uform_select (minui) */
 

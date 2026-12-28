@@ -1,0 +1,83 @@
+/* estilos red, black e yellow: trilho do iblack com o marcador na cor do estilo ------------- */
+div.jslider_red .jslider_container,
+div.jslider_black .jslider_container,
+div.jslider_yellow .jslider_container {
+	display: block;
+	height: 20px;
+	position: relative;
+}
+
+/* pontas do trilho */
+div.jslider_red .jslider_leftpart,
+div.jslider_black .jslider_leftpart,
+div.jslider_yellow .jslider_leftpart {
+	background-image: url(../ui/jslider_black_leftpart.png);
+	background-repeat: no-repeat;
+	left: 6px;
+	width: 4px;
+	height: 9px;
+	top: 5px;
+}
+div.jslider_red .jslider_rightpart,
+div.jslider_black .jslider_rightpart,
+div.jslider_yellow .jslider_rightpart {
+	background-image: url(../ui/jslider_black_rightpart.png);
+	background-repeat: no-repeat;
+	right: 0px;
+	width: 4px;
+	height: 9px;
+	top: 5px;
+}
+
+/* parte vazia, a direita */
+div.jslider_red .jslider_rightside,
+div.jslider_black .jslider_rightside,
+div.jslider_yellow .jslider_rightside {
+	background-image: url(../ui/jslider_black_bg_empty.png);
+	background-repeat: repeat-x;
+	right: 0px;
+	width: 1px;
+	height: 9px;
+	top: 5px;
+}
+/* parte preenchida, a esquerda */
+div.jslider_red .jslider_leftside,
+div.jslider_black .jslider_leftside,
+div.jslider_yellow .jslider_leftside {
+	background-image: url(../ui/jslider_black_bg_fill.png);
+	background-repeat: repeat-x;
+	left: 10px;
+	right: 4px;
+	height: 9px;
+	top: 5px;
+}
+
+/* marcador */
+div.jslider_red .jslider_selector,
+div.jslider_black .jslider_selector,
+div.jslider_yellow .jslider_selector {
+	margin: 0px;
+	padding: 0px;
+	top: 0px;
+	width: 18px;
+	height: 18px;
+	position: absolute;
+}
+div.jslider_red .jslider_selector_default,
+div.jslider_black .jslider_selector_default,
+div.jslider_yellow .jslider_selector_default {
+	background-color: transparent;
+	background-repeat: no-repeat;
+}
+div.jslider_red .jslider_selector_default { background-image: url(../ui/jslider_sel_red.png); }
+div.jslider_black .jslider_selector_default { background-image: url(../ui/jslider_sel_black.png); }
+div.jslider_yellow .jslider_selector_default { background-image: url(../ui/jslider_sel_yellow.png); }
+div.jslider_red .jslider_selector.jslider_icon,
+div.jslider_black .jslider_selector.jslider_icon,
+div.jslider_yellow .jslider_selector.jslider_icon {
+	width: 16px;
+	height: 16px;
+	background-repeat: no-repeat;
+	background-position: 0px 0px;
+	margin-left: -4px;
+}

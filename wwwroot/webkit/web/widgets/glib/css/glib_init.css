@@ -8,7 +8,7 @@
 
 .glib_chart {
 	border: none;
-	background: #F03;
+	background: transparent;
 	display: block;
 }
 

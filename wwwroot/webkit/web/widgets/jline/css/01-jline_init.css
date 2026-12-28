@@ -2,8 +2,20 @@
 
 .jline {
 	display: block;
-	border:  1px solid red;
+	border: none;
 }
+
+/*
+	SVG criado pelo proprio jline() e afiliado ao body: camada sobre a pagina, com as
+	coordenadas do documento. Somente os tracos e o texto recebem o mouse, a camada nao
+	bloqueia o que esta por baixo. SVG ja existente na pagina mantem o posicionamento dele.
+*/
+body > svg.jline {
+	position: absolute;
+	overflow: visible;
+	pointer-events: none;
+}
+body > svg.jline > * { pointer-events: auto; }
 
 /*
 .jline_text {
