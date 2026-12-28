@@ -1,0 +1,29 @@
+/* honeycomb: malha de contornos que se apaga a partir do canto superior direito */
+.jheatmap_honeycomb {
+	--jheatmap-back: #0E1114;
+	--jheatmap-k0: #2C353E;
+	--jheatmap-k1: #3A4550;
+	--jheatmap-k2: #F2662B;
+	--jheatmap-k3: #FFB547;
+	--jheatmap-k4: #B8401A;
+	--jheatmap-empty: #1D252C;	/* o original, #161C21, some em telas de baixo contraste */
+	--jheatmap-mark: #F2662B;
+}
+.jheatmap_type_pattern.jheatmap_frame { padding: 0; }
+.jheatmap_type_pattern .jheatmap_area { overflow: hidden; pointer-events: none; }
+.jheatmap .jheatmap_mesh {
+	-webkit-mask-image: radial-gradient(ellipse 90% 80% at 100% 0%, #000 0%, rgba(0,0,0,.35) 55%, transparent 100%);
+	mask-image: radial-gradient(ellipse 90% 80% at 100% 0%, #000 0%, rgba(0,0,0,.35) 55%, transparent 100%);
+}
+.jheatmap .jheatmap_mesh pattern polygon { fill: none; stroke: var(--jheatmap-empty); stroke-width: 1; }
+.jheatmap .jheatmap_mesh .jheatmap_light { fill: #F2662B; opacity: .07; }
+.jheatmap .jheatmap_area > .jheatmap_cluster {
+	top: -40px; right: -120px; left: auto; width: 760px; height: 480px;
+	-webkit-mask-image: linear-gradient(200deg, #000 30%, transparent 85%);
+	mask-image: linear-gradient(200deg, #000 30%, transparent 85%);
+}
+.jheatmap .jheatmap_cluster polygon { stroke-width: 1.5; }
+.jheatmap .jheatmap_cd { fill: #13181D; stroke: #1C232A; }
+.jheatmap .jheatmap_cm { fill: #171D23; stroke: #20282F; }
+.jheatmap .jheatmap_cf { fill: none; stroke: #1A2026; }
+.jheatmap .jheatmap_ce { opacity: .5; }

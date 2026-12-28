@@ -1,0 +1,7 @@
+/* amethyst: grafite, vizinho em ametista e celulas vazadas em cinza azulado */
+.jheatmap_amethyst {
+	--jheatmap-back: #0E1114;
+	--jheatmap-k1: #9A86E0;
+	--jheatmap-empty: #2A333C;
+	--jheatmap-hollow: #1E252B;
+}

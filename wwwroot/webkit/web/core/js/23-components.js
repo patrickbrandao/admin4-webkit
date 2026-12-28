@@ -19,6 +19,7 @@
 	- jline
 	- jsched
 	- jgrid
+	- jheatmap
 	- jpage
 	- jwtable
 	- uajax

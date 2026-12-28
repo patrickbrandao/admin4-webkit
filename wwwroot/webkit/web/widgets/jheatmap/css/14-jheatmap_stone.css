@@ -1,0 +1,12 @@
+/* stone: tons de pedra, para o campo (as cores do campo estao em jheatmap_global.stone) */
+.jheatmap_stone {
+	--jheatmap-back: #0E1114;
+	--jheatmap-k0: #5C6874;
+	--jheatmap-k1: #465260;
+	--jheatmap-k2: #2C353E;
+	--jheatmap-k3: #F2662B;
+	--jheatmap-k4: #B8401A;
+	--jheatmap-empty: #222A31;
+	--jheatmap-mark: #FFB547;
+}
+.jheatmap_stone.jheatmap_type_field.jheatmap_frame { padding: 0; overflow: hidden; }

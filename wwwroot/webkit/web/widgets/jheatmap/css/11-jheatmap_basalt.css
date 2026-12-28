@@ -1,0 +1,7 @@
+/* basalt: preto, vizinho em ametista e celulas vazadas quase da cor do fundo */
+.jheatmap_basalt {
+	--jheatmap-back: #090B0D;
+	--jheatmap-k1: #9A86E0;
+	--jheatmap-empty: #1E252B;
+	--jheatmap-hollow: #12161A;
+}

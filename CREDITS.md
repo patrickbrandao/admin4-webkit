@@ -40,6 +40,7 @@ Os arquivos do Fugue e do Silk são idênticos aos originais; alguns mudaram de 
 |---|---|---|---|
 | [metal-fx](https://metal.jakubantalik.com) | Jakub Antalik | [MIT](wwwroot/webkit/web/assets/licenses/metal-fx.txt) | estilo `metal` do `ubuttons`, reescrito sem WebGL |
 | [Cult UI](https://www.cult-ui.com) | Nolly Studio (Jordan-Gilliam) | [MIT](wwwroot/webkit/web/assets/licenses/cult-ui.txt) | medidas e cores dos estilos `card` e `cult` do `ubuttons` |
+| [Basalt](https://github.com/jesdga95/basalt) | Jesús Gulfo | [MIT](wwwroot/webkit/web/assets/licenses/basalt.txt) | desenho, medidas, cores e animações do `jheatmap`, reescritos no padrão do SDK |
 | [JavaScript MD5](https://pajhome.org.uk/crypt/md5/) | Paul Johnston e colaboradores | [BSD](wwwroot/webkit/web/assets/licenses/paj-md5.txt) | `cryptlib.md5` (derivado do "RSA Data Security, Inc. MD5 Message-Digest Algorithm") |
 | [Locutus (php.js)](https://locutus.io) | Kevin van Zonneveld e colaboradores | [MIT](wwwroot/webkit/web/assets/licenses/locutus.txt) | funções equivalentes às do PHP na `stdlib` (`number_format`, `htmlentities`) |
 | [Prism](https://prismjs.com) | Lea Verou | [MIT](wwwroot/webkit/web/assets/licenses/prism.txt) | realce de código da demonstração; não vai no pacote |

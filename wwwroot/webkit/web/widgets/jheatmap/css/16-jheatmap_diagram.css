@@ -1,0 +1,11 @@
+/* diagram: celulas grandes de ardosia, com a principal em brasa */
+.jheatmap_diagram {
+	--jheatmap-back: #0E1114;
+	--jheatmap-k0: #3A4651;
+	--jheatmap-k1: #6E9CC9;
+	--jheatmap-k2: #9A86E0;
+	--jheatmap-k3: #E9C341;
+	--jheatmap-k4: #A3B84B;
+	--jheatmap-empty: #2A343D;
+	--jheatmap-mark: #F2662B;
+}

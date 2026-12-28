@@ -237,8 +237,9 @@ Para um widget novo, a página de exemplo é parte do entregável (veja abaixo).
    Pastas e arquivos iniciados por `_` não entram no catálogo.
 
 **Interfaces prontas** (`group` = `ready`): as pastas `samples/ui*` (`uicadastro`, `uiconfig`,
-`uimonitor`, `uitools`, `uiclientes`) não são componentes, e sim telas completas adaptadas das
-pastas `jrpc/` dos outros módulos Admin4, uma por técnica ou estilo. Regras delas:
+`uimonitor`, `uiheatmap`, `uitools`, `uiclientes`) não são componentes, e sim telas completas
+adaptadas das pastas `jrpc/` dos outros módulos Admin4, uma por técnica ou estilo. As de
+`uiheatmap` são novas, criadas para mostrar o `jheatmap`. Regras delas:
 
 - O comentário `Tela de origem:` no cabeçalho diz de que módulo e arquivo a tela veio.
 - Dados sempre fictícios: nomes inventados, `example.com` e as faixas de IP reservadas a
@@ -251,7 +252,7 @@ pastas `jrpc/` dos outros módulos Admin4, uma por técnica ou estilo. Regras de
 - O `jstab` de uma janela com rodapé vai dentro de uma `div` posicionada; posicionar a própria
   `div` do `jstab` faz o conteúdo cobrir o rodapé.
 
-Widgets existentes: `fieldset glib jchart jframe jgauge jgrid jinterface jitem jline
+Widgets existentes: `fieldset glib jchart jframe jgauge jgrid jheatmap jinterface jitem jline
 jmainmenu jpage jprogress jslider jsmenu jstab jstree jtable jtree jwtable ubuttons
 udialog uform unotify wide`. Todos têm pasta de exemplos em `samples/`.
 
@@ -259,6 +260,13 @@ Para árvores novas prefira o `jtree` ao `jstree`: aceita o mesmo menu, tem `ico
 (16, 18, 20, 24px...) e código procedural. As medidas são calculadas em `jtree_sizes()` e
 publicadas como variáveis CSS (`--jtree-*`); linhas e caixa `[+]`/`[-]` são CSS, sem GIF.
 O `jstree` permanece por compatibilidade.
+
+`jheatmap` ou `jgrid`? O `jgrid` mostra a situação de cada item (uma imagem ou classe por estado);
+o `jheatmap` mostra atividade: brilho, brasa animada, varredura e proporção. No `jheatmap`, `type`
+(o que se desenha) e `style` (as cores) são independentes; estilo novo = um CSS com as variáveis
+`--jheatmap-*` + a entrada em `jheatmap_global.styles`. O laço de quadros para sozinho quando nada
+se move ou o mapa está oculto: quem mudar os dados por fora de `jheatmap_set()` chama
+`jheatmap_kick()`.
 
 ## Build e distribuição
 

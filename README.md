@@ -49,7 +49,7 @@ O ambiente completo de desenvolvimento, com nginx e PHP-FPM, está em
 |---|---|
 | Janelas e diálogos | `wide` (janelas), `udialog` (alertas e confirmações), `unotify` (notificações) |
 | Menus e navegação | `jmainmenu`, `jsmenu`, `jstab` (guias), `jtree` e `jstree` (árvores), `jframe` (área dividida), `ubuttons` |
-| Dados e gráficos | `jtable`, `jpage` (paginação), `jwtable` (grade semanal), `jchart`, `glib` (gráficos SVG), `jgauge`, `jgrid`, `jprogress` |
+| Dados e gráficos | `jtable`, `jpage` (paginação), `jwtable` (grade semanal), `jchart`, `glib` (gráficos SVG), `jgauge`, `jgrid`, `jheatmap` (mapa de calor em colmeia), `jprogress` |
 | Formulários | `uform` e seus campos, `jslider`, `fieldset` |
 | Base | `stdlib` (utilitários), `cm_*` (barramento e XHR), `jinterface` (templates), `jitem`, `jline` (linhas), ícones |
 

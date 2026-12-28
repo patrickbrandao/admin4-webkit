@@ -1,0 +1,7 @@
+/* glass: grafite, vizinho em azul vidro, todas as celulas cheias e marca em brasa */
+.jheatmap_glass {
+	--jheatmap-back: #0E1114;
+	--jheatmap-k1: #6E9CC9;
+	--jheatmap-empty: #2A333C;
+	--jheatmap-mark: #FF7A3D;
+}
