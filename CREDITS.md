@@ -52,11 +52,11 @@ O SDK em si não depende destas bibliotecas; elas são apenas transportadas na p
 
 | Biblioteca | Autores | Licença | Onde |
 |---|---|---|---|
-| [D3.js](https://d3js.org) (v7.9.0) | Mike Bostock | [ISC](wwwroot/webkit/web/assets/licenses/d3.txt) | `inc/d3js/` |
-| [Dygraphs](https://dygraphs.com) (v2.1.0 e v2.2.1) | Dan Vanderkam e colaboradores | [MIT](wwwroot/webkit/web/assets/licenses/dygraphs.txt) | `inc/dygraphs/` |
-| [jQuery](https://jquery.com) (v3.7.1) e jQuery Mobile (v1.3.1/1.3.2) | OpenJS Foundation / jQuery Foundation e colaboradores | [MIT](wwwroot/webkit/web/assets/licenses/jquery.txt) | `inc/jquery/` |
-| [jQuery UI](https://jqueryui.com) (v1.14.1) | OpenJS Foundation e colaboradores | [MIT](wwwroot/webkit/web/assets/licenses/jquery.txt) | `inc/jqueryui/` |
-| [Socket.IO Client](https://socket.io) (v4.8.1) | Guillermo Rauch e colaboradores | [MIT](wwwroot/webkit/web/assets/licenses/socket-io.txt) | `inc/socket.io/` |
+| [D3.js](https://d3js.org) (v7.9.2) | Mike Bostock | [ISC](wwwroot/webkit/web/assets/licenses/d3.txt) | `inc/d3js/` |
+| [Dygraphs](https://dygraphs.com) (v2.2.2 e legado v2.1.0) | Dan Vanderkam e colaboradores | [MIT](wwwroot/webkit/web/assets/licenses/dygraphs.txt) | `inc/dygraphs/` |
+| [jQuery](https://jquery.com) (v4.1.0) e jQuery Mobile legado (v1.3.1/1.3.2) | OpenJS Foundation / jQuery Foundation e colaboradores | [MIT](wwwroot/webkit/web/assets/licenses/jquery.txt) | `inc/jquery/` |
+| [jQuery UI](https://jqueryui.com) (v1.14.2) | OpenJS Foundation e colaboradores | [MIT](wwwroot/webkit/web/assets/licenses/jquery.txt) | `inc/jqueryui/` |
+| [Socket.IO Client](https://socket.io) (v4.8.4) | Guillermo Rauch e colaboradores | [MIT](wwwroot/webkit/web/assets/licenses/socket-io.txt) | `inc/socket.io/` |
 
 ## Origem não identificada
 

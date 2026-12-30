@@ -1,6 +1,55 @@
-(function(f){if(typeof exports==="object"&&typeof module!=="undefined"){module.exports=f()}else if(typeof define==="function"&&define.amd){define([],f)}else{var g;if(typeof window!=="undefined"){g=window}else if(typeof global!=="undefined"){g=global}else if(typeof self!=="undefined"){g=self}else{g=this}g.Dygraph = f()}})(function(){var define,module,exports;var r=(function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
+/*UMD<<<*/(function(f){if(typeof exports==="object"&&typeof module!=="undefined"){module.exports=f()}else if(typeof define==="function"&&define.amd){define([],f)}else{var g;if(typeof window!=="undefined"){g=window}else if(typeof global!=="undefined"){g=global}else if(typeof self!=="undefined"){g=self}else{g=this}g.Dygraph = f()}})(function(){var define,module,exports;/*>>>UMD*/var r=(/*browser-pack{{{*/
+// modules are defined as an array
+// [ module function, map of requireuires ]
+//
+// map of requireuires is short require name -> numeric require
+//
+// anything defined in a previous bundle is accessed via the
+// orig method which is the requireuire for previous bundles
+
+(function() {
+
+function outer(modules, cache, entry) {
+    // Save the require from previous bundle to this closure if any
+    var previousRequire = typeof require == "function" && require;
+
+    function newRequire(name, jumped){
+        if(!cache[name]) {
+            if(!modules[name]) {
+                // if we cannot find the module within our internal map or
+                // cache jump to the current global require ie. the last bundle
+                // that was added to the page.
+                var currentRequire = typeof require == "function" && require;
+                if (!jumped && currentRequire) return currentRequire(name, true);
+
+                // If there are other bundles on this page the require from the
+                // previous one is saved to 'previousRequire'. Repeat this as
+                // many times as there are bundles until the module is found or
+                // we exhaust the require chain.
+                if (previousRequire) return previousRequire(name, true);
+                var err = new Error('Cannot find module \'' + name + '\'');
+                err.code = 'MODULE_NOT_FOUND';
+                throw err;
+            }
+            var m = cache[name] = {exports:{}};
+            modules[name][0].call(m.exports, function(x){
+                var id = modules[name][1][x];
+                return newRequire(id ? id : x);
+            },m,m.exports,outer,modules,cache,entry);
+        }
+        return cache[name].exports;
+    }
+    for(var i=0;i<entry.length;i++) newRequire(entry[i]);
+
+    // Override the current require with this new one
+    return newRequire;
+}
+
+return outer;
+
+})()/*}}}browser-pack*//*Dygraph(((*/({1:[function(require,module,exports){
 /*
- * dygraphs is MIT-licenced:
+ * dygraphs is MIT-licenced and fully human-made.
  *
  * Copyright (c) 2006, 2009, 2011, 2012, 2013, 2017
  * 	Dan Vanderkam <danvdk@gmail.com>
@@ -8,10 +57,9 @@
  * Copyright (c) 2011, 2013 Robert Konigsberg <konigsberg@google.com>
  * Copyright (c) 2013 David Eberlein <david.eberlein@ch.sauter-bc.com>
  * Copyright (c) 2013 Google, Inc.
- * Copyright (c) 2014 mirabilos <m@mirbsd.org>
  * Copyright (c) 2015 Petr Shevtsov <petr.shevtsov@gmail.com>
- * Copyright (c) 2022, 2023 mirabilos <t.glaser@tarent.de>
- *                    Deutsche Telekom LLCTO
+ * Copyright (c) 2014, 2022, 2023, 2025, 2026
+ * 	mirabilos <m$(date +%Y)@mirbsd.de>
  * and numerous contributors (see git log)
  *
  * Some tests additionally are:
@@ -35,8 +83,14 @@
  * Copyright (c) 2012 Google, Inc.
  * - Robert Konigsberg <konigsberg@google.com>
  *
- * The automatically added browser-pack shim is:
+ * Parts contributed by Deutsche Telekom LLCTO.
  *
+ * Further contributors can be found in the git history or on:
+ * https://github.com/danvk/dygraphs/graphs/contributors
+ *
+ * The automatically added umd and browser-pack shims are:
+ *
+ * Copyright (c) 2013 Forbes Lindesay <forbes@lindesay.co.uk>
  * Copyright (c) 2013, 2014 James Halliday <mail@substack.net>
  * Copyright (c) 2013 Roman Shtylman <shtylman@gmail.com>
  * Copyright (c) 2013 Esa-Matti Suuronen <esa-matti@suuronen.org>
@@ -66,16 +120,21 @@
  * The documentation and gallery uses Bootstrap and jQuery; see the
  * relevant licence files of those external libraries for details.
  *
+ * docs/aint.png is CC0-licenced, by Bethan Tovey-Walsh, via
+ * https://linguacelta.com/aint/
+ *
  * The icons under common/ are CC0-licenced and adapted by mirabilos.
  * In Debian, /usr/share/common-licenses/CC0-1.0 has the full text.
  */
 "use strict";
 
 },{}],"dygraphs/src/datahandler/bars-custom.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2013 David Eberlein (david.eberlein@ch.sauter-bc.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
 
 /**
@@ -84,14 +143,12 @@
  */
 
 /*global Dygraph:false */
-"use strict";
-
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports["default"] = void 0;
 var _bars = _interopRequireDefault(require("./bars"));
-function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { "default": obj }; }
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
 /**
  * @constructor
  * @extends Dygraph.DataHandlers.BarsHandler
@@ -167,15 +224,16 @@ CustomBarsHandler.prototype.rollingAverage = function (originalData, rollPeriod,
   }
   return rollingData;
 };
-var _default = CustomBarsHandler;
-exports["default"] = _default;
+var _default = exports["default"] = CustomBarsHandler;
 module.exports = exports.default;
 
 },{"./bars":"dygraphs/src/datahandler/bars.js"}],"dygraphs/src/datahandler/bars-error.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2013 David Eberlein (david.eberlein@ch.sauter-bc.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
 
 /**
@@ -184,14 +242,12 @@ module.exports = exports.default;
  */
 
 /*global Dygraph:false */
-"use strict";
-
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports["default"] = void 0;
 var _bars = _interopRequireDefault(require("./bars"));
-function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { "default": obj }; }
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
 /**
  * @constructor
  * @extends BarsHandler
@@ -270,15 +326,16 @@ ErrorBarsHandler.prototype.rollingAverage = function (originalData, rollPeriod, 
   }
   return rollingData;
 };
-var _default = ErrorBarsHandler;
-exports["default"] = _default;
+var _default = exports["default"] = ErrorBarsHandler;
 module.exports = exports.default;
 
 },{"./bars":"dygraphs/src/datahandler/bars.js"}],"dygraphs/src/datahandler/bars-fractions.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2013 David Eberlein (david.eberlein@ch.sauter-bc.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
 
 /**
@@ -288,14 +345,12 @@ module.exports = exports.default;
  */
 
 /*global Dygraph:false */
-"use strict";
-
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports["default"] = void 0;
 var _bars = _interopRequireDefault(require("./bars"));
-function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { "default": obj }; }
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
 /**
  * @constructor
  * @extends Dygraph.DataHandlers.BarsHandler
@@ -384,15 +439,16 @@ FractionsBarsHandler.prototype.rollingAverage = function (originalData, rollPeri
   }
   return rollingData;
 };
-var _default = FractionsBarsHandler;
-exports["default"] = _default;
+var _default = exports["default"] = FractionsBarsHandler;
 module.exports = exports.default;
 
 },{"./bars":"dygraphs/src/datahandler/bars.js"}],"dygraphs/src/datahandler/bars.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2013 David Eberlein (david.eberlein@ch.sauter-bc.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
 
 /**
@@ -404,15 +460,13 @@ module.exports = exports.default;
 
 /*global Dygraph:false */
 /*global DygraphLayout:false */
-"use strict";
-
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports["default"] = void 0;
 var _datahandler = _interopRequireDefault(require("./datahandler"));
 var _dygraphLayout = _interopRequireDefault(require("../dygraph-layout"));
-function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { "default": obj }; }
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
 /**
  * @constructor
  * @extends {Dygraph.DataHandler}
@@ -495,15 +549,16 @@ BarsHandler.prototype.onLineEvaluated = function (points, axis, logscale) {
     point.y_bottom = _dygraphLayout["default"].calcYNormal_(axis, point.yval_plus, logscale);
   }
 };
-var _default = BarsHandler;
-exports["default"] = _default;
+var _default = exports["default"] = BarsHandler;
 module.exports = exports.default;
 
 },{"../dygraph-layout":"dygraphs/src/dygraph-layout.js","./datahandler":"dygraphs/src/datahandler/datahandler.js"}],"dygraphs/src/datahandler/datahandler.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2013 David Eberlein (david.eberlein@ch.sauter-bc.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
 
 /**
@@ -542,8 +597,6 @@ module.exports = exports.default;
  */
 /*global Dygraph:false */
 /*global DygraphLayout:false */
-
-"use strict";
 
 /**
  *
@@ -706,15 +759,16 @@ handler.parseFloat = function (val) {
   // Assume it's a number or NaN. If it's something else, I'll be shocked.
   return val;
 };
-var _default = DygraphDataHandler;
-exports["default"] = _default;
+var _default = exports["default"] = DygraphDataHandler;
 module.exports = exports.default;
 
 },{}],"dygraphs/src/datahandler/default-fractions.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2013 David Eberlein (david.eberlein@ch.sauter-bc.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
 
 /**
@@ -723,15 +777,13 @@ module.exports = exports.default;
  */
 
 /*global Dygraph:false */
-"use strict";
-
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports["default"] = void 0;
 var _datahandler = _interopRequireDefault(require("./datahandler"));
 var _default2 = _interopRequireDefault(require("./default"));
-function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { "default": obj }; }
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
 /**
  * @extends DefaultHandler
  * @constructor
@@ -793,15 +845,16 @@ DefaultFractionHandler.prototype.rollingAverage = function (originalData, rollPe
   }
   return rollingData;
 };
-var _default = DefaultFractionHandler;
-exports["default"] = _default;
+var _default = exports["default"] = DefaultFractionHandler;
 module.exports = exports.default;
 
 },{"./datahandler":"dygraphs/src/datahandler/datahandler.js","./default":"dygraphs/src/datahandler/default.js"}],"dygraphs/src/datahandler/default.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2013 David Eberlein (david.eberlein@ch.sauter-bc.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
 
 /**
@@ -810,14 +863,12 @@ module.exports = exports.default;
  */
 
 /*global Dygraph:false */
-"use strict";
-
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports["default"] = void 0;
 var _datahandler = _interopRequireDefault(require("./datahandler"));
-function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { "default": obj }; }
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
 /**
  * @constructor
  * @extends Dygraph.DataHandler
@@ -894,15 +945,16 @@ DefaultHandler.prototype.getExtremeYValues = function getExtremeYValues(series, 
   }
   return [minY, maxY];
 };
-var _default = DefaultHandler;
-exports["default"] = _default;
+var _default = exports["default"] = DefaultHandler;
 module.exports = exports.default;
 
 },{"./datahandler":"dygraphs/src/datahandler/datahandler.js"}],"dygraphs/src/dygraph-canvas.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2006 Dan Vanderkam (danvdk@gmail.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
 
 /**
@@ -926,17 +978,14 @@ module.exports = exports.default;
  */
 
 /*global Dygraph:false */
-"use strict";
-
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports["default"] = void 0;
 var utils = _interopRequireWildcard(require("./dygraph-utils"));
 var _dygraph = _interopRequireDefault(require("./dygraph"));
-function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { "default": obj }; }
-function _getRequireWildcardCache(nodeInterop) { if (typeof WeakMap !== "function") return null; var cacheBabelInterop = new WeakMap(); var cacheNodeInterop = new WeakMap(); return (_getRequireWildcardCache = function _getRequireWildcardCache(nodeInterop) { return nodeInterop ? cacheNodeInterop : cacheBabelInterop; })(nodeInterop); }
-function _interopRequireWildcard(obj, nodeInterop) { if (!nodeInterop && obj && obj.__esModule) { return obj; } if (obj === null || typeof obj !== "object" && typeof obj !== "function") { return { "default": obj }; } var cache = _getRequireWildcardCache(nodeInterop); if (cache && cache.has(obj)) { return cache.get(obj); } var newObj = {}; var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var key in obj) { if (key !== "default" && Object.prototype.hasOwnProperty.call(obj, key)) { var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null; if (desc && (desc.get || desc.set)) { Object.defineProperty(newObj, key, desc); } else { newObj[key] = obj[key]; } } } newObj["default"] = obj; if (cache) { cache.set(obj, newObj); } return newObj; }
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
+function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, "default": e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
 /**
  * @constructor
  *
@@ -1691,8 +1740,7 @@ DygraphCanvasRenderer._fillPlotter = function (e) {
     ctx.fill();
   }
 };
-var _default = DygraphCanvasRenderer;
-exports["default"] = _default;
+var _default = exports["default"] = DygraphCanvasRenderer;
 module.exports = exports.default;
 
 },{"./dygraph":"dygraphs/src/dygraph.js","./dygraph-utils":"dygraphs/src/dygraph-utils.js"}],"dygraphs/src/dygraph-default-attrs.js":[function(require,module,exports){
@@ -1706,9 +1754,8 @@ var DygraphTickers = _interopRequireWildcard(require("./dygraph-tickers"));
 var _dygraphInteractionModel = _interopRequireDefault(require("./dygraph-interaction-model"));
 var _dygraphCanvas = _interopRequireDefault(require("./dygraph-canvas"));
 var utils = _interopRequireWildcard(require("./dygraph-utils"));
-function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { "default": obj }; }
-function _getRequireWildcardCache(nodeInterop) { if (typeof WeakMap !== "function") return null; var cacheBabelInterop = new WeakMap(); var cacheNodeInterop = new WeakMap(); return (_getRequireWildcardCache = function _getRequireWildcardCache(nodeInterop) { return nodeInterop ? cacheNodeInterop : cacheBabelInterop; })(nodeInterop); }
-function _interopRequireWildcard(obj, nodeInterop) { if (!nodeInterop && obj && obj.__esModule) { return obj; } if (obj === null || typeof obj !== "object" && typeof obj !== "function") { return { "default": obj }; } var cache = _getRequireWildcardCache(nodeInterop); if (cache && cache.has(obj)) { return cache.get(obj); } var newObj = {}; var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var key in obj) { if (key !== "default" && Object.prototype.hasOwnProperty.call(obj, key)) { var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null; if (desc && (desc.get || desc.set)) { Object.defineProperty(newObj, key, desc); } else { newObj[key] = obj[key]; } } } newObj["default"] = obj; if (cache) { cache.set(obj, newObj); } return newObj; }
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
+function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, "default": e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
 // Default attribute values.
 var DEFAULT_ATTRS = {
   highlightCircleSize: 3,
@@ -1817,15 +1864,16 @@ var DEFAULT_ATTRS = {
     }
   }
 };
-var _default = DEFAULT_ATTRS;
-exports["default"] = _default;
+var _default = exports["default"] = DEFAULT_ATTRS;
 module.exports = exports.default;
 
 },{"./dygraph-canvas":"dygraphs/src/dygraph-canvas.js","./dygraph-interaction-model":"dygraphs/src/dygraph-interaction-model.js","./dygraph-tickers":"dygraphs/src/dygraph-tickers.js","./dygraph-utils":"dygraphs/src/dygraph-utils.js"}],"dygraphs/src/dygraph-gviz.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2011 Dan Vanderkam (danvdk@gmail.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
 
 /**
@@ -1833,23 +1881,21 @@ module.exports = exports.default;
  * interface for a GViz (aka Google Visualization API) visualization.
  * It is designed to be a drop-in replacement for Google's AnnotatedTimeline,
  * so the documentation at
- * http://code.google.com/apis/chart/interactive/docs/gallery/annotatedtimeline.html
+ * https://developers.google.com/chart/interactive/docs/gallery/annotatedtimeline
  * translates over directly.
  *
  * For a full demo, see:
- * - http://dygraphs.com/tests/gviz.html
- * - http://dygraphs.com/tests/annotation-gviz.html
+ * - https://dygraphs.com/tests/gviz.html
+ * - https://dygraphs.com/tests/annotation-gviz.html
  */
 
 /*global Dygraph:false */
-"use strict";
-
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports["default"] = void 0;
 var _dygraph = _interopRequireDefault(require("./dygraph"));
-function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { "default": obj }; }
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
 /**
  * A wrapper around Dygraph that implements the gviz API.
  * @param {!HTMLDivElement} container The DOM object the visualization should
@@ -1907,15 +1953,16 @@ GVizChart.prototype.getSelection = function () {
   }
   return selection;
 };
-var _default = GVizChart;
-exports["default"] = _default;
+var _default = exports["default"] = GVizChart;
 module.exports = exports.default;
 
 },{"./dygraph":"dygraphs/src/dygraph.js"}],"dygraphs/src/dygraph-interaction-model.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2011 Robert Konigsberg (konigsberg@google.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
 
 /**
@@ -1925,15 +1972,12 @@ module.exports = exports.default;
  */
 
 /*global Dygraph:false */
-"use strict";
-
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports["default"] = void 0;
 var utils = _interopRequireWildcard(require("./dygraph-utils"));
-function _getRequireWildcardCache(nodeInterop) { if (typeof WeakMap !== "function") return null; var cacheBabelInterop = new WeakMap(); var cacheNodeInterop = new WeakMap(); return (_getRequireWildcardCache = function _getRequireWildcardCache(nodeInterop) { return nodeInterop ? cacheNodeInterop : cacheBabelInterop; })(nodeInterop); }
-function _interopRequireWildcard(obj, nodeInterop) { if (!nodeInterop && obj && obj.__esModule) { return obj; } if (obj === null || typeof obj !== "object" && typeof obj !== "function") { return { "default": obj }; } var cache = _getRequireWildcardCache(nodeInterop); if (cache && cache.has(obj)) { return cache.get(obj); } var newObj = {}; var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var key in obj) { if (key !== "default" && Object.prototype.hasOwnProperty.call(obj, key)) { var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null; if (desc && (desc.get || desc.set)) { Object.defineProperty(newObj, key, desc); } else { newObj[key] = obj[key]; } } } newObj["default"] = obj; if (cache) { cache.set(obj, newObj); } return newObj; }
+function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, "default": e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
 /**
  * You can drag this many pixels past the edge of the chart and still have it
  * be considered a zoom. This makes it easier to zoom to the exact edge of the
@@ -2267,7 +2311,7 @@ DygraphInteraction.endZoom = function (event, g, context) {
 
   // The zoom rectangle is visibly clipped to the plot area, so its behavior
   // should be as well.
-  // See http://code.google.com/p/dygraphs/issues/detail?id=280
+  // See https://code.google.com/archive/p/dygraphs/issues/280
   var plotArea = g.getArea();
   if (context.regionWidth >= 10 && context.dragDirection == utils.HORIZONTAL) {
     var left = Math.min(context.dragStartX, context.dragEndX),
@@ -2314,7 +2358,6 @@ DygraphInteraction.startTouch = function (event, g, context) {
       // identifier: t.identifier
     });
   }
-
   context.initialTouches = touches;
   if (touches.length == 1) {
     // This is just a swipe.
@@ -2535,7 +2578,7 @@ DygraphInteraction.defaultModel = {
         DygraphInteraction.movePan(event, g, context);
       }
     };
-    var mouseup = function mouseup(event) {
+    var _mouseup = function mouseup(event) {
       if (context.isZooming) {
         if (context.dragEndX !== null) {
           DygraphInteraction.endZoom(event, g, context);
@@ -2546,11 +2589,11 @@ DygraphInteraction.defaultModel = {
         DygraphInteraction.endPan(event, g, context);
       }
       utils.removeEvent(document, 'mousemove', mousemove);
-      utils.removeEvent(document, 'mouseup', mouseup);
+      utils.removeEvent(document, 'mouseup', _mouseup);
       context.destroy();
     };
     g.addAndTrackEvent(document, 'mousemove', mousemove);
-    g.addAndTrackEvent(document, 'mouseup', mouseup);
+    g.addAndTrackEvent(document, 'mouseup', _mouseup);
   },
   willDestroyContextMyself: true,
   touchstart: function touchstart(event, g, context) {
@@ -2622,15 +2665,16 @@ DygraphInteraction.dragIsPanInteractionModel = {
     }
   }
 };
-var _default = DygraphInteraction;
-exports["default"] = _default;
+var _default = exports["default"] = DygraphInteraction;
 module.exports = exports.default;
 
 },{"./dygraph-utils":"dygraphs/src/dygraph-utils.js"}],"dygraphs/src/dygraph-layout.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2011 Dan Vanderkam (danvdk@gmail.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
 
 /**
@@ -2639,15 +2683,12 @@ module.exports = exports.default;
  */
 
 /*global Dygraph:false */
-"use strict";
-
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports["default"] = void 0;
 var utils = _interopRequireWildcard(require("./dygraph-utils"));
-function _getRequireWildcardCache(nodeInterop) { if (typeof WeakMap !== "function") return null; var cacheBabelInterop = new WeakMap(); var cacheNodeInterop = new WeakMap(); return (_getRequireWildcardCache = function _getRequireWildcardCache(nodeInterop) { return nodeInterop ? cacheNodeInterop : cacheBabelInterop; })(nodeInterop); }
-function _interopRequireWildcard(obj, nodeInterop) { if (!nodeInterop && obj && obj.__esModule) { return obj; } if (obj === null || typeof obj !== "object" && typeof obj !== "function") { return { "default": obj }; } var cache = _getRequireWildcardCache(nodeInterop); if (cache && cache.has(obj)) { return cache.get(obj); } var newObj = {}; var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var key in obj) { if (key !== "default" && Object.prototype.hasOwnProperty.call(obj, key)) { var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null; if (desc && (desc.get || desc.set)) { Object.defineProperty(newObj, key, desc); } else { newObj[key] = obj[key]; } } } newObj["default"] = obj; if (cache) { cache.set(obj, newObj); } return newObj; }
+function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, "default": e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
 /**
  * Creates a new DygraphLayout object.
  *
@@ -2872,11 +2913,14 @@ DygraphLayout.prototype._evaluateLineCharts = function () {
     var axis = this.dygraph_.axisPropertiesForSeries(setName);
     // TODO (konigsberg): use optionsForAxis instead.
     var logscale = this.dygraph_.attributes_.getForSeries("logscale", setName);
+    var outOfXBounds = 0,
+      outOfYBounds = 0;
     for (var j = 0; j < points.length; j++) {
       var point = points[j];
 
       // Range from 0-1 where 0 represents left and 1 represents right.
       point.x = DygraphLayout.calcXNormal_(point.xval, this._xAxis, isLogscaleForX);
+      outOfXBounds += point.x < 0 || point.x > 1;
       // Range from 0-1 where 0 represents top and 1 represents bottom
       var yval = point.yval;
       if (isStacked) {
@@ -2892,6 +2936,13 @@ DygraphLayout.prototype._evaluateLineCharts = function () {
         }
       }
       point.y = DygraphLayout.calcYNormal_(axis, yval, logscale);
+      outOfYBounds += point.y < 0 || point.y > 1;
+    }
+    if (outOfXBounds > 2) {
+      console.warn(outOfXBounds + ' points out of X bounds:' + this._xAxis.minval + ' - ' + this._xAxis.maxval);
+    }
+    if (outOfYBounds > 0) {
+      console.warn(outOfYBounds + ' points out of Y bounds:' + axis.minyval + ' - ' + axis.maxyval);
     }
     this.dygraph_.dataHandler_.onLineEvaluated(points, axis, logscale);
   }
@@ -2979,19 +3030,17 @@ DygraphLayout.prototype.removeAllDatasets = function () {
   this.setPointsLengths = [];
   this.setPointsOffsets = [];
 };
-var _default = DygraphLayout;
-exports["default"] = _default;
+var _default = exports["default"] = DygraphLayout;
 module.exports = exports.default;
 
 },{"./dygraph-utils":"dygraphs/src/dygraph-utils.js"}],"dygraphs/src/dygraph-options-reference.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2011 Dan Vanderkam (danvdk@gmail.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
-
-"use strict";
-
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
@@ -3818,15 +3867,16 @@ if (true) {
     }
   }
 }
-var _default = OPTIONS_REFERENCE;
-exports["default"] = _default;
+var _default = exports["default"] = OPTIONS_REFERENCE;
 module.exports = exports.default;
 
 },{}],"dygraphs/src/dygraph-options.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2011 Dan Vanderkam (danvdk@gmail.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
 
 /**
@@ -3836,8 +3886,6 @@ module.exports = exports.default;
 
 // TODO: remove this jshint directive & fix the warnings.
 /*jshint sub:true */
-"use strict";
-
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
@@ -3845,16 +3893,14 @@ exports["default"] = void 0;
 var utils = _interopRequireWildcard(require("./dygraph-utils"));
 var _dygraphDefaultAttrs = _interopRequireDefault(require("./dygraph-default-attrs"));
 var _dygraphOptionsReference = _interopRequireDefault(require("./dygraph-options-reference"));
-function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { "default": obj }; }
-function _getRequireWildcardCache(nodeInterop) { if (typeof WeakMap !== "function") return null; var cacheBabelInterop = new WeakMap(); var cacheNodeInterop = new WeakMap(); return (_getRequireWildcardCache = function _getRequireWildcardCache(nodeInterop) { return nodeInterop ? cacheNodeInterop : cacheBabelInterop; })(nodeInterop); }
-function _interopRequireWildcard(obj, nodeInterop) { if (!nodeInterop && obj && obj.__esModule) { return obj; } if (obj === null || typeof obj !== "object" && typeof obj !== "function") { return { "default": obj }; } var cache = _getRequireWildcardCache(nodeInterop); if (cache && cache.has(obj)) { return cache.get(obj); } var newObj = {}; var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var key in obj) { if (key !== "default" && Object.prototype.hasOwnProperty.call(obj, key)) { var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null; if (desc && (desc.get || desc.set)) { Object.defineProperty(newObj, key, desc); } else { newObj[key] = obj[key]; } } } newObj["default"] = obj; if (cache) { cache.set(obj, newObj); } return newObj; }
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
+function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, "default": e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
 /*
  * Interesting member variables: (REMOVING THIS LIST AS I CLOSURIZE)
  * global_ - global attributes (common among all graphs, AIUI)
  * user - attributes set by the user
  * series_ - { seriesName -> { idx, yAxis, options }}
  */
-
 /**
  * This parses attributes into an object that can be easily queried.
  *
@@ -3951,7 +3997,6 @@ DygraphOptions.prototype.reparseSeries = function () {
   if (!labels) {
     return; // -- can't do more for now, will parse after getting the labels.
   }
-
   this.labels_ = labels.slice(1);
   this.yAxes_ = [{
     series: [],
@@ -4216,15 +4261,16 @@ if (true) {
     WARNINGS = {};
   };
 }
-var _default = DygraphOptions;
-exports["default"] = _default;
+var _default = exports["default"] = DygraphOptions;
 module.exports = exports.default;
 
 },{"./dygraph-default-attrs":"dygraphs/src/dygraph-default-attrs.js","./dygraph-options-reference":"dygraphs/src/dygraph-options-reference.js","./dygraph-utils":"dygraphs/src/dygraph-utils.js"}],"dygraphs/src/dygraph-tickers.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2011 Dan Vanderkam (danvdk@gmail.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
 
 /**
@@ -4285,15 +4331,12 @@ module.exports = exports.default;
 
 /*jshint sub:true */
 /*global Dygraph:false */
-"use strict";
-
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports.pickDateTickGranularity = exports.numericTicks = exports.numericLinearTicks = exports.getDateAxis = exports.dateTicker = exports.Granularity = void 0;
+exports.pickDateTickGranularity = exports.numericTicks = exports.numericLinearTicks = exports.integerTicks = exports.getDateAxis = exports.dateTicker = exports.Granularity = void 0;
 var utils = _interopRequireWildcard(require("./dygraph-utils"));
-function _getRequireWildcardCache(nodeInterop) { if (typeof WeakMap !== "function") return null; var cacheBabelInterop = new WeakMap(); var cacheNodeInterop = new WeakMap(); return (_getRequireWildcardCache = function _getRequireWildcardCache(nodeInterop) { return nodeInterop ? cacheNodeInterop : cacheBabelInterop; })(nodeInterop); }
-function _interopRequireWildcard(obj, nodeInterop) { if (!nodeInterop && obj && obj.__esModule) { return obj; } if (obj === null || typeof obj !== "object" && typeof obj !== "function") { return { "default": obj }; } var cache = _getRequireWildcardCache(nodeInterop); if (cache && cache.has(obj)) { return cache.get(obj); } var newObj = {}; var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var key in obj) { if (key !== "default" && Object.prototype.hasOwnProperty.call(obj, key)) { var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null; if (desc && (desc.get || desc.set)) { Object.defineProperty(newObj, key, desc); } else { newObj[key] = obj[key]; } } } newObj["default"] = obj; if (cache) { cache.set(obj, newObj); } return newObj; }
+function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, "default": e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
 /** @typedef {Array.<{v:number, label:string, label_v:(string|undefined)}>} */
 var TickList = undefined; // the ' = undefined' keeps jshint happy.
 
@@ -4309,7 +4352,7 @@ var TickList = undefined; // the ' = undefined' keeps jshint happy.
 var Ticker = undefined; // the ' = undefined' keeps jshint happy.
 
 /** @type {Ticker} */
-var numericLinearTicks = function numericLinearTicks(a, b, pixels, opts, dygraph, vals) {
+var numericLinearTicks = exports.numericLinearTicks = function numericLinearTicks(a, b, pixels, opts, dygraph, vals) {
   var nonLogscaleOpts = function nonLogscaleOpts(opt) {
     if (opt === 'logscale') return false;
     return opts(opt);
@@ -4318,8 +4361,7 @@ var numericLinearTicks = function numericLinearTicks(a, b, pixels, opts, dygraph
 };
 
 /** @type {Ticker} */
-exports.numericLinearTicks = numericLinearTicks;
-var numericTicks = function numericTicks(a, b, pixels, opts, dygraph, vals) {
+var numericTicks = exports.numericTicks = function numericTicks(a, b, pixels, opts, dygraph, vals) {
   var pixels_per_tick = /** @type{number} */opts('pixelsPerLabel');
   var ticks = [];
   var i, j, tickV, nTicks;
@@ -4441,8 +4483,15 @@ var numericTicks = function numericTicks(a, b, pixels, opts, dygraph, vals) {
 };
 
 /** @type {Ticker} */
-exports.numericTicks = numericTicks;
-var dateTicker = function dateTicker(a, b, pixels, opts, dygraph, vals) {
+var integerTicks = exports.integerTicks = function integerTicks(a, b, pixels, opts, dygraph, vals) {
+  var allTicks = numericTicks(a, b, pixels, opts, dygraph, vals);
+  return allTicks.filter(function (tick) {
+    return tick.v % 1 === 0;
+  });
+};
+
+/** @type {Ticker} */
+var dateTicker = exports.dateTicker = function dateTicker(a, b, pixels, opts, dygraph, vals) {
   var chosen = pickDateTickGranularity(a, b, pixels, opts);
   if (chosen >= 0) {
     return getDateAxis(a, b, chosen, opts, dygraph);
@@ -4453,8 +4502,7 @@ var dateTicker = function dateTicker(a, b, pixels, opts, dygraph, vals) {
 };
 
 // Time granularity enumeration
-exports.dateTicker = dateTicker;
-var Granularity = {
+var Granularity = exports.Granularity = {
   MILLISECONDLY: 0,
   TWO_MILLISECONDLY: 1,
   FIVE_MILLISECONDLY: 2,
@@ -4489,7 +4537,6 @@ var Granularity = {
 
 // Date components enumeration (in the order of the arguments in Date)
 // TODO: make this an @enum
-exports.Granularity = Granularity;
 var DateField = {
   DATEFIELD_Y: 0,
   DATEFIELD_M: 1,
@@ -4690,7 +4737,7 @@ var PREFERRED_LOG_TICK_VALUES = function () {
  * @return {number} The appropriate axis granularity for this chart. See the
  *     enumeration of possible values in dygraph-tickers.js.
  */
-var pickDateTickGranularity = function pickDateTickGranularity(a, b, pixels, opts) {
+var pickDateTickGranularity = exports.pickDateTickGranularity = function pickDateTickGranularity(a, b, pixels, opts) {
   var pixels_per_tick = /** @type{number} */opts('pixelsPerLabel');
   for (var i = 0; i < Granularity.NUM_GRANULARITIES; i++) {
     var num_ticks = numDateTicks(a, b, i);
@@ -4708,7 +4755,6 @@ var pickDateTickGranularity = function pickDateTickGranularity(a, b, pixels, opt
  * @param {number} granularity (one of the granularities enumerated above)
  * @return {number} (Approximate) number of ticks that would result.
  */
-exports.pickDateTickGranularity = pickDateTickGranularity;
 var numDateTicks = function numDateTicks(start_time, end_time, granularity) {
   var spacing = TICK_PLACEMENT[granularity].spacing;
   return Math.round(1.0 * (end_time - start_time) / spacing);
@@ -4723,7 +4769,7 @@ var numDateTicks = function numDateTicks(start_time, end_time, granularity) {
  * @param {Dygraph=} dg
  * @return {!TickList}
  */
-var getDateAxis = function getDateAxis(start_time, end_time, granularity, opts, dg) {
+var getDateAxis = exports.getDateAxis = function getDateAxis(start_time, end_time, granularity, opts, dg) {
   var formatter = /** @type{AxisLabelFormatter} */
   opts("axisLabelFormatter");
   var utc = opts("labelsUTC");
@@ -4806,13 +4852,14 @@ var getDateAxis = function getDateAxis(start_time, end_time, granularity, opts, 
   }
   return ticks;
 };
-exports.getDateAxis = getDateAxis;
 
 },{"./dygraph-utils":"dygraphs/src/dygraph-utils.js"}],"dygraphs/src/dygraph-utils.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2011 Dan Vanderkam (danvdk@gmail.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
 
 /**
@@ -4823,14 +4870,13 @@ exports.getDateAxis = getDateAxis;
  */
 
 /*global Dygraph:false, Node:false */
-"use strict";
-
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.HORIZONTAL = exports.DateAccessorsUTC = exports.DateAccessorsLocal = exports.DOT_DASH_LINE = exports.DOTTED_LINE = exports.DASHED_LINE = exports.Circles = void 0;
 exports.Iterator = Iterator;
-exports.addEvent = exports.VERTICAL = exports.LOG_SCALE = exports.LN_TEN = void 0;
+exports.VERTICAL = exports.LOG_SCALE = exports.LN_TEN = void 0;
+exports.addEvent = addEvent;
 exports.binarySearch = binarySearch;
 exports.cancelEvent = cancelEvent;
 exports.clone = clone;
@@ -4846,7 +4892,7 @@ exports.dragGetX_ = dragGetX_;
 exports.dragGetY_ = dragGetY_;
 exports.findPos = findPos;
 exports.floatFormat = floatFormat;
-exports.getContext = void 0;
+exports.getContext = getContext;
 exports.getContextPixelRatio = getContextPixelRatio;
 exports.hmsString_ = hmsString_;
 exports.hsvToRGB = hsvToRGB;
@@ -4857,7 +4903,8 @@ exports.isNodeContainedBy = isNodeContainedBy;
 exports.isOK = isOK;
 exports.isPixelChangingOptionList = isPixelChangingOptionList;
 exports.isValidPoint = isValidPoint;
-exports.logRangeFraction = exports.log10 = void 0;
+exports.log10 = log10;
+exports.logRangeFraction = logRangeFraction;
 exports.numberAxisLabelFormatter = numberAxisLabelFormatter;
 exports.numberValueFormatter = numberValueFormatter;
 exports.pageX = pageX;
@@ -4876,8 +4923,7 @@ exports.update = update;
 exports.updateDeep = updateDeep;
 exports.zeropad = zeropad;
 var DygraphTickers = _interopRequireWildcard(require("./dygraph-tickers"));
-function _getRequireWildcardCache(nodeInterop) { if (typeof WeakMap !== "function") return null; var cacheBabelInterop = new WeakMap(); var cacheNodeInterop = new WeakMap(); return (_getRequireWildcardCache = function _getRequireWildcardCache(nodeInterop) { return nodeInterop ? cacheNodeInterop : cacheBabelInterop; })(nodeInterop); }
-function _interopRequireWildcard(obj, nodeInterop) { if (!nodeInterop && obj && obj.__esModule) { return obj; } if (obj === null || typeof obj !== "object" && typeof obj !== "function") { return { "default": obj }; } var cache = _getRequireWildcardCache(nodeInterop); if (cache && cache.has(obj)) { return cache.get(obj); } var newObj = {}; var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var key in obj) { if (key !== "default" && Object.prototype.hasOwnProperty.call(obj, key)) { var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null; if (desc && (desc.get || desc.set)) { Object.defineProperty(newObj, key, desc); } else { newObj[key] = obj[key]; } } } newObj["default"] = obj; if (cache) { cache.set(obj, newObj); } return newObj; }
+function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, "default": e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
 /**
  * @param {*} o
  * @return {string}
@@ -4886,19 +4932,17 @@ function _interopRequireWildcard(obj, nodeInterop) { if (!nodeInterop && obj && 
 function type(o) {
   return o === null ? 'null' : typeof o;
 }
-var LOG_SCALE = 10;
-exports.LOG_SCALE = LOG_SCALE;
-var LN_TEN = Math.log(LOG_SCALE);
+var LOG_SCALE = exports.LOG_SCALE = 10;
+var LN_TEN = exports.LN_TEN = Math.log(LOG_SCALE);
 
 /**
  * @private
  * @param {number} x
  * @return {number}
  */
-exports.LN_TEN = LN_TEN;
-var log10 = function log10(x) {
+function log10(x) {
   return Math.log(x) / LN_TEN;
-};
+}
 
 /**
  * @private
@@ -4907,8 +4951,7 @@ var log10 = function log10(x) {
  * @param {number} pct
  * @return {number}
  */
-exports.log10 = log10;
-var logRangeFraction = function logRangeFraction(r0, r1, pct) {
+function logRangeFraction(r0, r1, pct) {
   // Computing the inverse of toPercentXCoord. The function was arrived at with
   // the following steps:
   //
@@ -4932,24 +4975,19 @@ var logRangeFraction = function logRangeFraction(r0, r1, pct) {
   var exponent = logr0 + pct * (logr1 - logr0);
   var value = Math.pow(LOG_SCALE, exponent);
   return value;
-};
+}
 
 /** A dotted line stroke pattern. */
-exports.logRangeFraction = logRangeFraction;
-var DOTTED_LINE = [2, 2];
+var DOTTED_LINE = exports.DOTTED_LINE = [2, 2];
 /** A dashed line stroke pattern. */
-exports.DOTTED_LINE = DOTTED_LINE;
-var DASHED_LINE = [7, 3];
+var DASHED_LINE = exports.DASHED_LINE = [7, 3];
 /** A dot dash stroke pattern. */
-exports.DASHED_LINE = DASHED_LINE;
-var DOT_DASH_LINE = [7, 2, 2, 2];
+var DOT_DASH_LINE = exports.DOT_DASH_LINE = [7, 2, 2, 2];
 
 // Directions for panning and zooming. Use bit operations when combined
 // values are possible.
-exports.DOT_DASH_LINE = DOT_DASH_LINE;
-var HORIZONTAL = 1;
-exports.HORIZONTAL = HORIZONTAL;
-var VERTICAL = 2;
+var HORIZONTAL = exports.HORIZONTAL = 1;
+var VERTICAL = exports.VERTICAL = 2;
 
 /**
  * Return the 2d context for a dygraph canvas.
@@ -4961,11 +4999,19 @@ var VERTICAL = 2;
  * @return {!CanvasRenderingContext2D}
  * @private
  */
-exports.VERTICAL = VERTICAL;
-var getContext = function getContext(canvas) {
-  return (/** @type{!CanvasRenderingContext2D}*/canvas.getContext("2d")
-  );
-};
+function getContext(canvas) {
+  return /** @type{!CanvasRenderingContext2D}*/canvas.getContext("2d");
+}
+
+/**
+ * EventListener options
+ */
+function _eventListenerOptions(type) {
+  return type === 'touchstart' || type === 'touchmove' ? {
+    "capture": false,
+    "passive": true
+  } : false;
+}
 
 /**
  * Add an event handler.
@@ -4975,10 +5021,9 @@ var getContext = function getContext(canvas) {
  *     on the event. The function takes one parameter: the event object.
  * @private
  */
-exports.getContext = getContext;
-var addEvent = function addEvent(elem, type, fn) {
-  elem.addEventListener(type, fn, false);
-};
+function addEvent(elem, type, fn) {
+  elem.addEventListener(type, fn, _eventListenerOptions(type));
+}
 
 /**
  * Remove an event handler.
@@ -4987,16 +5032,15 @@ var addEvent = function addEvent(elem, type, fn) {
  * @param {function(Event):(boolean|undefined)} fn The function to call
  *     on the event. The function takes one parameter: the event object.
  */
-exports.addEvent = addEvent;
 function removeEvent(elem, type, fn) {
-  elem.removeEventListener(type, fn, false);
+  elem.removeEventListener(type, fn, _eventListenerOptions(type));
 }
 
 /**
  * Cancels further processing of an event. This is useful to prevent default
  * browser actions, e.g. highlighting text on a double-click.
  * Based on the article at
- * http://www.switchonthecode.com/tutorials/javascript-tutorial-the-scroll-wheel
+ * https://web.archive.org/web/20121026013839/http://www.switchonthecode.com/tutorials/javascript-tutorial-the-scroll-wheel
  * @param {!Event} e The event whose normal behavior should be canceled.
  * @private
  */
@@ -5225,7 +5269,7 @@ function zeropad(x) {
  * day, hour, minute, second and millisecond) according to local time,
  * and factory method to call the Date constructor with an array of arguments.
  */
-var DateAccessorsLocal = {
+var DateAccessorsLocal = exports.DateAccessorsLocal = {
   getFullYear: function getFullYear(d) {
     return d.getFullYear();
   },
@@ -5260,8 +5304,7 @@ var DateAccessorsLocal = {
  * day of month, hour, minute, second and millisecond) according to UTC time,
  * and factory method to call the Date constructor with an array of arguments.
  */
-exports.DateAccessorsLocal = DateAccessorsLocal;
-var DateAccessorsUTC = {
+var DateAccessorsUTC = exports.DateAccessorsUTC = {
   getFullYear: function getFullYear(d) {
     return d.getUTCFullYear();
   },
@@ -5299,7 +5342,6 @@ var DateAccessorsUTC = {
  * @return {string} A time of the form "HH:MM" or "HH:MM:SS"
  * @private
  */
-exports.DateAccessorsUTC = DateAccessorsUTC;
 function hmsString_(hh, mm, ss, ms) {
   var ret = zeropad(hh) + ":" + zeropad(mm);
   if (ss) {
@@ -5419,8 +5461,8 @@ function binarySearch(val, arry, abs, low, high) {
  * @return {number} Milliseconds since epoch.
  * @private
  */
+var _dateParser_re = /-/g;
 function dateParser(dateStr) {
-  var dateStrSlashed;
   var d;
 
   // Let the system try the format first, with one caveat:
@@ -5428,27 +5470,24 @@ function dateParser(dateStr) {
   // dygraphs displays dates in local time, so this will result in surprising
   // inconsistencies. But if you specify "T" or "Z" (i.e. YYYY-MM-DDTHH:MM:SS),
   // then you probably know what you're doing, so we'll let you go ahead.
-  // Issue: http://code.google.com/p/dygraphs/issues/detail?id=255
+  // Issue: https://code.google.com/archive/p/dygraphs/issues/255
   if (dateStr.search("-") == -1 || dateStr.search("T") != -1 || dateStr.search("Z") != -1) {
     d = dateStrToMillis(dateStr);
-    if (d && !isNaN(d)) return d;
+    if (d != null && !isNaN(d)) return d;
   }
   if (dateStr.search("-") != -1) {
     // e.g. '2009-7-12' or '2009-07-12'
-    dateStrSlashed = dateStr.replace("-", "/", "g");
-    while (dateStrSlashed.search("-") != -1) {
-      dateStrSlashed = dateStrSlashed.replace("-", "/");
-    }
+    var dateStrSlashed = dateStr.replace(_dateParser_re, "/");
     d = dateStrToMillis(dateStrSlashed);
-  } else {
-    // Any format that Date.parse will accept, e.g. "2009/07/12" or
-    // "2009/07/12 12:34:56"
-    d = dateStrToMillis(dateStr);
+    if (d != null && !isNaN(d)) return d;
   }
-  if (!d || isNaN(d)) {
-    console.error("Couldn't parse " + dateStr + " as a date");
-  }
-  return d;
+
+  // Any format that Date.parse will accept, e.g. "2009/07/12" or
+  // "2009/07/12 12:34:56"
+  d = dateStrToMillis(dateStr);
+  if (d != null && !isNaN(d)) return d;
+  console.error("Couldn't parse " + dateStr + " as a date");
+  return NaN;
 }
 
 /**
@@ -5586,8 +5625,8 @@ function createCanvas() {
 /**
  * Returns the context's pixel ratio, which is the ratio between the device
  * pixel ratio and the backing store ratio. Typically this is 1 for conventional
- * displays, and > 1 for HiDPI displays (such as the Retina MBP).
- * See http://www.html5rocks.com/en/tutorials/canvas/hidpi/ for more details.
+ * displays, and > 1 for HiDPI displays (such as the Retina MBP). For more, see:
+ * https://web.archive.org/web/20200806170103/https://html5rocks.com/en/tutorials/canvas/hidpi/
  *
  * @param {!CanvasRenderingContext2D} context The canvas's 2d context.
  * @return {number} The ratio of the device pixel ratio and the backing store
@@ -5677,10 +5716,10 @@ function createIterator(array, start, length, opt_predicate) {
 }
 
 // Shim layer with setTimeout fallback.
-// From: http://paulirish.com/2011/requestanimationframe-for-smart-animating/
+// From: https://www.paulirish.com/2011/requestanimationframe-for-smart-animating/
 // Should be called with the window context:
 //   Dygraph.requestAnimFrame.call(window, function() {})
-var requestAnimFrame = function () {
+var requestAnimFrame = exports.requestAnimFrame = function () {
   return window.requestAnimationFrame || window.webkitRequestAnimationFrame || window.mozRequestAnimationFrame || window.oRequestAnimationFrame || window.msRequestAnimationFrame || function (callback) {
     window.setTimeout(callback, 1000 / 60);
   };
@@ -5699,7 +5738,6 @@ var requestAnimFrame = function () {
  * @param {function()} cleanupFn A function to call after all repeatFn calls.
  * @private
  */
-exports.requestAnimFrame = requestAnimFrame;
 function repeatAndCleanup(repeatFn, maxFrames, framePeriodInMillis, cleanupFn) {
   var frameNumber = 0;
   var previousFrameNumber;
@@ -5844,7 +5882,7 @@ function isPixelChangingOptionList(labels, attrs) {
   }
   return false;
 }
-var Circles = {
+var Circles = exports.Circles = {
   DEFAULT: function DEFAULT(g, name, ctx, canvasx, canvasy, color, radius) {
     ctx.beginPath();
     ctx.fillStyle = color;
@@ -5859,7 +5897,6 @@ var Circles = {
  * @param {string} data
  * @return {?string} the delimiter that was detected (or null on failure).
  */
-exports.Circles = Circles;
 function detectLineDelimiter(data) {
   for (var i = 0; i < data.length; i++) {
     var code = data.charAt(i);
@@ -6095,7 +6132,6 @@ function numberValueFormatter(x, opts) {
     }
     // else fall through
   }
-
   if (absx >= Math.pow(10, maxNumberWidth) || absx < Math.pow(10, -digits)) {
     // switch to scientific notation if we underflow or overflow fixed display
     label = x.toExponential(digits);
@@ -6243,8 +6279,56 @@ function setupDOMready_(self) {
 }
 
 },{"./dygraph-tickers":"dygraphs/src/dygraph-tickers.js"}],"dygraphs/src/dygraph.js":[function(require,module,exports){
-"use strict";
+'use strict';
 
+/**
+ * @license
+ * Copyright 2006 Dan Vanderkam (danvdk@gmail.com)
+ * MIT-licenced: https://opensource.org/license/MIT
+ */
+
+/**
+ * @fileoverview Creates an interactive, zoomable graph based on a CSV file or
+ * string. Dygraph can handle multiple series with or without high/low bands.
+ * The date/value ranges will be automatically set. Dygraph uses the
+ * &lt;canvas&gt; tag, so it only works in FF1.5+.
+ * See the source or https://dygraphs.com/ for more information.
+ * @author danvdk@gmail.com (Dan Vanderkam)
+ */
+
+/*
+  Usage:
+   <div id="graphdiv" style="width:800px; height:500px;"></div>
+   <script type="text/javascript"><!--//--><![CDATA[//><!--
+   $(function onDOMready() {
+     new Dygraph(document.getElementById("graphdiv"),
+                 "datafile.csv",  // CSV file with headers
+                 { }); // options
+   });
+   //--><!]]></script>
+
+ The CSV file is of the form
+
+   Date,SeriesA,SeriesB,SeriesC
+   YYYY-MM-DD,A1,B1,C1
+   YYYY-MM-DD,A2,B2,C2
+
+ If the 'errorBars' option is set in the constructor, the input should be of
+ the form
+   Date,SeriesA,SeriesB,...
+   YYYY-MM-DD,A1,sigmaA1,B1,sigmaB1,...
+   YYYY-MM-DD,A2,sigmaA2,B2,sigmaB2,...
+
+ If the 'fractions' option is set, the input should be of the form:
+
+   Date,SeriesA,SeriesB,...
+   YYYY-MM-DD,A1/B1,A2/B2,...
+   YYYY-MM-DD,A1/B1,A2/B2,...
+
+ And high/low bands will be calculated automatically using a binomial distribution.
+
+ For further documentation and examples, see https://dygraphs.com/
+ */
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
@@ -6271,17 +6355,14 @@ var _grid = _interopRequireDefault(require("./plugins/grid"));
 var _legend = _interopRequireDefault(require("./plugins/legend"));
 var _rangeSelector = _interopRequireDefault(require("./plugins/range-selector"));
 var _dygraphGviz = _interopRequireDefault(require("./dygraph-gviz"));
-function _getRequireWildcardCache(nodeInterop) { if (typeof WeakMap !== "function") return null; var cacheBabelInterop = new WeakMap(); var cacheNodeInterop = new WeakMap(); return (_getRequireWildcardCache = function _getRequireWildcardCache(nodeInterop) { return nodeInterop ? cacheNodeInterop : cacheBabelInterop; })(nodeInterop); }
-function _interopRequireWildcard(obj, nodeInterop) { if (!nodeInterop && obj && obj.__esModule) { return obj; } if (obj === null || typeof obj !== "object" && typeof obj !== "function") { return { "default": obj }; } var cache = _getRequireWildcardCache(nodeInterop); if (cache && cache.has(obj)) { return cache.get(obj); } var newObj = {}; var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var key in obj) { if (key !== "default" && Object.prototype.hasOwnProperty.call(obj, key)) { var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null; if (desc && (desc.get || desc.set)) { Object.defineProperty(newObj, key, desc); } else { newObj[key] = obj[key]; } } } newObj["default"] = obj; if (cache) { cache.set(obj, newObj); } return newObj; }
-function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { "default": obj }; }
-function _slicedToArray(arr, i) { return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest(); }
+function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, "default": e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
-function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
-function _iterableToArrayLimit(arr, i) { var _i = null == arr ? null : "undefined" != typeof Symbol && arr[Symbol.iterator] || arr["@@iterator"]; if (null != _i) { var _s, _e, _x, _r, _arr = [], _n = !0, _d = !1; try { if (_x = (_i = _i.call(arr)).next, 0 === i) { if (Object(_i) !== _i) return; _n = !1; } else for (; !(_n = (_s = _x.call(_i)).done) && (_arr.push(_s.value), _arr.length !== i); _n = !0); } catch (err) { _d = !0, _e = err; } finally { try { if (!_n && null != _i["return"] && (_r = _i["return"](), Object(_r) !== _r)) return; } finally { if (_d) throw _e; } } return _arr; } }
-function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
-"use strict";
-
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 /**
  * @class Creates an interactive, zoomable chart.
  * @name Dygraph
@@ -6290,18 +6371,19 @@ function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
  * @param {div | String} div A div or the id of a div into which to construct
  * the chart. Must not have any padding.
  * @param {String | Function} file A file containing CSV data or a function
- * that returns this data. The most basic expected format for each line is
- * "YYYY/MM/DD,val1,val2,...". For more information, see
- * http://dygraphs.com/data.html.
+ * that returns this data. The most basic expected format for each line is:
+ * "YYYY/MM/DD,val1,val2,..."
+ * For more information, see: https://dygraphs.com/data.html
+ *
  * @param {Object} attrs Various other attributes, e.g. errorBars determines
  * whether the input data contains error ranges. For a complete list of
- * options, see http://dygraphs.com/options.html.
+ * options, see: https://dygraphs.com/options.html
  */
 var Dygraph = function Dygraph(div, data, opts) {
   this.__init__(div, data, opts);
 };
 Dygraph.NAME = "Dygraph";
-Dygraph.VERSION = "2.2.1";
+Dygraph.VERSION = "2.2.2";
 
 // internal autoloader workaround
 var _addrequire = {};
@@ -6616,8 +6698,7 @@ Dygraph.prototype.getOption = function (name, opt_seriesName) {
  * @private
  */
 Dygraph.prototype.getNumericOption = function (name, opt_seriesName) {
-  return (/** @type{number} */this.getOption(name, opt_seriesName)
-  );
+  return /** @type{number} */this.getOption(name, opt_seriesName);
 };
 
 /**
@@ -6629,8 +6710,7 @@ Dygraph.prototype.getNumericOption = function (name, opt_seriesName) {
  * @private
  */
 Dygraph.prototype.getStringOption = function (name, opt_seriesName) {
-  return (/** @type{string} */this.getOption(name, opt_seriesName)
-  );
+  return /** @type{string} */this.getOption(name, opt_seriesName);
 };
 
 /**
@@ -6642,8 +6722,7 @@ Dygraph.prototype.getStringOption = function (name, opt_seriesName) {
  * @private
  */
 Dygraph.prototype.getBooleanOption = function (name, opt_seriesName) {
-  return (/** @type{boolean} */this.getOption(name, opt_seriesName)
-  );
+  return /** @type{boolean} */this.getOption(name, opt_seriesName);
 };
 
 /**
@@ -6655,8 +6734,7 @@ Dygraph.prototype.getBooleanOption = function (name, opt_seriesName) {
  * @private
  */
 Dygraph.prototype.getFunctionOption = function (name, opt_seriesName) {
-  return (/** @type{function(...)} */this.getOption(name, opt_seriesName)
-  );
+  return /** @type{function(...)} */this.getOption(name, opt_seriesName);
 };
 Dygraph.prototype.getOptionForAxis = function (name, axis) {
   return this.attributes_.getForAxis(name, axis);
@@ -7106,9 +7184,9 @@ Dygraph.prototype.destroy = function () {
     var p = this.plugins_.pop();
     if (p.plugin.destroy) p.plugin.destroy();
   }
-  var removeRecursive = function removeRecursive(node) {
+  var _removeRecursive = function removeRecursive(node) {
     while (node.hasChildNodes()) {
-      removeRecursive(node.firstChild);
+      _removeRecursive(node.firstChild);
       node.removeChild(node.firstChild);
     }
   };
@@ -7125,7 +7203,7 @@ Dygraph.prototype.destroy = function () {
   }
   utils.removeEvent(window, 'resize', this.resizeHandler_);
   this.resizeHandler_ = null;
-  removeRecursive(this.maindiv_);
+  _removeRecursive(this.maindiv_);
   var nullOut = function nullOut(obj) {
     for (var n in obj) {
       if (typeof obj[n] === 'object') {
@@ -7849,24 +7927,16 @@ Dygraph.prototype.animateSelection_ = function (direction) {
   }
   var thisId = ++this.animateId;
   var that = this;
-  var cleanupIfClearing = function cleanupIfClearing() {
-    // if we haven't reached fadeLevel 0 in the max frame time,
-    // ensure that the clear happens and just go to 0
-    if (that.fadeLevel !== 0 && direction < 0) {
-      that.fadeLevel = 0;
-      that.clearSelection();
-    }
-  };
-  utils.repeatAndCleanup(function (n) {
+  utils.repeatAndCleanup(function (step) {
     // ignore simultaneous animations
     if (that.animateId != thisId) return;
-    that.fadeLevel += direction;
+    that.fadeLevel = start + (step + 1) * direction;
     if (that.fadeLevel === 0) {
       that.clearSelection();
     } else {
       that.updateSelection_(that.fadeLevel / totalSteps);
     }
-  }, steps, millis, cleanupIfClearing);
+  }, steps, millis, function () {});
 };
 
 /**
@@ -8937,7 +9007,6 @@ Dygraph.prototype.parseArray_ = function (data) {
     for (i = 1; i < data[0].length; i++) {
       this.attrs_.labels.push("Y" + i); // Not user_attrs_.
     }
-
     this.attributes_.reparseSeries();
   } else {
     var num_labels = this.attr_("labels");
@@ -9188,7 +9257,7 @@ Dygraph.prototype.start_ = function () {
  * </ul>
  *
  * There's a huge variety of options that can be passed to this method. For a
- * full list, see http://dygraphs.com/options.html.
+ * full list, see: https://dygraphs.com/options.html
  *
  * @param {Object} input_attrs The new properties and values
  * @param {boolean} block_redraw Usually the chart is redrawn after every
@@ -9507,6 +9576,11 @@ Dygraph.prototype.removeTrackedEvents_ = function () {
 };
 
 // Installed plugins, in order of precedence (most-general to most-specific).
+// This means that, in an event cascade, plugins which have registered
+// for that event will be called in reverse order.
+//
+// This is most relevant for plugins which register a layout event,
+// e.g. Axes, Legend and ChartLabels.
 Dygraph.PLUGINS = [_legend["default"], _axes["default"], _rangeSelector["default"],
 // Has to be before ChartLabels so that its callbacks are called after ChartLabels' callbacks.
 _chartLabels["default"], _annotations["default"], _grid["default"]];
@@ -9514,6 +9588,7 @@ _chartLabels["default"], _annotations["default"], _grid["default"]];
 // There are many symbols which have historically been available through the
 // Dygraph class. These are exported here for backwards compatibility.
 Dygraph.GVizChart = _dygraphGviz["default"];
+Dygraph.DOTTED_LINE = utils.DOTTED_LINE;
 Dygraph.DASHED_LINE = utils.DASHED_LINE;
 Dygraph.DOT_DASH_LINE = utils.DOT_DASH_LINE;
 Dygraph.dateAxisLabelFormatter = utils.dateAxisLabelFormatter;
@@ -9549,25 +9624,19 @@ Dygraph.endPan = _dygraphInteractionModel["default"].endPan;
 Dygraph.endZoom = _dygraphInteractionModel["default"].endZoom;
 Dygraph.numericLinearTicks = DygraphTickers.numericLinearTicks;
 Dygraph.numericTicks = DygraphTickers.numericTicks;
+Dygraph.integerTicks = DygraphTickers.integerTicks;
 Dygraph.dateTicker = DygraphTickers.dateTicker;
 Dygraph.Granularity = DygraphTickers.Granularity;
+Dygraph.pickDateTickGranularity = DygraphTickers.pickDateTickGranularity;
 Dygraph.getDateAxis = DygraphTickers.getDateAxis;
 Dygraph.floatFormat = utils.floatFormat;
 utils.setupDOMready_(Dygraph);
-var _default = Dygraph;
-exports["default"] = _default;
+var _default = exports["default"] = Dygraph;
 module.exports = exports.default;
 
 },{"./datahandler/bars":"dygraphs/src/datahandler/bars.js","./datahandler/bars-custom":"dygraphs/src/datahandler/bars-custom.js","./datahandler/bars-error":"dygraphs/src/datahandler/bars-error.js","./datahandler/bars-fractions":"dygraphs/src/datahandler/bars-fractions.js","./datahandler/default":"dygraphs/src/datahandler/default.js","./datahandler/default-fractions":"dygraphs/src/datahandler/default-fractions.js","./dygraph-canvas":"dygraphs/src/dygraph-canvas.js","./dygraph-default-attrs":"dygraphs/src/dygraph-default-attrs.js","./dygraph-gviz":"dygraphs/src/dygraph-gviz.js","./dygraph-interaction-model":"dygraphs/src/dygraph-interaction-model.js","./dygraph-layout":"dygraphs/src/dygraph-layout.js","./dygraph-options":"dygraphs/src/dygraph-options.js","./dygraph-options-reference":"dygraphs/src/dygraph-options-reference.js","./dygraph-tickers":"dygraphs/src/dygraph-tickers.js","./dygraph-utils":"dygraphs/src/dygraph-utils.js","./iframe-tarp":"dygraphs/src/iframe-tarp.js","./plugins/annotations":"dygraphs/src/plugins/annotations.js","./plugins/axes":"dygraphs/src/plugins/axes.js","./plugins/chart-labels":"dygraphs/src/plugins/chart-labels.js","./plugins/grid":"dygraphs/src/plugins/grid.js","./plugins/legend":"dygraphs/src/plugins/legend.js","./plugins/range-selector":"dygraphs/src/plugins/range-selector.js"}],"dygraphs/src/iframe-tarp.js":[function(require,module,exports){
-"use strict";
+'use strict';
 
-Object.defineProperty(exports, "__esModule", {
-  value: true
-});
-exports["default"] = void 0;
-var utils = _interopRequireWildcard(require("./dygraph-utils"));
-function _getRequireWildcardCache(nodeInterop) { if (typeof WeakMap !== "function") return null; var cacheBabelInterop = new WeakMap(); var cacheNodeInterop = new WeakMap(); return (_getRequireWildcardCache = function _getRequireWildcardCache(nodeInterop) { return nodeInterop ? cacheNodeInterop : cacheBabelInterop; })(nodeInterop); }
-function _interopRequireWildcard(obj, nodeInterop) { if (!nodeInterop && obj && obj.__esModule) { return obj; } if (obj === null || typeof obj !== "object" && typeof obj !== "function") { return { "default": obj }; } var cache = _getRequireWildcardCache(nodeInterop); if (cache && cache.has(obj)) { return cache.get(obj); } var newObj = {}; var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var key in obj) { if (key !== "default" && Object.prototype.hasOwnProperty.call(obj, key)) { var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null; if (desc && (desc.get || desc.set)) { Object.defineProperty(newObj, key, desc); } else { newObj[key] = obj[key]; } } } newObj["default"] = obj; if (cache) { cache.set(obj, newObj); } return newObj; }
 /**
  * To create a "drag" interaction, you typically register a mousedown event
  * handler on the element where the drag begins. In that handler, you register a
@@ -9593,7 +9662,12 @@ function _interopRequireWildcard(obj, nodeInterop) { if (!nodeInterop && obj && 
  *
  * @constructor
  */
-
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports["default"] = void 0;
+var utils = _interopRequireWildcard(require("./dygraph-utils"));
+function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, "default": e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
 function IFrameTarp() {
   /** @type {Array.<!HTMLDivElement>} */
   this.tarps = [];
@@ -9633,20 +9707,19 @@ IFrameTarp.prototype.uncover = function () {
   }
   this.tarps = [];
 };
-var _default = IFrameTarp;
-exports["default"] = _default;
+var _default = exports["default"] = IFrameTarp;
 module.exports = exports.default;
 
 },{"./dygraph-utils":"dygraphs/src/dygraph-utils.js"}],"dygraphs/src/plugins/annotations.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2012 Dan Vanderkam (danvdk@gmail.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
 
 /*global Dygraph:false */
-
-"use strict";
 
 /**
 Current bits of jankiness:
@@ -9792,20 +9865,19 @@ annotations.prototype.didDrawChart = function (e) {
 annotations.prototype.destroy = function () {
   this.detachLabels();
 };
-var _default = annotations;
-exports["default"] = _default;
+var _default = exports["default"] = annotations;
 module.exports = exports.default;
 
 },{}],"dygraphs/src/plugins/axes.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2012 Dan Vanderkam (danvdk@gmail.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
 
 /*global Dygraph:false */
-
-'use strict';
 
 /*
 Bits of jankiness:
@@ -9822,8 +9894,7 @@ Object.defineProperty(exports, "__esModule", {
 });
 exports["default"] = void 0;
 var utils = _interopRequireWildcard(require("../dygraph-utils"));
-function _getRequireWildcardCache(nodeInterop) { if (typeof WeakMap !== "function") return null; var cacheBabelInterop = new WeakMap(); var cacheNodeInterop = new WeakMap(); return (_getRequireWildcardCache = function _getRequireWildcardCache(nodeInterop) { return nodeInterop ? cacheNodeInterop : cacheBabelInterop; })(nodeInterop); }
-function _interopRequireWildcard(obj, nodeInterop) { if (!nodeInterop && obj && obj.__esModule) { return obj; } if (obj === null || typeof obj !== "object" && typeof obj !== "function") { return { "default": obj }; } var cache = _getRequireWildcardCache(nodeInterop); if (cache && cache.has(obj)) { return cache.get(obj); } var newObj = {}; var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var key in obj) { if (key !== "default" && Object.prototype.hasOwnProperty.call(obj, key)) { var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null; if (desc && (desc.get || desc.set)) { Object.defineProperty(newObj, key, desc); } else { newObj[key] = obj[key]; } } } newObj["default"] = obj; if (cache) { cache.set(obj, newObj); } return newObj; }
+function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, "default": e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
 /**
  * Draws the axes. This includes the labels on the x- and y-axes, as well
  * as the tick marks on the axes.
@@ -10079,19 +10150,18 @@ axes.prototype.willDrawChart = function (e) {
   }
   context.restore();
 };
-var _default = axes;
-exports["default"] = _default;
+var _default = exports["default"] = axes;
 module.exports = exports.default;
 
 },{"../dygraph-utils":"dygraphs/src/dygraph-utils.js"}],"dygraphs/src/plugins/chart-labels.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2012 Dan Vanderkam (danvdk@gmail.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
 /*global Dygraph:false */
-
-"use strict";
 
 // TODO(danvk): move chart label options out of dygraphs and into the plugin.
 // TODO(danvk): only tear down & rebuild the DIVs when it's necessary.
@@ -10233,15 +10303,16 @@ chart_labels.prototype.clearChart = function () {};
 chart_labels.prototype.destroy = function () {
   this.detachLabels_();
 };
-var _default = chart_labels;
-exports["default"] = _default;
+var _default = exports["default"] = chart_labels;
 module.exports = exports.default;
 
 },{}],"dygraphs/src/plugins/grid.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2012 Dan Vanderkam (danvdk@gmail.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
 /*global Dygraph:false */
 
@@ -10252,8 +10323,6 @@ Current bits of jankiness:
 - Direct area access
 
 */
-
-"use strict";
 
 /**
  * Draws the gridlines, i.e. the gray horizontal & vertical lines running the
@@ -10356,15 +10425,16 @@ grid.prototype.willDrawChart = function (e) {
   }
 };
 grid.prototype.destroy = function () {};
-var _default = grid;
-exports["default"] = _default;
+var _default = exports["default"] = grid;
 module.exports = exports.default;
 
 },{}],"dygraphs/src/plugins/legend.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2012 Dan Vanderkam (danvdk@gmail.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
 /*global Dygraph:false */
 
@@ -10378,15 +10448,12 @@ Current bits of jankiness:
 */
 
 /*global Dygraph:false */
-"use strict";
-
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports["default"] = void 0;
 var utils = _interopRequireWildcard(require("../dygraph-utils"));
-function _getRequireWildcardCache(nodeInterop) { if (typeof WeakMap !== "function") return null; var cacheBabelInterop = new WeakMap(); var cacheNodeInterop = new WeakMap(); return (_getRequireWildcardCache = function _getRequireWildcardCache(nodeInterop) { return nodeInterop ? cacheNodeInterop : cacheBabelInterop; })(nodeInterop); }
-function _interopRequireWildcard(obj, nodeInterop) { if (!nodeInterop && obj && obj.__esModule) { return obj; } if (obj === null || typeof obj !== "object" && typeof obj !== "function") { return { "default": obj }; } var cache = _getRequireWildcardCache(nodeInterop); if (cache && cache.has(obj)) { return cache.get(obj); } var newObj = {}; var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var key in obj) { if (key !== "default" && Object.prototype.hasOwnProperty.call(obj, key)) { var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null; if (desc && (desc.get || desc.set)) { Object.defineProperty(newObj, key, desc); } else { newObj[key] = obj[key]; } } } newObj["default"] = obj; if (cache) { cache.set(obj, newObj); } return newObj; }
+function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, "default": e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
 /**
  * Creates the legend, which appears when the user hovers over the chart.
  * The legend can be either a user-specified or generated div.
@@ -10397,7 +10464,6 @@ var Legend = function Legend() {
   this.legend_div_ = null;
   this.is_generated_div_ = false; // do we own this div, or was it user-specified?
 };
-
 Legend.prototype.toString = function () {
   return "Legend Plugin";
 };
@@ -10732,15 +10798,16 @@ function generateLegendDashHTML(strokePattern, color, oneEmWidth) {
   }
   return dash;
 }
-var _default = Legend;
-exports["default"] = _default;
+var _default = exports["default"] = Legend;
 module.exports = exports.default;
 
 },{"../dygraph-utils":"dygraphs/src/dygraph-utils.js"}],"dygraphs/src/plugins/range-selector.js":[function(require,module,exports){
+'use strict';
+
 /**
  * @license
  * Copyright 2011 Paul Felix (paul.eric.felix@gmail.com)
- * MIT-licenced: https://opensource.org/licenses/MIT
+ * MIT-licenced: https://opensource.org/license/MIT
  */
 /*global Dygraph:false,TouchEvent:false */
 
@@ -10750,8 +10817,6 @@ module.exports = exports.default;
  */
 
 /*global Dygraph:false */
-"use strict";
-
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
@@ -10759,9 +10824,8 @@ exports["default"] = void 0;
 var utils = _interopRequireWildcard(require("../dygraph-utils"));
 var _dygraphInteractionModel = _interopRequireDefault(require("../dygraph-interaction-model"));
 var _iframeTarp = _interopRequireDefault(require("../iframe-tarp"));
-function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { "default": obj }; }
-function _getRequireWildcardCache(nodeInterop) { if (typeof WeakMap !== "function") return null; var cacheBabelInterop = new WeakMap(); var cacheNodeInterop = new WeakMap(); return (_getRequireWildcardCache = function _getRequireWildcardCache(nodeInterop) { return nodeInterop ? cacheNodeInterop : cacheBabelInterop; })(nodeInterop); }
-function _interopRequireWildcard(obj, nodeInterop) { if (!nodeInterop && obj && obj.__esModule) { return obj; } if (obj === null || typeof obj !== "object" && typeof obj !== "function") { return { "default": obj }; } var cache = _getRequireWildcardCache(nodeInterop); if (cache && cache.has(obj)) { return cache.get(obj); } var newObj = {}; var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var key in obj) { if (key !== "default" && Object.prototype.hasOwnProperty.call(obj, key)) { var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null; if (desc && (desc.get || desc.set)) { Object.defineProperty(newObj, key, desc); } else { newObj[key] = obj[key]; } } } newObj["default"] = obj; if (cache) { cache.set(obj, newObj); } return newObj; }
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
+function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, "default": e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
 var rangeSelector = function rangeSelector() {
   this.hasTouchInterface_ = typeof TouchEvent != 'undefined';
   this.isMobileDevice_ = /mobile|android/gi.test(navigator.appVersion);
@@ -11343,7 +11407,6 @@ rangeSelector.prototype.computeCombinedSeriesAndLimits_ = function () {
     inclusion.push(include);
     if (include !== null) anySet = true; // it's set explicitly for this series
   }
-
   if (anySet) {
     for (i = 1; i < numColumns; i++) {
       includeSeries[i] = inclusion[i - 1];
@@ -11494,9 +11557,8 @@ rangeSelector.prototype.getZoomHandleStatus_ = function () {
     isZoomed: leftHandlePos - 1 > this.canvasRect_.x || rightHandlePos + 1 < this.canvasRect_.x + this.canvasRect_.w
   };
 };
-var _default = rangeSelector;
-exports["default"] = _default;
+var _default = exports["default"] = rangeSelector;
 module.exports = exports.default;
 
-},{"../dygraph-interaction-model":"dygraphs/src/dygraph-interaction-model.js","../dygraph-utils":"dygraphs/src/dygraph-utils.js","../iframe-tarp":"dygraphs/src/iframe-tarp.js"}]},{},[1,"dygraphs/src/dygraph.js"]);var x=r("dygraphs/src/dygraph.js");x._require._b=r;return x});
+},{"../dygraph-interaction-model":"dygraphs/src/dygraph-interaction-model.js","../dygraph-utils":"dygraphs/src/dygraph-utils.js","../iframe-tarp":"dygraphs/src/iframe-tarp.js"}]},{},[1,"dygraphs/src/dygraph.js"])/*)))Dygraph*/);var x=r("dygraphs/src/dygraph.js");x._require._b=r;return x/*UMD<<<*/});/*>>>UMD*/
 //# sourceMappingURL=dygraph.js.map
