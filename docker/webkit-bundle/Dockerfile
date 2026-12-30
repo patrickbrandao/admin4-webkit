@@ -123,7 +123,10 @@
                     for f in js/sdk.js js/sdk-core.js css/sdk.css css/sdk-core.css \
                              css/sdk-icons-legacy.css LICENSE CREDITS.md \
                              assets/gif/ assets/ui/ assets/bigicons/ assets/ui-pc/ \
-                             assets/smallicons/ assets/lucide/; do \
+                             assets/smallicons/ assets/lucide/ \
+                             inc/d3js/ inc/dygraphs/ inc/jquery/ inc/jqueryui/ inc/socket.io/ \
+                             inc/dygraphs/dygraph-2.1.0-site.js \
+                             inc/dygraphs/dygraph-2.1.0-min.css; do \
                         grep -qxF "./admin/share/webkit/$f" /tmp/pkg.txt || { \
                             echo "Fatal, ausente no admin4-webkit.zst: $f"; exit 64; \
                         }; \

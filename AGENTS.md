@@ -30,8 +30,9 @@ O produto final é o pacote `admin4-webkit.zst`, que instala os arquivos em
 | `specs/`        | (não vai para produção)    | Especificações, a partir de `specs/INDEX.md`                      |
 
 Atenção ao "duplo destino": o **código-fonte** do SDK mora em `wwwroot/webkit/web/`, mas o
-**resultado compilado** é instalado em `/admin/share/webkit/{js,css,assets,ui}/` —
-é lá que os outros módulos consomem via `webinc.dat`.
+**resultado compilado** é instalado em `/admin/share/webkit/{js,css,assets,inc,ui}/` —
+é lá que os outros módulos consomem via `webinc.dat` (e sob `/web/inc/` ou `/inc/` para
+bibliotecas externas transportadas).
 
 ## Estrutura de `wwwroot/webkit/` (docroot do servidor HTTP)
 
@@ -48,6 +49,7 @@ wwwroot/webkit/
     │   ├── css/NN-<widget>_*.css
     │   └── ui/                # Imagens usadas SOMENTE pelo CSS deste widget
     ├── assets/                # Imagens e ícones globais (ui, gif, smallicons, bigicons, lucide...), fonts/ e licenses/
+    ├── inc/                   # Bibliotecas externas apenas transportadas para outros módulos (d3js, dygraphs, jquery, jqueryui, socket.io) — fora do sdk.js/sdk.css
     ├── legacy/css/            # CSS legado de ícones por classe (sm-/bi-) → css/sdk-icons-legacy.css, fora do sdk.css
     └── samples/               # Demo (só desenvolvimento; o make.sh descarta)
         ├── _lib.php           # Catálogo: varre as pastas e monta menu/índices
@@ -163,8 +165,8 @@ varre o disco e emite uma tag `<link>`/`<script>` por arquivo. Editou → recarr
   que deve ser copiada para `/opt/homebrew/etc/nginx/nginx.conf`.
 - Docroot: `wwwroot/webkit/`, porta **8081** (8080 e 7000 costumam estar ocupados nesta
   máquina — Docker/traefik e AirPlay, respectivamente). O `index.php` fica na raiz do docroot;
-  `/web/` resolve para `wwwroot/webkit/web/` (componentes do SDK);
-  `/inc/*` aponta para `../admin4-webinc/share/webinc/` (jquery, d3js, dygraphs, socket.io).
+  `/web/` resolve para `wwwroot/webkit/web/` (componentes do SDK e bibliotecas transportadas em
+  `/web/inc/`); `/inc/` também aponta para `wwwroot/webkit/web/inc/` por compatibilidade.
 - PHP-FPM do Homebrew escuta em `127.0.0.1:9000` (não em unix socket); o nginx precisa
   usar `fastcgi_pass 127.0.0.1:9000`. Suba-o com `brew services start php`.
 - Detalhes em [DEV-ENV.md](DEV-ENV.md).
@@ -303,9 +305,10 @@ O que `make.sh` faz, em resumo:
 
 ### Instalação em produção
 
-- `share/webkit/install.sh` verifica se `/admin/share/webkit/{js,css,assets}` (inclusive
-  `assets/lucide`) e os cinco arquivos vitais (`sdk.js`, `sdk-core.js`, `sdk.css`,
-  `sdk-core.css`, `sdk-icons-legacy.css`) existem; se faltar
+- `share/webkit/install.sh` verifica se `/admin/share/webkit/{js,css,assets,inc}` (inclusive
+  `assets/lucide` e as subpastas de `inc/`) e os arquivos vitais (`sdk.js`, `sdk-core.js`, `sdk.css`,
+  `sdk-core.css`, `sdk-icons-legacy.css`, `inc/dygraphs/dygraph-2.1.0-site.js`,
+  `inc/dygraphs/dygraph-2.1.0-min.css`) existem; se faltar
   algo, baixa `https://sdk.tmsoft.com.br/admin4-webkit.zst` (servido pelo container
   `docker/webkit-bundle`), confere o `.sha256` publicado
   ao lado e extrai em `/` com `--no-same-owner`. Se o `.sha256` não estiver disponível ele
@@ -337,8 +340,10 @@ O que `make.sh` faz, em resumo:
   `diff core/webkit/ujson.php ../admin4-core/core/common/ujson.php` (saída vazia). Os demais
   arquivos de `core/webkit/` são próprios do módulo, exceto `http.php` e `phpb.php`, que
   duplicam nomes do core com conteúdo divergente (ver `tasks/002-*`).
-- Sem dependências externas. Nada de npm, CDN ou framework. Bibliotecas de terceiros
-  (jQuery, d3, dygraphs) pertencem ao módulo `admin4-webinc`, não a este.
+- Sem dependências externas no SDK. Nada de npm, CDN ou framework. A pasta `wwwroot/webkit/web/inc/`
+  (incorporada do antigo módulo `admin4-webinc`) existe **apenas para transportar** bibliotecas
+  estáticas (d3js, dygraphs, jquery, jqueryui, socket.io) consumidas por outros módulos Admin4
+  (como `admin4-beeping`); o SDK nunca deve depender nem concatená-las em `sdk.js`/`sdk.css`.
 - Compatibilidade retroativa importa: `sdk.js` é carregado por dezenas de módulos Admin4.
   Renomear uma função global pública é uma quebra — prefira adicionar.
 - Comentários e mensagens em português (o código-base usa PT-BR sem acentuação em partes

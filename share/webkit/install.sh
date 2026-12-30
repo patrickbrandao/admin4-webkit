@@ -27,6 +27,12 @@
             /admin/share/webkit/assets/ui-pc
             /admin/share/webkit/assets/smallicons
             /admin/share/webkit/assets/lucide
+            /admin/share/webkit/inc
+            /admin/share/webkit/inc/d3js
+            /admin/share/webkit/inc/dygraphs
+            /admin/share/webkit/inc/jquery
+            /admin/share/webkit/inc/jqueryui
+            /admin/share/webkit/inc/socket.io
         ";
         flist="
             /admin/share/webkit/js/sdk.js
@@ -34,6 +40,8 @@
             /admin/share/webkit/css/sdk.css
             /admin/share/webkit/css/sdk-core.css
             /admin/share/webkit/css/sdk-icons-legacy.css
+            /admin/share/webkit/inc/dygraphs/dygraph-2.1.0-site.js
+            /admin/share/webkit/inc/dygraphs/dygraph-2.1.0-min.css
         ";
         # Diretorios
         for d in $dlist; do

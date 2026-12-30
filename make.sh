@@ -111,6 +111,14 @@
         VITALS="$VITALS /web/$licfile";
     done
 
+    # bibliotecas externas transportadas para outros modulos (antigo admin4-webinc)
+    # ficam intactas em /web/inc/, sem entrar no sdk.js nem no sdk.css
+    VITALS="$VITALS /web/inc/dygraphs/dygraph-2.1.0-site.js";
+    VITALS="$VITALS /web/inc/dygraphs/dygraph-2.1.0-min.css";
+    VITALS="$VITALS /web/inc/jquery/jquery.min.js";
+    VITALS="$VITALS /web/inc/d3js/d3.min.js";
+    VITALS="$VITALS /web/inc/socket.io/socket.io.min.js";
+
     # remover arquivos desnecessarios e metadados
     find "$TMPDIR" -name .DS_Store -delete 2>/dev/null;
 

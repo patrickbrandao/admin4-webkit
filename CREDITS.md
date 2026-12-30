@@ -45,6 +45,19 @@ Os arquivos do Fugue e do Silk são idênticos aos originais; alguns mudaram de 
 | [Locutus (php.js)](https://locutus.io) | Kevin van Zonneveld e colaboradores | [MIT](wwwroot/webkit/web/assets/licenses/locutus.txt) | funções equivalentes às do PHP na `stdlib` (`number_format`, `htmlentities`) |
 | [Prism](https://prismjs.com) | Lea Verou | [MIT](wwwroot/webkit/web/assets/licenses/prism.txt) | realce de código da demonstração; não vai no pacote |
 
+## Bibliotecas transportadas (`inc/`)
+
+O SDK em si não depende destas bibliotecas; elas são apenas transportadas na pasta `inc/`
+(antigo módulo `admin4-webinc`) para uso sob demanda por outros módulos do Admin4:
+
+| Biblioteca | Autores | Licença | Onde |
+|---|---|---|---|
+| [D3.js](https://d3js.org) (v7.9.0) | Mike Bostock | [ISC](wwwroot/webkit/web/assets/licenses/d3.txt) | `inc/d3js/` |
+| [Dygraphs](https://dygraphs.com) (v2.1.0 e v2.2.1) | Dan Vanderkam e colaboradores | [MIT](wwwroot/webkit/web/assets/licenses/dygraphs.txt) | `inc/dygraphs/` |
+| [jQuery](https://jquery.com) (v3.7.1) e jQuery Mobile (v1.3.1/1.3.2) | OpenJS Foundation / jQuery Foundation e colaboradores | [MIT](wwwroot/webkit/web/assets/licenses/jquery.txt) | `inc/jquery/` |
+| [jQuery UI](https://jqueryui.com) (v1.14.1) | OpenJS Foundation e colaboradores | [MIT](wwwroot/webkit/web/assets/licenses/jquery.txt) | `inc/jqueryui/` |
+| [Socket.IO Client](https://socket.io) (v4.8.1) | Guillermo Rauch e colaboradores | [MIT](wwwroot/webkit/web/assets/licenses/socket-io.txt) | `inc/socket.io/` |
+
 ## Origem não identificada
 
 Parte dos ícones antigos foi reunida ao longo dos anos sem registro de autoria, e a origem ainda

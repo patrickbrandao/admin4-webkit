@@ -31,7 +31,8 @@
 # Arquivos para download
     for f in /download/sdk.zip /download/sdk.zip.sha256 /web/LICENSE /web/CREDITS.md \
              /web/js/sdk.js /web/js/sdk.min.js /web/js/sdk-core.min.js /web/js/widget-wide.min.js \
-             /web/css/sdk.css /web/css/sdk.min.css /web/css/sdk-icons-legacy.css; do
+             /web/css/sdk.css /web/css/sdk.min.css /web/css/sdk-icons-legacy.css \
+             /web/inc/dygraphs/dygraph-2.1.0-site.js /web/inc/dygraphs/dygraph-2.1.0-min.css; do
         [ "$(_code $f)" = "200" ] || _fail "$f";
     done;
     for f in /web/nao-existe.js /nao-existe.zst; do

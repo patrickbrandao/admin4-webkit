@@ -7,7 +7,6 @@ chama `sdk_load()`, que varre o disco e emite uma tag por arquivo. Editou → re
 
 - Homebrew no macOS
 - `nginx` e `php` (PHP-FPM) do Homebrew
-- Repositório e o módulo `admin4-webinc` lado a lado (o nginx expõe `/inc/*` a partir dele)
 
 ```bash
 brew update
@@ -38,7 +37,7 @@ Pontos que **precisam** estar certos no config (são a causa mais comum de "não
 |-----------------|--------------------------------------------------------------|
 | `listen`        | `8081`                                                       |
 | `root`          | `/Users/patrickbrandao/Admin4/admin4-webkit/wwwroot/webkit`  |
-| `/inc/*`        | `/Users/patrickbrandao/Admin4/admin4-webinc/share/webinc/...`|
+| `/inc/*`        | `/Users/patrickbrandao/Admin4/admin4-webkit/wwwroot/webkit/web/inc/` |
 | `fastcgi_pass`  | `127.0.0.1:9000`                                             |
 | docroot         | `wwwroot/webkit/` (o `index.php` fica na raiz do docroot)    |
 
@@ -86,8 +85,9 @@ curl -s -o /dev/null -w '%{http_code}\n' 'http://localhost:8081/?page=jgauge'
 curl -s 'http://localhost:8081/web/samples/jgauge/json-jgauge.php?console=tst'
 # {"value":51,"total":100}
 
-# 3) estáticos do SDK e libs do webinc
+# 3) estáticos do SDK e libs transportadas (inc/)
 curl -s -o /dev/null -w '%{http_code}\n' 'http://localhost:8081/web/core/css/10-reset.css'
+curl -s -o /dev/null -w '%{http_code}\n' 'http://localhost:8081/web/inc/dygraphs/dygraph-2.1.0-site.js'
 curl -s -o /dev/null -w '%{http_code}\n' 'http://localhost:8081/inc/jquery/jquery.js'
 
 # 4) índices dos componentes e cada exemplo (samples/<w>/NN-<slug>.php)
@@ -136,8 +136,9 @@ wwwroot/webkit/          -> docroot (http://localhost:8081/)
     ├── core/            -> js/ e css/ base
     ├── widgets/<w>/     -> js/, css/, ui/
     ├── assets/          -> imagens/ícones globais
+    ├── inc/             -> bibliotecas externas transportadas (d3js, dygraphs, jquery, jqueryui, socket.io)
     └── samples/         -> <w>/_widget.php, <w>/NN-<slug>.php (1 exemplo cada), <w>/json-*.php
 ```
 
-`/inc/*` é `alias` para `../admin4-webinc/share/webinc/` (jquery, d3js, dygraphs, socket.io),
-que **não** pertence a este módulo.
+`/inc/` é `alias` de compatibilidade para `wwwroot/webkit/web/inc/` (também acessível em `/web/inc/`).
+O SDK não depende dessas bibliotecas; elas são apenas transportadas para outros módulos Admin4.

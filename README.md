@@ -83,6 +83,7 @@ Cada pacote tem um `.sha256` ao lado. Para compilar você mesmo, rode o `./make.
 | `wwwroot/webkit/web/core/` | biblioteca base |
 | `wwwroot/webkit/web/widgets/` | um diretório por componente |
 | `wwwroot/webkit/web/assets/` | ícones, imagens, fontes e licenças de terceiros |
+| `wwwroot/webkit/web/inc/` | bibliotecas externas apenas transportadas para outros módulos Admin4 (`d3js`, `dygraphs`, `jquery`, `jqueryui`, `socket.io`) |
 | `wwwroot/webkit/web/samples/` | exemplos da demonstração |
 | `core/webkit/`, `share/webkit/` | ferramentas de build e instalação no Admin4 |
 | `docker/webkit-bundle/` | [container](docker/webkit-bundle/README.md) com a demonstração e os downloads |
