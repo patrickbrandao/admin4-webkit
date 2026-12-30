@@ -32,10 +32,17 @@
     for f in /download/sdk.zip /download/sdk.zip.sha256 /web/LICENSE /web/CREDITS.md \
              /web/js/sdk.js /web/js/sdk.min.js /web/js/sdk-core.min.js /web/js/widget-wide.min.js \
              /web/css/sdk.css /web/css/sdk.min.css /web/css/sdk-icons-legacy.css \
-             /web/inc/dygraphs/dygraph-2.1.0-site.js /web/inc/dygraphs/dygraph-2.1.0-min.css; do
+             /web/inc/d3js/d3.min.js \
+             /web/inc/dygraphs/dygraph.min.js /web/inc/dygraphs/dygraph.min.css \
+             /web/inc/dygraphs/dygraph-2.1.0-site.js /web/inc/dygraphs/dygraph-2.1.0-min.css \
+             /web/inc/jquery/jquery.min.js \
+             /web/inc/jqueryui/jquery-ui.min.js /web/inc/jqueryui/jquery-ui.min.css \
+             /web/inc/jqueryui/images/ui-icons_444444_256x240.png \
+             /web/inc/socket.io/socket.io.min.js \
+             /inc/d3js/d3.min.js /inc/jquery/jquery.min.js /inc/socket.io/socket.io.min.js; do
         [ "$(_code $f)" = "200" ] || _fail "$f";
     done;
-    for f in /web/nao-existe.js /nao-existe.zst; do
+    for f in /web/nao-existe.js /inc/nao-existe.js /nao-existe.zst; do
         [ "$(_code $f)" = "404" ] || _fail "$f deveria dar 404";
     done;
 

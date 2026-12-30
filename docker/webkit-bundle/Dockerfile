@@ -124,9 +124,17 @@
                              css/sdk-icons-legacy.css LICENSE CREDITS.md \
                              assets/gif/ assets/ui/ assets/bigicons/ assets/ui-pc/ \
                              assets/smallicons/ assets/lucide/ \
-                             inc/d3js/ inc/dygraphs/ inc/jquery/ inc/jqueryui/ inc/socket.io/ \
+                             inc/d3js/ inc/dygraphs/ inc/jquery/ inc/jqueryui/ inc/jqueryui/images/ inc/socket.io/ \
+                             inc/d3js/d3.min.js \
+                             inc/dygraphs/dygraph.min.js \
+                             inc/dygraphs/dygraph.min.css \
                              inc/dygraphs/dygraph-2.1.0-site.js \
-                             inc/dygraphs/dygraph-2.1.0-min.css; do \
+                             inc/dygraphs/dygraph-2.1.0-min.css \
+                             inc/jquery/jquery.min.js \
+                             inc/jqueryui/jquery-ui.min.js \
+                             inc/jqueryui/jquery-ui.min.css \
+                             inc/jqueryui/images/ui-icons_444444_256x240.png \
+                             inc/socket.io/socket.io.min.js; do \
                         grep -qxF "./admin/share/webkit/$f" /tmp/pkg.txt || { \
                             echo "Fatal, ausente no admin4-webkit.zst: $f"; exit 64; \
                         }; \

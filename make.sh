@@ -113,10 +113,15 @@
 
     # bibliotecas externas transportadas para outros modulos (antigo admin4-webinc)
     # ficam intactas em /web/inc/, sem entrar no sdk.js nem no sdk.css
+    VITALS="$VITALS /web/inc/d3js/d3.min.js";
+    VITALS="$VITALS /web/inc/dygraphs/dygraph.min.js";
+    VITALS="$VITALS /web/inc/dygraphs/dygraph.min.css";
     VITALS="$VITALS /web/inc/dygraphs/dygraph-2.1.0-site.js";
     VITALS="$VITALS /web/inc/dygraphs/dygraph-2.1.0-min.css";
     VITALS="$VITALS /web/inc/jquery/jquery.min.js";
-    VITALS="$VITALS /web/inc/d3js/d3.min.js";
+    VITALS="$VITALS /web/inc/jqueryui/jquery-ui.min.js";
+    VITALS="$VITALS /web/inc/jqueryui/jquery-ui.min.css";
+    VITALS="$VITALS /web/inc/jqueryui/images/ui-icons_444444_256x240.png";
     VITALS="$VITALS /web/inc/socket.io/socket.io.min.js";
 
     # remover arquivos desnecessarios e metadados

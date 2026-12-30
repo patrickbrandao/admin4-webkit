@@ -49,7 +49,13 @@ jobs:
             tar -tf "$pkg" > "/tmp/$pkg.txt"
             grep -q '/js/sdk\.js$' "/tmp/$pkg.txt"
             grep -q '/css/sdk\.css$' "/tmp/$pkg.txt"
+            grep -q '/inc/d3js/d3\.min\.js$' "/tmp/$pkg.txt"
+            grep -q '/inc/dygraphs/dygraph\.min\.js$' "/tmp/$pkg.txt"
             grep -q '/inc/dygraphs/dygraph-2\.1\.0-site\.js$' "/tmp/$pkg.txt"
+            grep -q '/inc/jquery/jquery\.min\.js$' "/tmp/$pkg.txt"
+            grep -q '/inc/jqueryui/jquery-ui\.min\.js$' "/tmp/$pkg.txt"
+            grep -q '/inc/jqueryui/images/ui-icons_444444_256x240\.png$' "/tmp/$pkg.txt"
+            grep -q '/inc/socket\.io/socket\.io\.min\.js$' "/tmp/$pkg.txt"
             grep -q '/LICENSE$' "/tmp/$pkg.txt"
             if grep -E 'assets/(sounds|emoji)/|cisco-|/x3d-|/bank-[0-9]' "/tmp/$pkg.txt"; then
               echo "arquivo retido por licenca dentro de $pkg"

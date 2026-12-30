@@ -18,6 +18,7 @@
 
 /admin/share/webkit/webinc.dat
 /admin/share/webkit/service.sh
+/admin/share/webkit/check.sh
 
 /admin/share/webkit/install.sh
 /admin/share/webkit/docker-build.sh

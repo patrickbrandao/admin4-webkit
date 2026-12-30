@@ -305,10 +305,13 @@ O que `make.sh` faz, em resumo:
 
 ### Instalação em produção
 
-- `share/webkit/install.sh` verifica se `/admin/share/webkit/{js,css,assets,inc}` (inclusive
-  `assets/lucide` e as subpastas de `inc/`) e os arquivos vitais (`sdk.js`, `sdk-core.js`, `sdk.css`,
-  `sdk-core.css`, `sdk-icons-legacy.css`, `inc/dygraphs/dygraph-2.1.0-site.js`,
-  `inc/dygraphs/dygraph-2.1.0-min.css`) existem; se faltar
+- `share/webkit/install.sh` (e `share/webkit/check.sh`) verifica se `/admin/share/webkit/{js,css,assets,inc}` (inclusive
+  `assets/lucide`, `inc/jqueryui/images` e as demais subpastas de `inc/`) e os arquivos vitais (`sdk.js`, `sdk-core.js`, `sdk.css`,
+  `sdk-core.css`, `sdk-icons-legacy.css`, `inc/d3js/d3.min.js`, `inc/dygraphs/dygraph.min.js`,
+  `inc/dygraphs/dygraph.min.css`, `inc/dygraphs/dygraph-2.1.0-site.js`,
+  `inc/dygraphs/dygraph-2.1.0-min.css`, `inc/jquery/jquery.min.js`,
+  `inc/jqueryui/jquery-ui.min.js`, `inc/jqueryui/jquery-ui.min.css`,
+  `inc/socket.io/socket.io.min.js`) existem; se faltar
   algo, baixa `https://sdk.tmsoft.com.br/admin4-webkit.zst` (servido pelo container
   `docker/webkit-bundle`), confere o `.sha256` publicado
   ao lado e extrai em `/` com `--no-same-owner`. Se o `.sha256` não estiver disponível ele
@@ -342,8 +345,12 @@ O que `make.sh` faz, em resumo:
   duplicam nomes do core com conteúdo divergente (ver `tasks/002-*`).
 - Sem dependências externas no SDK. Nada de npm, CDN ou framework. A pasta `wwwroot/webkit/web/inc/`
   (incorporada do antigo módulo `admin4-webinc`) existe **apenas para transportar** bibliotecas
-  estáticas (d3js, dygraphs, jquery, jqueryui, socket.io) consumidas por outros módulos Admin4
+  estáticas (`d3js`, `dygraphs`, `jquery`, `jqueryui`, `socket.io`) consumidas por outros módulos Admin4
   (como `admin4-beeping`); o SDK nunca deve depender nem concatená-las em `sdk.js`/`sdk.css`.
+  **Essas bibliotecas fazem parte do projeto e são versionadas no repositório** — produção e build
+  nunca baixam terceiros da internet. Para mantê-las sempre atualizadas em desenvolvimento, use
+  `./dev/update-inc.sh` (script exclusivo de `dev/`, fora de qualquer pacote), atualize as versões
+  no `CREDITS.md`, faça o commit e rode `./release.sh`.
 - Compatibilidade retroativa importa: `sdk.js` é carregado por dezenas de módulos Admin4.
   Renomear uma função global pública é uma quebra — prefira adicionar.
 - Comentários e mensagens em português (o código-base usa PT-BR sem acentuação em partes

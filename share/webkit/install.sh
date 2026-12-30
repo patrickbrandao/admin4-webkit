@@ -10,7 +10,7 @@
     _echo_cyan_n(){ /bin/echo -ne "\033[1;36m$1\033[0m"; };
     _echo_yellow(){ /bin/echo -e "\033[1;33m$1\033[0m"; };
 
-    _abort(){ echo; echo; _echo_cyan_n "[WEBKIT]"; _echo_yellow " $1"; echo; echo; exit $2; }
+    _abort(){ echo; echo; _echo_cyan_n "[WEBKIT]"; _echo_yellow " $1"; echo; echo; exit "${2:-20}"; };
 
     # Testar se o SDK esta presente
     webkit_errno=0;
@@ -32,6 +32,7 @@
             /admin/share/webkit/inc/dygraphs
             /admin/share/webkit/inc/jquery
             /admin/share/webkit/inc/jqueryui
+            /admin/share/webkit/inc/jqueryui/images
             /admin/share/webkit/inc/socket.io
         ";
         flist="
@@ -40,8 +41,15 @@
             /admin/share/webkit/css/sdk.css
             /admin/share/webkit/css/sdk-core.css
             /admin/share/webkit/css/sdk-icons-legacy.css
+            /admin/share/webkit/inc/d3js/d3.min.js
+            /admin/share/webkit/inc/dygraphs/dygraph.min.js
+            /admin/share/webkit/inc/dygraphs/dygraph.min.css
             /admin/share/webkit/inc/dygraphs/dygraph-2.1.0-site.js
             /admin/share/webkit/inc/dygraphs/dygraph-2.1.0-min.css
+            /admin/share/webkit/inc/jquery/jquery.min.js
+            /admin/share/webkit/inc/jqueryui/jquery-ui.min.js
+            /admin/share/webkit/inc/jqueryui/jquery-ui.min.css
+            /admin/share/webkit/inc/socket.io/socket.io.min.js
         ";
         # Diretorios
         for d in $dlist; do
@@ -76,13 +84,13 @@
         if ! wget -q "$_url.sha256" -O "$_sum"; then
             rm -f "$_sum" 2>/dev/null;
             [ "$WEBKIT_REQUIRE_SHA256" = "1" ] && \
-                _abort "Checksum $_url.sha256 indisponivel e WEBKIT_REQUIRE_SHA256=1" 13;
+                _abort "Checksum $_url.sha256 indisponivel e WEBKIT_REQUIRE_SHA256=1" 23;
             _logit "[WEBKIT] AVISO: $_url.sha256 indisponivel, instalando sem conferencia";
             return 0;
         fi;
         # o arquivo .sha256 referencia o pacote pelo nome-base
         ( cd "$(dirname "$_pkg")" && sha256sum -c "$(basename "$_sum")" >/dev/null 2>&1 ) || \
-            _abort "Checksum invalido para $_pkg (esperado por $_url.sha256)" 14;
+            _abort "Checksum invalido para $_pkg (esperado por $_url.sha256)" 24;
         _logit "[WEBKIT] Checksum conferido";
         rm -f "$_sum" 2>/dev/null;
     };
@@ -92,12 +100,12 @@
         SDK_URL="https://sdk.tmsoft.com.br/admin4-webkit.zst";
         SDK_PKG="/run/admin4-webkit.zst";
         # - Baixar
-        wget "$SDK_URL" -O "$SDK_PKG" || _abort "Erro $? ao baixar SDK $SDK_PKG da url $SDK_URL" 11;
+        wget "$SDK_URL" -O "$SDK_PKG" || _abort "Erro $? ao baixar SDK $SDK_PKG da url $SDK_URL" 21;
         # - Conferir integridade antes de extrair na raiz como root
         _webkit_checksum "$SDK_PKG" "$SDK_URL";
         # - Instalar
         #   --no-same-owner: nao aplicar uid/gid gravados no pacote
-        tar --no-same-owner -xvf "$SDK_PKG" -C / || _abort "Erro $? ao descompactar $SDK_PKG em /" 12;
+        tar --no-same-owner -xvf "$SDK_PKG" -C / || _abort "Erro $? ao descompactar $SDK_PKG em /" 22;
         # - Remover pacote temporario
         rm -rf "$SDK_PKG" 2>/dev/null;
     };
@@ -133,7 +141,7 @@
     else
         # nao instalou
         _logit_n "[WEBKIT] Erro $webkit_errno ($webkit_error)"; _echo_failure;
-        exit $webkit_errno;
+        exit 25;
     fi;
 
 
