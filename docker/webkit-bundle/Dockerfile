@@ -121,7 +121,7 @@
                     sha256sum -c admin4-webkit.zst.sha256 || exit 62; \
                     tar -tf admin4-webkit.zst > /tmp/pkg.txt || exit 63; \
                     for f in js/sdk.js js/sdk-core.js css/sdk.css css/sdk-core.css \
-                             css/sdk-icons-legacy.css LICENSE CREDITS.md \
+                             css/sdk-icons-legacy.css build.id LICENSE CREDITS.md \
                              assets/gif/ assets/ui/ assets/bigicons/ assets/ui-pc/ \
                              assets/smallicons/ assets/lucide/ \
                              inc/d3js/ inc/dygraphs/ inc/jquery/ inc/jqueryui/ inc/jqueryui/images/ inc/socket.io/ \

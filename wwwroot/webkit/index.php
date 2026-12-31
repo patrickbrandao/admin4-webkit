@@ -19,13 +19,17 @@
 	require('web/samples/_lib.php');
 
 	// proibir cache da pagina (js e css sao versionados, ver asset_url)
-	header('Cache-Control: no-cache, no-store, private');
+	header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0, private');
 	header('Pragma: no-cache');
-	header("Expires: Mon, 17 Feb 1997 12:34:56 GMT");
+	header("Expires: Thu, 17 Feb 1983 10:00:00 GMT");
 	header('Content-Type: text/html; charset=UTF-8');
 
 	// Carregar arquivos do projeto
 	$WEBDIR = server('DOCUMENT_ROOT') . '/web';
+	$SDK_BUILD_ID = '';
+	if(is_file($WEBDIR.'/build.id')){
+		$SDK_BUILD_ID = preg_replace('/[^a-zA-Z0-9._-]/', '', trim((string)@file_get_contents($WEBDIR.'/build.id')));
+	}
 	sdk_set_root($WEBDIR);
 	sdk_load();
 
@@ -54,9 +58,14 @@
 		return 'href="'.htmlspecialchars(index_url($widget, $slug, true)).'" data-page="'.$widget.'" data-ex="'.$slug.'"';
 	}
 
-	// URL de js/css com a data do arquivo: o navegador guarda em cache e baixa de novo so quando muda
+	// URL de js/css:
+	// - com /run/nocache: timestamp dinamico (nunca retem cache durante desenvolvimento)
+	// - com build.id (pacote compilado): versao fixa da compilacao
+	// - sem build.id (dev local): data de modificacao do arquivo
 	function asset_url($wpath){
-		global $WEBDIR;
+		global $WEBDIR, $SDK_BUILD_ID;
+		if(is_file('/run/nocache')) return '/web/'.$wpath.'?v='.time();
+		if($SDK_BUILD_ID!=='') return '/web/'.$wpath.'?v='.$SDK_BUILD_ID;
 		return '/web/'.$wpath.'?v='.(int)@filemtime($WEBDIR.'/'.$wpath);
 	}
 	function asset_css($wpath){

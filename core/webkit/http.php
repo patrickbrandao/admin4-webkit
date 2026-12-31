@@ -113,10 +113,11 @@
 
 	// Cabecalhos para evitar cache do navegador/agent
 	function http_nocache_headers(){
-		header('Cache-Control: no-cache, no-store, private');
+		header_remove('ETag');
+		header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0, private');
 		header('Pragma: no-cache');
 		//header("Expires: Mon, 17 Feb 1997 12:34:56 GMT");
-		header("Expires: Thu, 17 Feb 1983 10:00:00 GMT\n");
+		header("Expires: Thu, 17 Feb 1983 10:00:00 GMT");
 	}
 
 	// procurar variavel HTTP, seja GET ou POST

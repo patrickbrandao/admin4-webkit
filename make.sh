@@ -258,6 +258,10 @@
         sed -i "s/V_003_SDK_VERSION/${SDK_VERSION}/g" "$verfile" || \
             _abort "Falha ao gravar a versao em $verfile" 22;
     done
+    # gravar identificador da compilacao para invalidacao de cache em producao
+    printf '%s\n' "$SDK_VERSION" > "$TMPDIR/web/build.id" || \
+        _abort "Falha ao gravar $TMPDIR/web/build.id" 22;
+    VITALS="$VITALS /web/build.id";
     sync;
 
 # 7 - apagar arquivos temporarios
