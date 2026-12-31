@@ -52,18 +52,20 @@ function jmainmenu_build(_nid){
 			var _cpos = '';
 			if(_gc===0){
 				_cpos = 'jmm_first';
-			}else if(_gc+1==_g){
-				_cpos = 'jmm_last';
-			}else if(_gc && _gc%3==0){
-				// primeiro elemento
+			}else if(_gc%3==0){
+				// primeiro elemento de nova linha
 				_cpos = 'jmm_first jmm_newline';
+			}
+			// ultima coluna da linha (3a coluna ou ultimo item quando ha menos de 3 colunas)
+			if(_gc%3==2 || (_gc+1==_g && _g<3)){
+				_cpos += (_cpos?' ':'')+'jmm_last';
 			}
 			// quando for depois do terceiro elemento, significa que esta na segunda ou terceira linha
 			// e precisa de espaçamento superior
 			if(_gc>2) _cpos += ' jmm_morelines';
 
 			// quando for segunda ou terceira coluna, colocar espaco lateral e linha divisoria
-			if((_gc%2==1||_gc%3==1) && !(_gc%3==0)) _cpos += ' jmm_more';
+			if(_gc%3!=0) _cpos += ' jmm_more';
 			
 			// '+(_gc?' jmm_more': (_gc+1==_g?' jmm_last':' jmm_first') )+'
 			// inicio do gropo/coluna
