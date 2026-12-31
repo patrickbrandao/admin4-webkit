@@ -93,7 +93,7 @@ div.jmm_like .jmm_main {
 	-webkit-border-radius:3px
 }
 .jmm_bar .dropbutton.jmm_active .jmm_dropdownmenu {
-	display:block
+	display:grid
 }
 .jmm_bar .jmm_dropdownmenu {
 	display:none;
@@ -158,29 +158,34 @@ div.jmm_like .jmm_main {
 	top:49px;
 	left:0;
 	margin-left:-1px;
-	padding: 14px 20px 25px 14px;
+	padding: 16px 18px 20px 16px;
 	border-left:1px solid #fff;
-	background-color:#eff2f4
+	background-color:#eff2f4;
+	line-height:normal;
+	width:max-content;
+	grid-template-columns: repeat(3, minmax(160px, max-content));
 }
 .jmm_options .jmm_dropdownmenu.jmm_column_1 {
-	width:180px
+	grid-template-columns: minmax(160px, max-content);
 }
 .jmm_options .jmm_dropdownmenu.jmm_column_2 {
-	width:360px
+	grid-template-columns: repeat(2, minmax(160px, max-content));
 }
 .jmm_options .jmm_dropdownmenu.jmm_column_3, .jmm_options .jmm_dropdownmenu.jmm_column_4, .jmm_options .jmm_dropdownmenu.jmm_column_5, .jmm_options .jmm_dropdownmenu.jmm_column_6, .jmm_options .jmm_dropdownmenu.jmm_column_7,
 .jmm_options .jmm_dropdownmenu.jmm_column_8, .jmm_options .jmm_dropdownmenu.jmm_column_9, .jmm_options .jmm_dropdownmenu.jmm_column_10, .jmm_options .jmm_dropdownmenu.jmm_column_11, .jmm_options .jmm_dropdownmenu.jmm_column_12 {
-	width:540px
+	grid-template-columns: repeat(3, minmax(160px, max-content));
 }
 .jmm_options .jmm_column {
-	width: 160px;
+	min-width: 160px;
+	width: auto;
+	padding-right: 4px;
 	margin-right: 10px;
 	margin-left: 2px;
-
-/*	float:left; */
-	display: inline-block;
 	vertical-align: top;
-
+}
+.jmm_options .jmm_dropdownmenu.jmm_column_1 .jmm_column {
+	padding-right: 0;
+	margin-right: 0;
 }
 .jmm_options .jmm_column.jmm_more {
 	border-left: 1px solid #fff;
@@ -197,14 +202,16 @@ div.jmm_like .jmm_main {
 	padding-left: 0px;
 }
 .jmm_options .jmm_column.jmm_morelines {
-	margin-top: 10px;
+	margin-top: 18px;
 }
 
 .jmm_options .jmm_title {
 	font-weight:normal;
 	font-size:18px;
 	display:block;
-	line-height: 40px;
+	line-height: 1.25;
+	margin-bottom: 8px;
+	white-space: nowrap;
 }
 .jmm_options .jmm_submenu {
 /*	margin-left: 4px; */
@@ -214,7 +221,7 @@ div.jmm_like .jmm_main {
 	line-height:24px
 }
 .jmm_options .jmm_submenu li {
-	padding-left: 4px;
+	padding: 0 8px 0 4px;
 }
 .jmm_options .jmm_submenu li a {
 	font-size:11px;
